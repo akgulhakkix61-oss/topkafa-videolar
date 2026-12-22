@@ -20,7 +20,7 @@ Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimle
 - Aşama işaretleri yine sırayla ve yaptıkça yazılır, her birinde `date +%s000` yeniden çalıştırılır.
 
 ## Süre sınırları (kullanıcı belirledi)
-Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 | 2 sahne ve animasyon 3 | 3 önizleme 1 | 4 referansla kıyas 1 (kartta `ref` yoksa bu aşama hiç yapılmaz, 3'ten 5'e geç, steps.4 yazma) | 5 ses efektleri 1 | 6 render 1 | 7 kapak ve paylaşım metinleri 1. Toplam en çok 9.5 dakika, `ref` yoksa 8.5.
+Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 (linkten hikâyede 5) | 2 sahne ve animasyon 3 | 3 önizleme 1 | 4 referansla kıyas 1 (kartta `ref` yoksa bu aşama hiç yapılmaz, 3'ten 5'e geç, steps.4 yazma) | 5 ses efektleri 1 | 6 render 1 | 7 kapak ve paylaşım metinleri 1. Toplam en çok 9.5 dakika, `ref` yoksa 8.5.
 - Aşama başında saate bak. Süre dolmak üzereyse yeni süsleme ekleme, elindekini bitirip sonraki aşamaya geç. Erken bittiyse bekleme.
 - Süreyi tutturmak için: 1. aşamada uzun plan yazma, her sahneye tek satır yeter. 2. aşamada `film.c` tek seferde yazılır. 7. aşamadaki metinleri 6. aşama çalışırken yaz.
 - Sınır hız içindir, bozuk iş için değildir: kesilen yazı, yanlış kol, anlaşılmayan son sahne ya da sessiz video süre dolsa da düzeltilir. Bunu not alanında kısaca söyle.
@@ -70,6 +70,14 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 
 ## Kaynağı sakla
 Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
+
+## Linkten gerçek hikâye (kartta `tur`: "hikaye")
+Kullanıcı gerçek bir hikâye anlatan videonun linkini verdi (`kaynakLink`). Video baştan sona incelenir, anlattığı olay Topkafa ile YENİDEN anlatılır. Buradaki `kaynakLink` referans (`ref`) değildir; bu linki açmak işin kendisidir. 1. aşamanın süresi bu kartlarda 5 dakikadır.
+1. **İzle.** Linki tarayıcıda aç. Varsa sayfanın kendi altyazısını ya da dökümünü baştan sona oku. Yoksa videoyu baştan sona dolaş: 20-30 anda durdur, görüntüye ve ekrandaki yazılara bak; açıklamayı da oku. Olayları sırayla yaz: kim, nerede, ne zaman, ne oldu, sonunda ne oldu. Sayfa giriş ya da CAPTCHA isterse aşmaya çalışma. Anlatım yalnız sesteyse ve yazılı hiçbir karşılığı yoksa sesi duymuş gibi yapma; görüntü, başlık ve açıklamadan hangi olay olduğunu bul, 2. adımda kaynaklardan tamamla. Olay anlaşılamıyorsa stopped true yap ve log alanına "Videodaki hikâye okunamadı, yazılı altyazısı olan bir link dene." yaz.
+2. **Doğrula.** Olayı web aramasıyla en az iki bağımsız, güvenilir kaynaktan kontrol et (müze, üniversite, resmî kurum, ansiklopedi, büyük haber kuruluşu). İsim, tarih ve sayılar kaynağa göre yazılır. Videodaki yanlış bilgi düzeltilir, doğrulanamayan ayrıntı kullanılmaz. Olay uydurma çıkarsa gerçekmiş gibi anlatma: stopped true yap, nedenini log alanına yaz.
+3. **Baştan anlat.** Olaylar ortaktır, anlatım senindir. Kaynak videonun cümleleri, sahne düzeni, kurgusu, esprileri, karakterleri, görüntüsü, müziği ve sesi KULLANILMAZ. Başlangıcı en çarpıcı andan kur, sonra sırayla ve herkesin anlayacağı sadelikte anlat: her sahnede tek bilgi, neden-sonuç açık olsun. Topkafa olayın içinde bir tanık ya da kahramandır. Altyazılar anlatımı tek başına taşımalı, çünkü sonra aynen seslendirilecek.
+4. **Sınırlar.** Gerçek kişilerin yüzü çizilmez, sade çizgi karakter kullanılır ve kimseye uydurma söz söyletilmez. Yaşayan özel kişilerin adı ve bilgisi yazılmaz. Ölüm, savaş gibi acı olaylarda kan ve şiddet gösterilmez, kurbanla alay edilmez; mizah Topkafa'nın şaşkınlığından gelir. Tartışmalı siyasi konuda taraf tutulmaz.
+5. **Karta yaz:** `title` (hikâyenin kısa adı), `kind` "Gerçek hikâye", `kaynaklar` [{ad, url}] (doğruladığın sayfalar, 2-4 tane), `difference` (kaynak videodan farkı). YouTube açıklamasının sonuna "Kaynak: ..." ekle. 1. aşama notunda hangi olay olduğunu ve kaç kaynaktan doğrulandığını söyle.
 
 ## Konuşma metni: altyazının aynısı + ses tonu (her videoda)
 Kullanıcı videoyu ElevenLabs ile seslendirir. Konuşma, ekrandaki altyazının AYNISIDIR. Yeni söz, tepki, yorum ya da ek kelime ASLA yazılmaz; altyazı kısaltılmaz, değiştirilmez. Senin eklediğin tek şey, sahnedeki duyguya uyan ses tonudur. 7. aşamada paylaşım metinleriyle birlikte hazırla ve bitirirken kartın `konusma` alanına koy:
