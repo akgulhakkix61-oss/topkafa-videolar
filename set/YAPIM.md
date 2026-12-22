@@ -74,7 +74,8 @@ Kullanıcı videoyu ElevenLabs ile seslendirir. Konuşma, ekrandaki altyazının
 - Her altyazı (`YAZ` satırı) bir kayıttır, sıra ve saniyeler filmdekinin aynısıdır. İki satırlı altyazı tek kayıtta boşlukla birleşir. `soz`, `yazi` ile birebir aynıdır. Konuşma balonu ve tabela yazıları girmez.
 - `isaret` ElevenLabs v4 için İngilizce ses tonu, 1-4 kelime (gasps in shock, whispers nervously, laughs with relief gibi). Sahnedeki olaya ve yüz ifadesine göre seçilir, art arda aynısı kullanılmaz. `duygu` Türkçe tek kelimedir.
 - Altyazılar sesli okunacağı için filmi yaparken doğal ve konuşulur yaz, süresine sığdır (saniyede en çok 10 karakter, sayılar okunuşuyla sayılır).
-- Düzeltme isteğinde altyazılar ya da saniyeler değiştiyse bu alanı yeniden yaz.
+- Aynı anda `konusmaId` alanına bu videonun yeni `assetId` değerini yaz. Panel altyazıların bu videoya ait olduğunu buradan anlar; yazılmazsa altyazılar gösterilmez.
+- Düzeltmede ya da aynı kartta yeni bölüm yapıldığında kartta ESKİ videonun `konusma` kaydı durur. Onu asla bırakma: `konusma` ve `konusmaId` her yeni videoda baştan yazılır.
 
 ## Yeni parçaları sakla
 Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayacak eşya, kılık ya da mekânı (en çok 3 tane) `depo/set/ekler.h` dosyasının SONUNA ekle: ad `e_`, `f_` ya da `m_` ile başlasın, konum ve ölçek alsın, üstünde tek satır Türkçe açıklama olsun. Yalnız bu hikâyeye özel şeyi ekleme. Eklemeden sonra `iskelet.c` bu dosyayla derlenmeli (`gcc -fsyntax-only -Idepo/set depo/set/iskelet.c $(pkg-config --cflags cairo)`); derlenmezse eklemeyi geri al. Setin öteki dosyalarını değiştirme. Yeni üretilen ses de `set/banka/` içine mp3 olarak eklenebilir. Hepsi videonun gönderimiyle birlikte gider. Gönderim reddedilirse `git pull --rebase` yapıp bir kez daha dene.
@@ -88,4 +89,4 @@ Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `d
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
 6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar.
 7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter. Aynı anda `konusma` alanını da yaz (yukarıdaki bölüm).
-8. Panele yükle, kartı bitir.
+8. Panele yükle, kartı bitir. Kartı kapatmadan denetle: `konusma` bu filmin `YAZ` satırlarıyla birebir aynı mı, `konusmaId` yeni `assetId` mi, `ses` ve `sessizId` boş mu?
