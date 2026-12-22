@@ -66,16 +66,14 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 ## Kaynağı sakla
 Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
 
-## Topkafa'nın hazır tepkileri (her videoda)
-Kullanıcı videoyu ElevenLabs ile seslendirir. Metni sonradan yazdırmak ya da videoyu yeniden taratmak gerekmesin diye, 7. aşamada paylaşım metinleriyle birlikte sen yaz ve bitirirken kartın `konusma` alanına koy. Altyazılar (`YAZ`), saniyeleri ve duyguları elinde hazırdır.
+## Konuşma metni: altyazının aynısı + ses tonu (her videoda)
+Kullanıcı videoyu ElevenLabs ile seslendirir. Konuşma, ekrandaki altyazının AYNISIDIR. Yeni söz, tepki, yorum ya da ek kelime ASLA yazılmaz; altyazı kısaltılmaz, değiştirilmez. Senin eklediğin tek şey, sahnedeki duyguya uyan ses tonudur. 7. aşamada paylaşım metinleriyle birlikte hazırla ve bitirirken kartın `konusma` alanına koy:
 
-    konusma: [{"bas": 0, "son": 2.9, "yazi": "altyazı", "duygu": "şaşkın", "isaret": "confused and amused", "soz": "Ciddi misin? Bir domuz mu?"}, ...]
+    konusma: [{"bas": 11.5, "son": 13.2, "yazi": "Domuz öldü", "duygu": "üzgün", "isaret": "sighs sadly", "soz": "Domuz öldü"}, ...]
 
-- `soz` altyazının okunuşu ya da özeti DEĞİLDİR; Topkafa'nın o duyguya verdiği kısa sesli tepkidir (şaşırma, gülme, telaş, laf atma). Doğal günlük Türkçe, ben diliyle. Sonraki olayı önceden söylemez, altyazıda olmayan bilgi ya da sayı eklemez.
-- `bas`, tepkinin başlayacağı saniyedir; panel her tepkiyi tam oraya yerleştirir. Çok kısa altyazıları komşusuyla birleştir, en çok 16 satır.
-- Uzunluk: her tepki kendi süresine sığsın (saniyede en çok 9 karakter), toplam en çok saniye x 7 karakter.
-- `isaret` ElevenLabs v4 için İngilizce ses tarifi, 1-4 kelime (gasps in shock, whispers nervously, giggles mischievously gibi). Art arda aynısı kullanılmaz. Öteki alanlar Türkçe.
-- İlk tepki merak uyandırsın, son tepki komik olsun. En çok iki kelime BÜYÜK yazılır. Emoji ve tırnak yok.
+- Her altyazı (`YAZ` satırı) bir kayıttır, sıra ve saniyeler filmdekinin aynısıdır. İki satırlı altyazı tek kayıtta boşlukla birleşir. `soz`, `yazi` ile birebir aynıdır. Konuşma balonu ve tabela yazıları girmez.
+- `isaret` ElevenLabs v4 için İngilizce ses tonu, 1-4 kelime (gasps in shock, whispers nervously, laughs with relief gibi). Sahnedeki olaya ve yüz ifadesine göre seçilir, art arda aynısı kullanılmaz. `duygu` Türkçe tek kelimedir.
+- Altyazılar sesli okunacağı için filmi yaparken doğal ve konuşulur yaz, süresine sığdır (saniyede en çok 10 karakter, sayılar okunuşuyla sayılır).
 - Düzeltme isteğinde altyazılar ya da saniyeler değiştiyse bu alanı yeniden yaz.
 
 ## Yeni parçaları sakla
