@@ -19,6 +19,14 @@ Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimle
 - Bitmiş mp4 de aynı `depo` klasöründen gönderilir: dosyayı köke koy, `git add --sparse <ad>.mp4`.
 - Aşama işaretleri yine sırayla ve yaptıkça yazılır, her birinde `date +%s000` yeniden çalıştırılır.
 
+## Süre sınırları (kullanıcı belirledi)
+Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 | 2 sahne ve animasyon 3 | 3 önizleme 1 | 4 referansla kıyas 1 (kartta `ref` yoksa bu aşama hiç yapılmaz, 3'ten 5'e geç, steps.4 yazma) | 5 ses efektleri 1 | 6 render 1 | 7 kapak ve paylaşım metinleri 1. Toplam en çok 9.5 dakika, `ref` yoksa 8.5.
+- Aşama başında saate bak. Süre dolmak üzereyse yeni süsleme ekleme, elindekini bitirip sonraki aşamaya geç. Erken bittiyse bekleme.
+- Süreyi tutturmak için: 1. aşamada uzun plan yazma, her sahneye tek satır yeter. 2. aşamada `film.c` tek seferde yazılır. 7. aşamadaki metinleri 6. aşama çalışırken yaz.
+- Sınır hız içindir, bozuk iş için değildir: kesilen yazı, yanlış kol, anlaşılmayan son sahne ya da sessiz video süre dolsa da düzeltilir. Bunu not alanında kısaca söyle.
+- `ref` yoksa kareleri 3. aşamada denetle ve orada düzelt.
+- 20 saniyeden uzun videoda 2. ve 6. aşama en çok yarısı kadar uzayabilir.
+
 ## Hazır parçalar
 - **Mekân** `m_ad(c,t,v)`: m_oda 0-3, m_sokak 0-2, m_stadyum 0-1, m_sinif 0-1, m_uzay 0-1, m_park 0-2, m_mutfak 0-1, m_sahne 0-2, m_col 0-2, m_kale 0-1, m_deniz 0-1, m_isin 0-5. Topkafa ayağı y 1600-1700.
 - **Eşya** `e_...`: masa, bilgisayar, telefon, top, kaktus, kapi, dugme, kutu, saat, para, kupa, robot, araba, gecit, balon (konuşma balonu), `yaz` (küçük yazı).
@@ -66,7 +74,7 @@ Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `d
 1. Fikri saniye saniye yaz, hangi hazır parçaların kullanılacağını seç. Kartın `idea` alanını değiştirme, yalnız geliştir.
 2. `film.c`: sahneler (`KUR`), yazılar (`YAZ`), kapaklar (`KAP`).
 3. `bash kare.sh 0.2 1.5 3 ...` (8-12 an; ilk dördü panel önizlemesi olur). `kareler.jpg` resmine bak. `on1.jpg`..`on4.jpg` dosyalarını panele yükle (`frameIds`).
-4. Hazır analizdeki merak anlarıyla kıyasla. Denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
+4. Yalnız `ref` varsa: hazır analizdeki merak anlarıyla kıyasla. `ref` olsun olmasın karelerde şunları denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
 6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar.
 7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter.
