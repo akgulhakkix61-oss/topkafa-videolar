@@ -34,3 +34,22 @@ static void e_yariscuvali(C*c,double x,double y,double w,double h,double t){cair
 static void m_tahtsalonu(C*c,double t){cairo_rectangle(c,0,0,W,1500);fillv(c,0,1500,0x5a1230,0xa8323f);for(int i=0;i<12;i++){for(int j=0;j<9;j++){double x=i*100+(j%2)*50,y=480+j*110;double p[]={x,y-18,x+12,y,x,y+18,x-12,y};poly(c,4,p);dol(c,0xffcf5a,.2);}}for(int k=0;k<2;k++){double x=k?900:20;rr(c,x+20,430,120,1080,6);fillh(c,x+20,x+140,0xd9cfe0,0xffffff,0xb4a8c4);rr(c,x,400,160,56,10);dol(c,0xffcf5a,1);rr(c,x,1470,160,56,10);dol(c,0xffcf5a,1);}parke(c,1500,0xd9b48a,0x9a6a48,0x5a3420);double h[]={330,1500,750,1500,1010,H,70,H};poly(c,4,h);dol(c,0xc9273c,1);cairo_move_to(c,345,1500);cairo_line_to(c,100,H);ciz_(c,0xffcf5a,1,14);cairo_move_to(c,735,1500);cairo_line_to(c,980,H);ciz_(c,0xffcf5a,1,14);
  for(int i=0;i<3;i++){double x=200+i*340;for(int j=0;j<5;j++){circ(c,x-60+j*30,560+18*fabs(j-2)*-1+40,9+2*sin(t*9+j+i));dol(c,0xffe06a,1);}glow(c,x,590,190,0xffc24a,.4);}
  rr(c,300,760,480,770,60);dol(c,0xffcf5a,1);rr(c,336,800,408,700,40);dol(c,0x7a1a3a,1);for(int i=0;i<3;i++){circ(c,300+i*240,762,34);dol(c,0xffe28a,1);circ(c,300+i*240,762,16);dol(c,0xc9273c,1);}}
+/* tüylü minik civciv, sağa bakar (s eksi verilirse sola). (x,y) ayak dibi, boyu 260*s. gaga 0..1 açık, kanat 0 kapalı 1 havada, saskin 0..1. Gölgesi için f_golgele ile kullan */
+static void e_civciv(C*c,double x,double y,double s,double t,double gaga,double kanat,double saskin){cairo_save(c);cairo_translate(c,x,y);cairo_scale(c,s,fabs(s));ell(c,0,2,86,11);dol(c,0x0a1020,.26);
+ for(int i=-1;i<2;i+=2){cairo_move_to(c,i*32,-30);cairo_line_to(c,i*36,-6);for(int j=-1;j<2;j++){cairo_move_to(c,i*36,-8);cairo_line_to(c,i*36+j*20,2);}ciz_(c,0xf08a24,1,10);}
+ cairo_translate(c,0,-22);cairo_scale(c,1+.025*sin(t*9),1-.025*sin(t*9));
+ for(int i=-1;i<2;i++){double e=6*sin(t*8+i);cairo_move_to(c,i*24-15,-186);cairo_curve_to(c,i*30-14,-215,i*42+e-6,-236,i*58+e,-252+abs(i)*16);cairo_curve_to(c,i*46+e+10,-222,i*30+18,-206,i*22+17,-184);cairo_close_path(c);dol(c,0xffc928,1);}
+ for(int i=-1;i<2;i+=2){cairo_save(c);cairo_translate(c,i*86,-112);cairo_scale(c,i,1);cairo_rotate(c,mix(1.15,-.75,kanat)+.16*kanat*sin(t*26));cairo_move_to(c,-14,-26);cairo_curve_to(c,30,-46,70,-44,104,-34);cairo_curve_to(c,88,-22,80,-18,74,-14);cairo_curve_to(c,92,-10,100,-4,108,4);cairo_curve_to(c,88,8,78,10,68,10);cairo_curve_to(c,80,18,86,26,88,36);cairo_curve_to(c,50,40,10,34,-14,22);cairo_close_path(c);dol(c,0xf7b718,1);cairo_restore(c);}
+ ell(c,0,-100,101,100);dol(c,0xf2b51c,1);cairo_save(c);ell(c,0,-100,101,100);cairo_clip(c);ell(c,-9,-109,101,100);dol(c,0xffd93d,1);ell(c,6,-44,58,50);dol(c,0xffec96,1);cairo_restore(c);
+ double g=gaga;cairo_move_to(c,34,-112);cairo_curve_to(c,56,-126-10*g,84,-122-16*g,112,-104-20*g);cairo_curve_to(c,84,-96-8*g,58,-96,34,-94);cairo_close_path(c);dol(c,0xff9a2b,1);
+ cairo_move_to(c,36,-98);cairo_curve_to(c,58,-96+6*g,78,-92+14*g,96,-88+30*g);cairo_curve_to(c,70,-78+26*g,48,-80+12*g,36,-86);cairo_close_path(c);dol(c,0xe8791a,1);
+ double q=1+.45*saskin,m=fmod(t,2.3)<.12&&saskin<.3?.15:1;for(int i=0;i<2;i++){double X=i?66:6,Y=-136;ell(c,X,Y,(i?11:13)*q,18*q*m);dol(c,0x1b2230,1);circ(c,X+4,Y-6*q,5*q*m);dol(c,0xffffff,1);}
+ ell(c,-20,-104,16,9);dol(c,0xff9d7a,.8);cairo_restore(c);}
+/* f_golgele_ac ile f_golgele_kapat arasında çizilen her şey duvara vuran koyu gölgeye dönüşür */
+static void f_golgele_ac(C*c){cairo_push_group(c);}
+static void f_golgele_kapat(C*c,int h,double a){P*p=cairo_pop_group(c);col(c,h,a);cairo_mask(c,p);cairo_pattern_destroy(p);}
+/* yerde duran gaz feneri, alevi titrer. (x,y) taban, boyu 260*s */
+static void e_fener(C*c,double x,double y,double s,double t){double f=1+.08*sin(t*17)+.05*sin(t*29);glow(c,x,y-110*s,520*s*f,0xffa23a,.55);cairo_save(c);cairo_translate(c,x,y);cairo_scale(c,s,s);ell(c,0,3,92,13);dol(c,0x0a1020,.35);
+ cairo_new_sub_path(c);cairo_arc(c,0,-196,54,PI,2*PI);ciz_(c,0x3b2a3a,1,11);rr(c,-52,-176,104,140,18);dol(c,0xffe9a8,.55);f_ates(c,0,-42,.32*f,t);
+ for(int i=-1;i<2;i+=2){cairo_move_to(c,i*54,-176);cairo_line_to(c,i*54,-36);ciz_(c,0x4a3347,1,11);}
+ rr(c,-70,-40,140,40,12);dol(c,0x4a3347,1);rr(c,-70,-40,140,13,6);dol(c,0x6d4d66,1);cairo_move_to(c,-66,-174);cairo_line_to(c,-34,-218);cairo_line_to(c,34,-218);cairo_line_to(c,66,-174);cairo_close_path(c);dol(c,0x4a3347,1);rr(c,-72,-182,144,16,8);dol(c,0x6d4d66,1);cairo_restore(c);}
