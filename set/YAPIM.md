@@ -9,8 +9,8 @@ Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
     cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
     mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
 
-Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
-Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h` ve `esya.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
+Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h`, `esya.h` ve `ekler.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
 
 ## Hızlı çalışma
 - Birbirini beklemeyen işleri aynı adımda yap: dosyaları okumak, resimlere bakmak, panel kayıtlarını okumak.
@@ -57,6 +57,9 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 
 ## Kaynağı sakla
 Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
+
+## Yeni parçaları sakla
+Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayacak eşya, kılık ya da mekânı (en çok 3 tane) `depo/set/ekler.h` dosyasının SONUNA ekle: ad `e_`, `f_` ya da `m_` ile başlasın, konum ve ölçek alsın, üstünde tek satır Türkçe açıklama olsun. Yalnız bu hikâyeye özel şeyi ekleme. Eklemeden sonra `iskelet.c` bu dosyayla derlenmeli (`gcc -fsyntax-only -Idepo/set depo/set/iskelet.c $(pkg-config --cflags cairo)`); derlenmezse eklemeyi geri al. Setin öteki dosyalarını değiştirme. Yeni üretilen ses de `set/banka/` içine mp3 olarak eklenebilir. Hepsi videonun gönderimiyle birlikte gider. Gönderim reddedilirse `git pull --rebase` yapıp bir kez daha dene.
 
 ## Üretim sırası
 Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `date +%s000` komutunu o anda yeniden çalıştır ve `at` ile `runAt` alanlarına tam o sayıyı yaz. Saati yuvarlama, tahmin etme, eskisini kullanma.

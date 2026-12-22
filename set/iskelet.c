@@ -5,6 +5,7 @@
 #include "mekan.h"
 #include "esya.h"
 #include "hareket.h"
+#include "ekler.h"
 #define SURE 10.0
 /* her sahne kendi saatini u olarak alır (sahne başı 0) */
 static void s1(C*c,double u,double t){kam_ac(c,620,1350,1+.12*sm(0,2.4,u),0,t);m_oda(c,t,0);e_kutu(c,790,1690,1,.0,0xff8a2b,0xfff3c4);cairo_save(c);if(u>1.2){cairo_translate(c,10*sin(u*60)*(1-sm(1.9,2.1,u)),0);}cairo_restore(c);
