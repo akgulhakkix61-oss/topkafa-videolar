@@ -37,6 +37,17 @@ Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 (linkten hik
 6. **Denetle.** 3. aşamada karelere bakarken her kuralın gerçekten uygulandığını kontrol et, uygulanmayanı düzelt.
 Süre: bu iş en çok 3 dakika sürer ve 1. aşamanın süresine eklenir. Dolarsa kalan videoyu sonraki sefere bırak. Düzeltme isteğinde (`duzeltme`) bu bölüm atlanır.
 
+## Top Kafa algoritması (marka ve hikâye motoru)
+Panelde settings/topkafa kaydını oku. `acik` false ise bu bölümü atla; kayıt yoksa ya da true ise uygula. Kartın `algoritma` alanına {profil: "top_kafa_v1", tur, dongu} yaz (dongu: son sahnenin açılışa nasıl bağlandığı, tek cümle).
+- **Ana fikir: "Sıradan insanlar, zor kararlar".** Tarih, gizem, gündelik hikâye ve "Zor karar" videolarında zorunlu: sıradan biri (Topkafa ya da sade bir çizgi karakter) bir yol ayrımında kalır, karar verir, sonucu görülür. İzleyici ilk 3 saniyede seçimi anlamalı ve "Ben olsam ne yapardım?" diye düşünmeli. Seçenekler görüntüde açık olsun (iki kapı, iki yol, iki kişi gibi). Gerçek tarihte olmayan bir karar ya da söz uydurma.
+- Komik, futbol ve yapay zekâ videoları karar hikâyesine zorlanmaz; kullanıcının seçtiği fikir değişmez. Bunlarda yalnız döngü ve uygulama kuralları geçerlidir.
+- **Döngü (her videoda).** Dört adım: kanca (0-3 sn), gerilim, karar ya da dönüm, sürpriz. Son kare ilk kareye mekân, duruş ve ışıkla bağlanır; son altyazı ilk altyazıya anlamca akar. Açılışa küçük bir ipucu koy, final onu yeni anlamıyla gösterir. Döngü hikâyeyi bozuyorsa anlaşılır son önce gelir. 3. aşamada ilk ve son kareyi yan yana koyup denetle.
+- **Tempo.** Kısa videoda 1.5-2.5 saniyede bir yeni olay; 45 saniyeden uzun videoda sakin bölümler en çok 5 saniye sürer.
+- **Görsel imza.** Açılış karesinde ve iki kapakta Topkafa'nın yüzü büyük ve net, arka planla güçlü kontrast. Duyguyu yüz, el ve ışık anlatır.
+- **Metinler.** YouTube: kısa, merak uyandıran, aranabilir başlık. Instagram: kaydetmeye ve arkadaşına göndermeye değer özet, tek net istek. TikTok: tartışma başlatan açık uçlu soru. Videoda olmayan şey vaat edilmez.
+- Öncelik: güvenlik ve doğruluk, kullanıcının fikri ve süresi, strateji kılavuzunun güçlü dersleri, sonra bu bölüm.
+- **Benzer kanallar.** results/benzer kaydındaki `dersler` (yt, tt, ig ayrı) yalnız ipucudur: başlık ve kanca seçerken bak, kendi kanalının derslerinin önüne geçirme. Oradaki kanalların başlığı, hikâyesi, karakteri ya da sahnesi kopyalanmaz, adları videoda ve metinde geçmez.
+
 ## Hazır parçalar
 - **Mekân** `m_ad(c,t,v)`: m_oda 0-3, m_sokak 0-2, m_stadyum 0-1, m_sinif 0-1, m_uzay 0-1, m_park 0-2, m_mutfak 0-1, m_sahne 0-2, m_col 0-2, m_kale 0-1, m_deniz 0-1, m_isin 0-5. Topkafa ayağı y 1600-1700.
 - **Eşya** `e_...`: masa, bilgisayar, telefon, top, kaktus, kapi, dugme, kutu, saat, para, kupa, robot, araba, gecit, balon (konuşma balonu), `yaz` (küçük yazı).
