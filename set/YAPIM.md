@@ -9,7 +9,7 @@ Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
     cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
     mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
 
-Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
 Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h`, `esya.h` ve `ekler.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
 
 ## Hızlı çalışma
@@ -33,6 +33,17 @@ Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 (linkten hik
 - **Etki** `f_...`: konfeti, patlama, duman, isilti, ates, hiz, flas.
 - **Hareket** `h_...`: bekle, konus, yuru, kos, zipla, sasir, korku, dans, goster, dusun, salla, uzgun, yorul. İki hareket arası `h_gec(a,b,k)`. Düşme ve dönme `topkafa_don`. Kamera `kam_ac` ... `kam_kapat`, geçiş `gecis`.
 - **Ses** (`ses.py` içindeki OLAY satırı): dusme vurus hizli hizli_uzun tak metal cam buyu kotu iyi bulus parilti tik para hata zipla kazandi guc dolum dolum_uzun bip patlama sonme isinlan zap ruzgar yagmur esinti; Topkafa mırıltıları s_hmm s_aa s_oo s_vay s_eyvah s_hihi s_ay s_tamam s_nerede s_uf. MUZIK: neseli, gizemli, gergin, epik, sakin, yok.
+
+## Leonardo resimleri (arka planlar)
+Kullanıcının kararı: Leonardo YALNIZ RESİM çizer. Videoyu, hareketi, sesi ve yazıyı biz yaparız; Leonardo'ya video, ses ya da agent işi yaptırma. Hedef daha kaliteli ve daha canlı görüntü. Her videoda ana mekânlar Leonardo resmi olsun.
+1. **Önce hazır olana bak:** `depo/arka/LISTE.md` (al: `cd depo && git sparse-checkout add /arka/LISTE.md`). Uyan resim varsa onu al (`git sparse-checkout add /arka/<ad>.jpg`, sonra `is/arka/` içine kopyala, `bash resim.sh <ad>`). Hak gitmez. Ama son üç videoda kullanılmış mekânı tekrar kullanma.
+2. **Yenisini çizdir:** Leonardo aracı `mcp__Leonardo_MCP__generate` (ToolSearch ile yükle; sonucu `get_generation` ile al). İstek: {"model":"flux-schnell","parameters":{"prompt":"...","width":864,"height":1536,"quantity":1,"style_ids":["645e4195-f63d-4715-a3f2-3fb1e6eb8c70"],"prompt_enhance":"OFF"}}. Bir resim 3 hak. Bir videoda EN ÇOK 12 yeni resim (36 hak); 10 saniyelik videoda 3-4 yeter. Başka, daha pahalı model kullanma. İstekleri 1. aşamada, sahne planı biter bitmez hepsini aynı adımda gönder; onlar çizilirken film.c yaz.
+3. **İstek metni İngilizce**, kalıp: "Flat 2D cartoon background for a children's animation, <yer, zaman, ışık, renkler>, clean bold simple shapes, smooth flat colors, empty ground in the lower third, no people, no characters, no text, no letters, no watermark". Bir videonun bütün resimlerinde renk ve ışık tarifi aynı kalsın ki sahneler aynı dünyadan dursun. Gerçek kişi, marka, tanınan karakter ya da yaşayan sanatçı adı yazma. Topkafa'yı ASLA Leonardo'ya çizdirme, o hep `topkafa()` ile çizilir.
+4. **İndir:** `bash resim.sh <ad> <adres>` sonra resme bak. İçinde insan, yazı ya da bozukluk varsa bir kez yeniden iste, yine olmazsa hazır mekân kullan.
+5. **Canlandır:** resim tek başına donuk durur. Her resimli sahnede en az üçü olsun: yavaş kamera (`kam_ac`, yakınlık en az 1.03), resimdeki ışıkların üstüne `f_titrek`, havada `f_ucusan` (ateş böceği, toz, kar, yağmur, köz, yaprak), sahnede hareket eden bizim eşyalarımız ya da kişilerimiz, `f_ortam` (karakterlerden sonra). Topkafa'nın altına `shadow` koy, ayakları resimdeki zemine bassın.
+6. **Sakla:** yeni resmi `is/arka/<ad>.jpg` dosyasından `depo/arka/` içine kopyala, LISTE.md sonuna bir satır ekle, videoyla aynı gönderimde yolla (`git add --sparse arka`). `kaynak/` klasörüne resim koyma, film adından bulunur.
+7. **Kaç hak gitti:** 8. aşama notunda ve kartın `log` alanında söyle (örnek: "Leonardo: 4 resim, 12 hak."). Hazır resim kullandıysan "yeni hak gitmedi" de.
+8. **Leonardo açılmazsa, izin çıkmazsa ya da hak biterse** video durmaz: setteki hazır mekânlarla devam et ve log alanına "Leonardo açılmadı, hazır mekânlarla yapıldı." yaz. Kullanıcıya ait hak satın alma ya da ayar değiştirme işlemi yapma.
 
 ## Videolar birbirine benzemesin
 - Hazır parçalar başlangıçtır. Her videoda hikâyeye özel en az iki yeni şey çiz (o konunun eşyası, kılığı, yaratığı, tabelası). Topkafa'ya konuya uygun bir ayrıntı ekle (şapka, pelerin, forma rengi gibi, kafasının ya da gövdesinin üstüne çizerek).

@@ -4,3 +4,4 @@
 - `set/`: videoların yapıldığı hazır set (mekânlar, eşyalar, Topkafa hareketleri, sesler). Nasıl kullanıldığı `set/YAPIM.md` içinde.
 - `kaynak/`: bitmiş videoların kaynak dosyaları.
 - `testler/`: deneme klipleri ve önizlemeler.
+- `arka/`: hazır arka plan resimleri, listesi `arka/LISTE.md` içinde.

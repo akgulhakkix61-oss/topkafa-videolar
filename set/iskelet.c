@@ -5,6 +5,7 @@
 #include "mekan.h"
 #include "esya.h"
 #include "hareket.h"
+#include "resim.h"
 #include "ekler.h"
 #define SURE 10.0
 /* her sahne kendi saatini u olarak alır (sahne başı 0) */
