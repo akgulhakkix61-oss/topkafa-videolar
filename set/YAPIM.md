@@ -100,6 +100,6 @@ Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `d
 3. `bash kare.sh 0.2 1.5 3 ...` (8-12 an; ilk dördü panel önizlemesi olur). `kareler.jpg` resmine bak. `on1.jpg`..`on4.jpg` dosyalarını panele yükle (`frameIds`).
 4. Yalnız `ref` varsa: hazır analizdeki merak anlarıyla kıyasla. `ref` olsun olmasın karelerde şunları denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
-6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar.
+6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar. Dosya boyutu kendiliğinden 27 MB altında kalır. 45 saniyeden uzun videoda bu komut iki dakikayı geçebilir, zaman sınırını 10 dakika ver.
 7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter. Aynı anda `konusma` alanını da yaz (yukarıdaki bölüm).
 8. Panele yükle, kartı bitir. Kartı kapatmadan denetle: `konusma` bu filmin `YAZ` satırlarıyla birebir aynı mı, `konusmaId` yeni `assetId` mi, `ses` ve `sessizId` boş mu?
