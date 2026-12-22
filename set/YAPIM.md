@@ -66,6 +66,18 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 ## Kaynağı sakla
 Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
 
+## Topkafa'nın hazır tepkileri (her videoda)
+Kullanıcı videoyu ElevenLabs ile seslendirir. Metni sonradan yazdırmak ya da videoyu yeniden taratmak gerekmesin diye, 7. aşamada paylaşım metinleriyle birlikte sen yaz ve bitirirken kartın `konusma` alanına koy. Altyazılar (`YAZ`), saniyeleri ve duyguları elinde hazırdır.
+
+    konusma: [{"bas": 0, "son": 2.9, "yazi": "altyazı", "duygu": "şaşkın", "isaret": "confused and amused", "soz": "Ciddi misin? Bir domuz mu?"}, ...]
+
+- `soz` altyazının okunuşu ya da özeti DEĞİLDİR; Topkafa'nın o duyguya verdiği kısa sesli tepkidir (şaşırma, gülme, telaş, laf atma). Doğal günlük Türkçe, ben diliyle. Sonraki olayı önceden söylemez, altyazıda olmayan bilgi ya da sayı eklemez.
+- `bas`, tepkinin başlayacağı saniyedir; panel her tepkiyi tam oraya yerleştirir. Çok kısa altyazıları komşusuyla birleştir, en çok 16 satır.
+- Uzunluk: her tepki kendi süresine sığsın (saniyede en çok 9 karakter), toplam en çok saniye x 7 karakter.
+- `isaret` ElevenLabs v4 için İngilizce ses tarifi, 1-4 kelime (gasps in shock, whispers nervously, giggles mischievously gibi). Art arda aynısı kullanılmaz. Öteki alanlar Türkçe.
+- İlk tepki merak uyandırsın, son tepki komik olsun. En çok iki kelime BÜYÜK yazılır. Emoji ve tırnak yok.
+- Düzeltme isteğinde altyazılar ya da saniyeler değiştiyse bu alanı yeniden yaz.
+
 ## Yeni parçaları sakla
 Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayacak eşya, kılık ya da mekânı (en çok 3 tane) `depo/set/ekler.h` dosyasının SONUNA ekle: ad `e_`, `f_` ya da `m_` ile başlasın, konum ve ölçek alsın, üstünde tek satır Türkçe açıklama olsun. Yalnız bu hikâyeye özel şeyi ekleme. Eklemeden sonra `iskelet.c` bu dosyayla derlenmeli (`gcc -fsyntax-only -Idepo/set depo/set/iskelet.c $(pkg-config --cflags cairo)`); derlenmezse eklemeyi geri al. Setin öteki dosyalarını değiştirme. Yeni üretilen ses de `set/banka/` içine mp3 olarak eklenebilir. Hepsi videonun gönderimiyle birlikte gider. Gönderim reddedilirse `git pull --rebase` yapıp bir kez daha dene.
 
@@ -77,5 +89,5 @@ Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `d
 4. Yalnız `ref` varsa: hazır analizdeki merak anlarıyla kıyasla. `ref` olsun olmasın karelerde şunları denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
 6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar.
-7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter.
+7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter. Aynı anda `konusma` alanını da yaz (yukarıdaki bölüm).
 8. Panele yükle, kartı bitir.
