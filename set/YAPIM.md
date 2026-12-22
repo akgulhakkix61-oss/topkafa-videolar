@@ -2,6 +2,13 @@
 
 Amaç: mekânı, eşyayı, hareketi ve sesi baştan yapmadan, vaktini hikâyeye ve komikliğe ayırmak. Kalite önce gelir; hız hazır parçalardan ve işleri birleştirmekten kazanılır.
 
+## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
+Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda atla. Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
+- **Yenileme sürüyor** (benzerIs.at 15 dakikadan yeni, `bitti` ve `hata` yok): başlama. Kartı eski haline döndür (queued: true, stage: 0, runAt ve steps alanlarını sil, log: "Önce kanallar analiz ediliyor, bitince başlayacak.") ve o videoyu bırak. Analizi yapan, bitince üretimi yeniden başlatır.
+- **Analiz yok ya da results/benzer.at 7 günden eski**: benzerIzin.at 60 dakikadan yeniyse (kullanıcı eldeki analizle başlat dedi) devam et. Değilse başlama: kartı aynı biçimde sıraya döndür, log: "Analiz eskimiş. Panelde Top Kafa bölümünden kanalları yenile."
+- **Analiz taze**: devam et. Kanal derslerini (results/benzer.dersler), kendi kanalının strateji kılavuzunu ve Top Kafa kurallarını senaryodan ÖNCE oku, en az bir dersi kancada ya da başlıkta gerçekten kullan. settings/topkafa.acik false ise dersleri kullanma ama kapı yine geçerlidir.
+- Geçince karta `analizAt: <results/benzer.at>` yaz (kayıt yoksa yazma).
+
 ## Kurulum
 Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
 
