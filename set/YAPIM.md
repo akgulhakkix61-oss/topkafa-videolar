@@ -109,6 +109,15 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 - `log` alanı "Senin yüklediğin video" ile başlıyorsa video kullanıcının kendi dosyasıdır: görüntüsünü yeniden çizme. Yalnız kapak, başlık, açıklama ve etiketleri düzelt; istek bundan fazlasıysa stage 8 yap ve log alanına neden yapılamadığını yaz.
 - Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote`, `sessizId`, `ses` alanlarını boşalt (""), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
 
+## Yeniden tasarım (kartta `yeniden` alanı dolu)
+Kullanıcı, analiz edilmiş kendi videosunun hataları düzeltilmiş YENİ bir sürümünü istedi. Bu yeni bir videodur: eski karta (`onceki`), eski videoya ve paylaşım kayıtlarına dokunma.
+- `yeniden.duzelt` listesindeki her madde yapılır, `yeniden.ders` ana kuraldır, `yeniden.koru` aynı kalır, `yeniden.not` kullanıcının kendi sözüdür ve hepsinden önce gelir. `yeniden.neden` yalnız bilgi içindir.
+- Eski videoyu tanı: `onceki` varsa o kartın `idea`, `konusma`, `mekan`, `kaynak` alanlarını oku; `kaynak` klasörü varsa depodan al ve oradan başla, yoksa eski kartın `assetId` dosyasını `read_asset` ile indirip en az 16 karesine bak. `onceki` yok ama `yeniden.eskiVideo` varsa o dosyaya bak. İkisi de yoksa hikâyeyi `idea` ve `yeniden.not` alanlarından kur. `yeniden.url` linkini açma.
+- Aynı hikâye ve aynı ana fikir kalır, ama video gözle görülür biçimde farklı olsun: açılış karesi, sahne sırası ve temposu yeniden kurulur. Eskisinin bir iki yeri değişmiş kopyası olmaz. Süre `seconds` alanıdır. Gerçek olaylarda bilgi değiştirme.
+- Düzeltme yayın saatiyle ilgiliyse videoda uygulanmaz, atla.
+- 4. aşamada her `duzelt` maddesini karelerde tek tek denetle. Uygulanmayan varsa düzelt.
+- Başlık ve kapaklar eskisinden farklı olsun, başlıkta "yeni sürüm" yazmasın. `difference` alanına eski sürümden farkını, `log` alanına hangi düzeltmelerin yapıldığını tek cümleyle yaz.
+
 ## Kaynağı sakla
 Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
 
