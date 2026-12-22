@@ -103,6 +103,7 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
   3. Bütün aşamaları yeni kartta sürdür. Bundan sonra "kart" yeni karttır.
 - Aynı videoyu düzeltiyorsan eski kartta kal ve aşağıdakileri uygula.
 - Kartta `kaynak` alanı varsa (örnek "kaynak/sakin-acma") o klasörü depodan al ve yalnız istenen yerleri değiştir. Eski kartlarda bunun yerine `kaynakIds` olabilir, o dosyalar `read_asset` ile inir. İkisi de yoksa eski videoyu (`assetId`) indirip karelerine bak, aynı fikir ve aynı görünümle yeniden yap, istenen değişikliği uygula.
+- Kartta `duzeltmeler` varsa kullanıcının önceki istekleridir: yeni istek açıkça değiştirmedikçe onlar da geçerli kalır, geri alınmaz. Bu alanı silme, değiştirme.
 - İstek süreyi ya da sonu değiştiriyorsa `seconds` ve `idea` buna göre değişebilir. İstenmeyen şeyi değiştirme.
 - `log` alanı "Senin yüklediğin video" ile başlıyorsa video kullanıcının kendi dosyasıdır: görüntüsünü yeniden çizme. Yalnız kapak, başlık, açıklama ve etiketleri düzelt; istek bundan fazlasıysa stage 8 yap ve log alanına neden yapılamadığını yaz.
 - Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote`, `sessizId`, `ses` alanlarını boşalt (""), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
