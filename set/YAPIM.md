@@ -27,6 +27,16 @@ Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 (linkten hik
 - `ref` yoksa kareleri 3. aşamada denetle ve orada düzelt.
 - 20 saniyeden uzun videoda 2. ve 6. aşama en çok yarısı kadar uzayabilir. 60 saniyeden uzun videoda 6. aşama 3 dakikaya kadar sürebilir.
 
+## Strateji kılavuzu: önce geçmişten ders al (her yeni videoda, 1. aşamadan hemen sonra, sahne planından ÖNCE)
+İki akış birbirinden ayrıdır. Kullanıcı panelde yalnız yayın takvimini görür. Buradaki analizler yalnız üretim içindir: kartın görünen alanlarına (log, steps notu, difference, description), activity kayıtlarına ya da sohbete sayı, tablo, analiz dökümü yazma. Görünen notta yalnız "Geçmiş videoların dersleri senaryoya eklendi." de. Bu veriler özeldir, depoya ASLA konmaz.
+1. **Tara.** results/hesap-instagram, hesap-tiktok, hesap-youtube (`vids`: v izlenme, w ortalama izlenen saniye, k ilk 3 saniyeyi geçenlerin yüzdesi, l m h s etkileşim, on tarih), tutunma (durum "yeni" olan ekran görüntüleri) ve kutuphane kayıtlarını oku. Yalnız yeni ya da izlenmesi son bakıştan beri en az iki katına çıkmış videoları analiz et (kutuphane/bakilan belgesi: {<url>: {v, at}}). 48 saatten yeni videonun düşük sayısı ders değildir. null, veri gelmedi demektir, sıfır değildir. Bir seferde en çok 3 video.
+2. **Eşleştir.** Panelde yapılmış videonun mp4'ünü, `konusma` (altyazı, saniye, ses tonu) ve `kaynak` kayıtlarını kullan. Kareler: ilk 3 saniyede saniyede 2, sonrasında 2 saniyede 1, artı her sahne değişiminin karesi; hepsini zaman etiketiyle tek resimde topla. Anlatım hızı = altyazı karakteri / saniye. Dosyası bizde olmayan videoda yalnız başlık ve sayılar kullanılır, kare görmüş gibi yazma. Tutunma görüntüsü varsa eksenleri oku, eğriyi {sn, yüzde} listesine çevir; okunamıyorsa tutunma kaydına durum "okunamadi" yaz, tahmin etme.
+3. **Sor.** En sert düşüş ve en yüksek sıçrama anı için: Neden izlendi, neden terk edildi? Sırayla bak: kanca başlıkla aynı şeyi mi vaat ediyor, tempo (kaç saniyede bir yeni olay), görsel çeşitlilik (geçiş hızı, mekân sayısı), anlatım (ton, hız, söz-görüntü uyumu). Eğri yoksa an uydurma; yalnız ilk 3 saniye ve ortalama süre üzerinden konuş. Bunlar olasılıktır, kaydı da öyle yaz.
+4. **İşle.** kutuphane/<kısa-ad>: {tur: "kanca|tempo|gorsel|anlatim|baslik|son", kural (tek cümle, uygulanabilir), sonuc: "yarar|zarar", neden, kanit: [{url, olcu, deger}], sayi (farklı video sayısı), guc: sayi >= 3 ise "guclu", değilse "zayif", at}. Aynı ders varsa yenisini açma, kanıt ekle. Sonraki video tersini gösterirse `karsi` sayısını artır; karsi >= sayi olursa guc "gecersiz". İşlenen tutunma kaydına durum "islendi" yaz.
+5. **Senaryoya ekle (zorunlu kural seti).** Konuya uyan en çok 7 kuralı seç: önce "guclu", sonra "zayif"; "gecersiz" kullanılmaz. Seçilenlerin HEPSİ bu videoda uygulanır. Çelişirlerse güçlü olan kazanır. Kartın `kilavuz` alanına yaz: [{kural, nasil (hangi sahnede, kaçıncı saniyede), guc}]. Panel bu alanı göstermez. Kullanıcının seçtiği fikir, süre, referans kopyalamama ve güvenlik kuralları her zaman kılavuzdan önce gelir. Kütüphane boşsa atla.
+6. **Denetle.** 3. aşamada karelere bakarken her kuralın gerçekten uygulandığını kontrol et, uygulanmayanı düzelt.
+Süre: bu iş en çok 3 dakika sürer ve 1. aşamanın süresine eklenir. Dolarsa kalan videoyu sonraki sefere bırak. Düzeltme isteğinde (`duzeltme`) bu bölüm atlanır.
+
 ## Hazır parçalar
 - **Mekân** `m_ad(c,t,v)`: m_oda 0-3, m_sokak 0-2, m_stadyum 0-1, m_sinif 0-1, m_uzay 0-1, m_park 0-2, m_mutfak 0-1, m_sahne 0-2, m_col 0-2, m_kale 0-1, m_deniz 0-1, m_isin 0-5. Topkafa ayağı y 1600-1700.
 - **Eşya** `e_...`: masa, bilgisayar, telefon, top, kaktus, kapi, dugme, kutu, saat, para, kupa, robot, araba, gecit, balon (konuşma balonu), `yaz` (küçük yazı).
@@ -107,7 +117,7 @@ Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayaca
 
 ## Üretim sırası
 Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `date +%s000` komutunu o anda yeniden çalıştır ve `at` ile `runAt` alanlarına tam o sayıyı yaz. Saati yuvarlama, tahmin etme, eskisini kullanma.
-1. Fikri saniye saniye yaz, hangi hazır parçaların kullanılacağını seç. Kartın `idea` alanını değiştirme, yalnız geliştir.
+1. Önce "Strateji kılavuzu" bölümünü uygula, `kilavuz` alanını yaz. Fikri saniye saniye yaz, hangi hazır parçaların kullanılacağını seç. Kartın `idea` alanını değiştirme, yalnız geliştir.
 2. `film.c`: sahneler (`KUR`), yazılar (`YAZ`), kapaklar (`KAP`).
 3. `bash kare.sh 0.2 1.5 3 ...` (8-12 an; ilk dördü panel önizlemesi olur). `kareler.jpg` resmine bak. `on1.jpg`..`on4.jpg` dosyalarını panele yükle (`frameIds`).
 4. Yalnız `ref` varsa: hazır analizdeki merak anlarıyla kıyasla. `ref` olsun olmasın karelerde şunları denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
