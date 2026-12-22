@@ -1,1 +1,5 @@
-# topkafa-videolar
+# Topkafa videoları
+
+- Ana klasör: bitmiş videolar.
+- `set/`: videoların yapıldığı hazır set (mekânlar, eşyalar, Topkafa hareketleri, sesler). Nasıl kullanıldığı `set/YAPIM.md` içinde.
+- `kaynak/`: bitmiş videoların kaynak dosyaları.

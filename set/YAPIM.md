@@ -1,0 +1,70 @@
+# Topkafa videosu yapım rehberi (hazır setli, hızlı yol)
+
+Amaç: mekânı, eşyayı, hareketi ve sesi baştan yapmadan, vaktini hikâyeye ve komikliğe ayırmak. Kalite önce gelir; hız hazır parçalardan ve işleri birleştirmekten kazanılır.
+
+## Kurulum
+Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
+
+    git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/akgulhakkix61-oss/topkafa-videolar depo
+    cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
+    mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
+
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
+Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h` ve `esya.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
+
+## Hızlı çalışma
+- Birbirini beklemeyen işleri aynı adımda yap: dosyaları okumak, resimlere bakmak, panel kayıtlarını okumak.
+- `film.c` dosyasını tek seferde, bütün sahneleriyle yaz. Sonra `kare.sh` ile bak, eksikleri toplu düzelt. En çok iki düzeltme turu; ama bozuk, anlaşılmaz ya da stil karelerinden zayıf bir sahne varsa düzeltmeden geçme.
+- Başlık, açıklama, etiket ve üç uygulamanın metnini `bitir.sh` çalışırken ya da ondan önce yaz.
+- Bitmiş mp4 de aynı `depo` klasöründen gönderilir: dosyayı köke koy, `git add --sparse <ad>.mp4`.
+- Aşama işaretleri yine sırayla ve yaptıkça yazılır, her birinde `date +%s000` yeniden çalıştırılır.
+
+## Hazır parçalar
+- **Mekân** `m_ad(c,t,v)`: m_oda 0-3, m_sokak 0-2, m_stadyum 0-1, m_sinif 0-1, m_uzay 0-1, m_park 0-2, m_mutfak 0-1, m_sahne 0-2, m_col 0-2, m_kale 0-1, m_deniz 0-1, m_isin 0-5. Topkafa ayağı y 1600-1700.
+- **Eşya** `e_...`: masa, bilgisayar, telefon, top, kaktus, kapi, dugme, kutu, saat, para, kupa, robot, araba, gecit, balon (konuşma balonu), `yaz` (küçük yazı).
+- **Etki** `f_...`: konfeti, patlama, duman, isilti, ates, hiz, flas.
+- **Hareket** `h_...`: bekle, konus, yuru, kos, zipla, sasir, korku, dans, goster, dusun, salla, uzgun, yorul. İki hareket arası `h_gec(a,b,k)`. Düşme ve dönme `topkafa_don`. Kamera `kam_ac` ... `kam_kapat`, geçiş `gecis`.
+- **Ses** (`ses.py` içindeki OLAY satırı): dusme vurus hizli hizli_uzun tak metal cam buyu kotu iyi bulus parilti tik para hata zipla kazandi guc dolum dolum_uzun bip patlama sonme isinlan zap ruzgar yagmur esinti; Topkafa mırıltıları s_hmm s_aa s_oo s_vay s_eyvah s_hihi s_ay s_tamam s_nerede s_uf. MUZIK: neseli, gizemli, gergin, epik, sakin, yok.
+
+## Videolar birbirine benzemesin
+- Hazır parçalar başlangıçtır. Her videoda hikâyeye özel en az iki yeni şey çiz (o konunun eşyası, kılığı, yaratığı, tabelası). Topkafa'ya konuya uygun bir ayrıntı ekle (şapka, pelerin, forma rengi gibi, kafasının ya da gövdesinin üstüne çizerek).
+- Kullanılan mekânlar video kartlarının `mekan` alanında yazar. Son üç videodaki mekân ve `v` ikilisini tekrar kullanma. Bitirirken kendi kartına `mekan` alanını yaz (örnek: "oda 2, uzay 1").
+- 10 saniyede en az üç farklı görüntü (mekân, yakınlık ya da olay) olsun. `iskelet.c` içindeki kutu hikâyesi yalnız örnektir, kullanma.
+- Mekân setinde yoksa (denizaltı, hastane, savaş alanı gibi) kendin çiz; `mekan.h` içindeki `dol`, `ciz_`, `poly`, `bulut`, `parke`, `pencere`, `agac`, `yildizlar`, `toz` yardımcıları işini kolaylaştırır.
+
+## Değişmez kurallar
+- Her yazı, başlık ve ses metni Türkçe. Görüntüde İngilizce tek kelime olmaz. ı, ş, ğ, ü, ö, ç karelerde doğru çıkmalı.
+- Blender yok, Nim yok. Çizim C + cairo, video FFmpeg. 1080x1920, 30 kare, H.264, yuv420p. Süre kartın `seconds` alanı kadar.
+- Referansın kopyası olmaz: yalnız izleten mantığı alınır. `topics` ve bitmiş videolarda olan fikir tekrar edilmez.
+- Gerçek kişi yüzü, marka ya da tanınan başka çizgi karakter çizilmez. Uydurma rakam ya da bilgi yazılmaz.
+
+## Topkafa
+Yuvarlak beyaz kafa, lacivert ceket, beyaz gömlek, iki sarı düğme, koyu gri pantolon, pembe yanak. Karakteri yeniden çizme. Alanlar: `agiz` 0 gülümseme, 1 "O", 2 düz, 3 açık gülme, 4 üzgün; `saskin` 0..1; `bakx`, `baky` -1..1; `lx ly rx ry` el yerleri; `zipla`, `egil`, `basik`, `gozluk`. Ölçek 1.5-2.2 arası iyi durur. Hiç donuk durmaz. Eller kafanın arkasında kalmasın.
+
+## Kurgu
+- 0-1 sn: ilk karede merak var, olay başlamış olmalı. Kısa bir başlık (en çok 5 kelime).
+- 1.5-2.5 saniyede bir yeni bir şey olur. Her tekrar öncekinden büyük ya da daha garip.
+- Zirve sona yakın. Son sahne beklenmedik, komik ve sessiz izleyen birinin de anlayacağı kadar açık olmalı. Mümkünse son kare ilk kareye bağlanır.
+- Yazı az: aynı anda tek satır, y 250-420 arası. Üstte 200, altta 350, sağda 140 pikselde önemli şey durmaz (uygulama düğmeleri kaplar).
+- Ses olayla aynı karede başlar.
+
+## Düzeltme isteği (kartta `duzeltme` alanı dolu)
+Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu video için yazdığı istektir; yalnız bu videonun içeriği için uygula.
+- Kartta `kaynak` alanı varsa (örnek "kaynak/sakin-acma") o klasörü depodan al ve yalnız istenen yerleri değiştir. Eski kartlarda bunun yerine `kaynakIds` olabilir, o dosyalar `read_asset` ile inir. İkisi de yoksa eski videoyu (`assetId`) indirip karelerine bak, aynı fikir ve aynı görünümle yeniden yap, istenen değişikliği uygula.
+- İstek süreyi ya da sonu değiştiriyorsa `seconds` ve `idea` buna göre değişebilir. İstenmeyen şeyi değiştirme.
+- `log` alanı "Senin yüklediğin video" ile başlıyorsa video kullanıcının kendi dosyasıdır: görüntüsünü yeniden çizme. Yalnız kapak, başlık, açıklama ve etiketleri düzelt; istek bundan fazlasıysa stage 8 yap ve log alanına neden yapılamadığını yaz.
+- Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote`, `sessizId`, `ses` alanlarını boşalt (""), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
+
+## Kaynağı sakla
+Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
+
+## Üretim sırası
+Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `date +%s000` komutunu o anda yeniden çalıştır ve `at` ile `runAt` alanlarına tam o sayıyı yaz. Saati yuvarlama, tahmin etme, eskisini kullanma.
+1. Fikri saniye saniye yaz, hangi hazır parçaların kullanılacağını seç. Kartın `idea` alanını değiştirme, yalnız geliştir.
+2. `film.c`: sahneler (`KUR`), yazılar (`YAZ`), kapaklar (`KAP`).
+3. `bash kare.sh 0.2 1.5 3 ...` (8-12 an; ilk dördü panel önizlemesi olur). `kareler.jpg` resmine bak. `on1.jpg`..`on4.jpg` dosyalarını panele yükle (`frameIds`).
+4. Hazır analizdeki merak anlarıyla kıyasla. Denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
+5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
+6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar.
+7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter.
+8. Panele yükle, kartı bitir.
