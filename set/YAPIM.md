@@ -58,6 +58,11 @@ Yuvarlak beyaz kafa, lacivert ceket, beyaz gömlek, iki sarı düğme, koyu gri 
 
 ## Düzeltme isteği (kartta `duzeltme` alanı dolu)
 Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu video için yazdığı istektir; yalnız bu videonun içeriği için uygula.
+- **Önce karar ver: aynı videonun düzeltilmesi mi, yeni bir video mu?** İstek yeni bölüm, devam, başka konu ya da bambaşka bir hikâyeyse bu YENİ videodur ve eski kartın üstüne YAZILMAZ. O zaman:
+  1. Eski kartı hemen eski haline getir: stage 8, queued false, stopped false, `duzeltme` "", log "Yeni bölümü ayrı kartta hazırlanıyor.". Eski videosuna, kapaklarına, metinlerine, altyazılarına, paylaşım ve yıldız kayıtlarına dokunma.
+  2. `videos/<yeni kimlik>` (uuidgen) adlı yeni kart aç: title, idea (isteğin kendisi), kind, seconds, at (şimdi), queued false, stage 1, runAt, steps {"1": ...}, `onceki`: eski kartın kimliği. Varsa eski kartın `ref` alanını taşıma.
+  3. Bütün aşamaları yeni kartta sürdür. Bundan sonra "kart" yeni karttır.
+- Aynı videoyu düzeltiyorsan eski kartta kal ve aşağıdakileri uygula.
 - Kartta `kaynak` alanı varsa (örnek "kaynak/sakin-acma") o klasörü depodan al ve yalnız istenen yerleri değiştir. Eski kartlarda bunun yerine `kaynakIds` olabilir, o dosyalar `read_asset` ile inir. İkisi de yoksa eski videoyu (`assetId`) indirip karelerine bak, aynı fikir ve aynı görünümle yeniden yap, istenen değişikliği uygula.
 - İstek süreyi ya da sonu değiştiriyorsa `seconds` ve `idea` buna göre değişebilir. İstenmeyen şeyi değiştirme.
 - `log` alanı "Senin yüklediğin video" ile başlıyorsa video kullanıcının kendi dosyasıdır: görüntüsünü yeniden çizme. Yalnız kapak, başlık, açıklama ve etiketleri düzelt; istek bundan fazlasıysa stage 8 yap ve log alanına neden yapılamadığını yaz.
