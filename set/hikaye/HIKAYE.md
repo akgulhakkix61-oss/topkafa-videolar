@@ -2,6 +2,12 @@
 Kullanıcının en önem verdiği mod. Klasik videodan tamamen ayrı üretilir: sahneleri Leonardo çizer VE canlandırır; `film.c`, `mekan.h`, `esya.h`, `hareket.h`, `bitir.sh`, `iskelet.c` KULLANILMAZ. Leonardo'nun resmi ve videosu, aşağıdaki skill yalnız bu modda kullanılır.
 YAPIM.md içinden geçerli olanlar: analiz kapısı (0), hafıza, strateji kılavuzu, Top Kafa algoritması, altyazı kuralları (kilit söz `*...*` ile sarı), konuşma metni, otomatik seslendirme, dizi bölümü (senaryo, numara ve eski bölüme yazmama kuralları), değişmez kurallar, süre damgaları. Süre sınırları bölümü bu modda geçerli değildir.
 
+## Kara liste (ilk iş, atlanamaz)
+Paneldeki `rules` kayıtlarında `kara: true` olanlar, kullanıcının düşük puan verdiği işlerdeki yöntemlerdir. Bir daha kullanılmaz.
+1. Fikirden önce hepsini oku. `ratings` içindeki `gelisim.yap` maddelerini de oku, bunlar istenenlerdir.
+2. Sahne planı bitince planı kara listeyle madde madde karşılaştır. Benzeyen sahneyi, şakayı ya da sonu değiştir.
+3. Önizleme karelerinde bir kez daha bak. Kara listedeki bir yöntem görünüyorsa render alma, düzelt.
+
 ## Skill
 Kullanıcının `topkafaai-senaryo` skill'i (Skill aracında `anthropic-skills:topkafaai-senaryo`) listedeyse 1. aşamada yükle; hikâye yapısı, plan çeşitliliği, ışık ve renk, beden dili sözlüğü, süreklilik ve hareket promptu kurallarını uygula. Çelişirse BU belge geçerlidir:
 - Soru sorulmaz. Kart cevaptır: `hikaye.metin`, `hikaye.ton` ve `hikaye.tonNot` (kullanıcının kendi anlatım isteği, önce gelir), `seconds`, format her zaman dikey 9:16.

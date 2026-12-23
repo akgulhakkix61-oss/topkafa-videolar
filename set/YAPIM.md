@@ -2,6 +2,12 @@
 
 Amaç: mekânı, eşyayı, hareketi ve sesi baştan yapmadan, vaktini hikâyeye ve komikliğe ayırmak. Kalite önce gelir; hız hazır parçalardan ve işleri birleştirmekten kazanılır.
 
+## Kara liste (ilk iş, atlanamaz)
+Paneldeki `rules` kayıtlarında `kara: true` olanlar, kullanıcının düşük puan verdiği işlerdeki yöntemlerdir. Bir daha kullanılmaz.
+1. Fikirden önce hepsini oku. `ratings` içindeki `gelisim.yap` maddelerini de oku, bunlar istenenlerdir.
+2. Sahne planı bitince planı kara listeyle madde madde karşılaştır. Benzeyen sahneyi, şakayı ya da sonu değiştir.
+3. Önizleme karelerinde bir kez daha bak. Kara listedeki bir yöntem görünüyorsa render alma, düzelt.
+
 ## Önce türe bak
 Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir. Klasik videoda `topkafaai-senaryo` skill'i YÜKLENMEZ, `hikaye/` klasörü kullanılmaz (kullanıcı kuralı).
 
