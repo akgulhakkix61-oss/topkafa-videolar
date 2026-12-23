@@ -111,6 +111,18 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 - `log` alanı "Senin yüklediğin video" ile başlıyorsa video kullanıcının kendi dosyasıdır: görüntüsünü yeniden çizme. Yalnız kapak, başlık, açıklama ve etiketleri düzelt; istek bundan fazlasıysa stage 8 yap ve log alanına neden yapılamadığını yaz.
 - Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote`, `sessizId`, `ses` alanlarını boşalt (""), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
 
+## Dizi bölümü (kartta `bolum` alanı dolu)
+Bu kart bir dizinin YENİ bölümüdür. Fikir ve senaryo panelde yazıldı, kullanıcı gördü ve gönderdi. Yeniden fikir arama, senaryo yazma; doğrudan çizime geç.
+- **Eski bölüme ASLA yazma.** Bütün yazmalar yalnız bu kartın kimliğine yapılır. `onceki` kartı ve dizinin öteki kartları yalnız okunur. Yeni bölümün mp4 dosyası, `kaynak/` klasörü ve kapakları yeni adla kaydedilir (örnek: topkafa-dort-anahtar-2-bolum.mp4, kaynak/dort-anahtar-2). Aynı adda dosya ya da klasör varsa üstüne yazma, başka ad seç.
+- 0. bölümdeki analiz kapısı geçerlidir. Hafıza, strateji kılavuzu taraması ve yeni fikir arama ATLANIR.
+- **1. aşama kısa:** `onceki` kartın `konusma`, `mekan` ve `kaynak` alanlarını oku, o `kaynak` klasöründeki `film.c` ve `ses.py` dosyalarını al. Karakterlerin çizimi, renkleri, sesleri ve mekân resimleri oradan aynen kopyalanır; yalnız sahneler yenidir. steps.1 notuna `bolum.kaldigi` alanını tek kısa cümleyle yaz ("Kaldığımız yer: ..."). Hemen 2. aşamaya geç.
+- **Senaryo:** `bolum.senaryo` sırayla kullanılır. `yazi` altyazıdır, aynen yazılır; yalnız yazım yanlışı düzeltilir. `sahne` ekranda ne olacağını, `duygu` ve `isaret` ses tonunu söyler. Süreyi `seconds` alanına göre altyazılara dağıt. `konusma` alanı bu listeden yazılır.
+- `bolum.senaryo` boşsa altyazıları `bolum.konu` ve önceki bölümün `konusma` alanından sen yaz.
+- `bolum.not` kullanıcının kendi isteğidir, senaryodan önce gelir; gereken yeri değiştir.
+- `bolum.ders` önceki bölümün analizidir, 3. aşamada karelere bakarken uygulandığını denetle.
+- Gerçek tarih anlatan dizide her bilgiyi en az iki güvenilir kaynaktan doğrula; doğrulanamayan altyazıyı doğrusuyla değiştir ve notta söyle.
+- Açılış karesi önceki bölümden farklı olsun. Videoda ve kapakta bölüm numarası görünsün. `dizi`, `bolum` ve `onceki` alanlarını silme, değiştirme. `settings/diziler` belgesine dokunma; panel bölümü diziye kendisi ekledi.
+
 ## Yeniden tasarım (kartta `yeniden` alanı dolu)
 Kullanıcı, analiz edilmiş kendi videosunun hataları düzeltilmiş YENİ bir sürümünü istedi. Bu yeni bir videodur: eski karta (`onceki`), eski videoya ve paylaşım kayıtlarına dokunma.
 - `yeniden.duzelt` listesindeki her madde yapılır, `yeniden.ders` ana kuraldır, `yeniden.koru` aynı kalır, `yeniden.not` kullanıcının kendi sözüdür ve hepsinden önce gelir. `yeniden.neden` yalnız bilgi içindir.
