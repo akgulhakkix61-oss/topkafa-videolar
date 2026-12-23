@@ -198,6 +198,14 @@ Her yeni videoyu, yeni bölümü ve düzeltmeyi sen seslendirirsin. Kullanıcın
 ## Yeni parçaları sakla
 Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayacak eşya, kılık ya da mekânı (en çok 3 tane) `depo/set/ekler.h` dosyasının SONUNA ekle: ad `e_`, `f_` ya da `m_` ile başlasın, konum ve ölçek alsın, üstünde tek satır Türkçe açıklama olsun. Yalnız bu hikâyeye özel şeyi ekleme. Eklemeden sonra `iskelet.c` bu dosyayla derlenmeli (`gcc -fsyntax-only -Idepo/set depo/set/iskelet.c $(pkg-config --cflags cairo)`); derlenmezse eklemeyi geri al. Setin öteki dosyalarını değiştirme. Yeni üretilen ses de `set/banka/` içine mp3 olarak eklenebilir. Hepsi videonun gönderimiyle birlikte gider. Gönderim reddedilirse `git pull --rebase` yapıp bir kez daha dene.
 
+## Araştırmaya dayalı video (kartta `arastirma` varsa)
+Bu video bir mesleğin gerçeğini anlatır; hikâyenin tamamı `arastirma.bilgi` listesindeki kaynaklı bilgilere dayanır. Kullanıcı bunu 23 Aralık 2026'da istedi.
+- `idea` metnindeki olaylar ve sıraları korunur. Yeni olay, kişi, isim, diyalog, kaza, sayı ya da sürpriz EKLENMEZ. Süre, bilgi listesindeki kullanılmamış gerçek ayrıntılarla ve onları gösteren sahnelerle dolar.
+- Topkafa yalnız o işi yapan kişinin yerine geçer. Serbest olan: sahnenin çizimi, kamera, tepki pozu, ses ve ortam. Tepki sahnesi yeni bir olay gibi anlatılmaz.
+- Her altyazı listedeki bir bilgiye dayanmalı; dayanağı olmayan altyazı çıkarılır. "Bir kaynağa göre" denilen bilgi kesin gibi söylenmez.
+- Acı olay saygıyla, şaka yapılmadan anlatılır. Gerçek kişinin adı yazılmaz, yüzü çizilmez.
+- Karta `kaynaklar` [{ad, url}] yaz, YouTube açıklamasının sonuna "Kaynak: ..." ekle. "Hikâye kurgudur" yazma.
+
 ## Üretim sırası
 Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `date +%s000` komutunu o anda yeniden çalıştır ve `at` ile `runAt` alanlarına tam o sayıyı yaz. Saati yuvarlama, tahmin etme, eskisini kullanma.
 1. Önce "Strateji kılavuzu" bölümünü uygula, `kilavuz` alanını yaz. Fikri saniye saniye yaz, hangi hazır parçaların kullanılacağını seç. Kartın `idea` alanını değiştirme, yalnız geliştir.
