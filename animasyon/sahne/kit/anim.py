@@ -79,14 +79,19 @@ def prepare(template, spec, dur, work, three=False):
 CEK = KIT.parents[1] / 'cek.mjs'
 
 
+def olcu(work):
+    """sayfa 864x1536 çiziyorsa (topkafa3d) çekici de o ölçüyle açılır, video yine 1080x1920 olur"""
+    return ['--en', '864', '--boy', '1536'] if 'width:864px;height:1536px' in (work / 'index.html').read_text(encoding='utf-8') else []
+
+
 def render(work, out, dur):
-    run(['node', CEK, work, out, f'{dur:.3f}', '--fps', FPS])
+    run(['node', CEK, work, out, f'{dur:.3f}', '--fps', FPS, *olcu(work)])
 
 
 def snapshots(work, times, out_dir):
     """tam çizim yapmadan birkaç anın resmi"""
     out_dir.mkdir(parents=True, exist_ok=True)
-    run(['node', CEK, work, out_dir / 'an.jpg', '1', '--an', ','.join(f'{t:g}' for t in times)])
+    run(['node', CEK, work, out_dir / 'an.jpg', '1', '--an', ','.join(f'{t:g}' for t in times), *olcu(work)])
 
 
 def sheet(video, out, n=6):
