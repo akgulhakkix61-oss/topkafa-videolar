@@ -64,7 +64,7 @@ Liste `cizim/src/catalog.ts` (39 stil, 4:5) ve `cizim/src/reel/index.ts` (9 stil
 ## Filme koyma (`klip.h`, iskelette hazır bağlı)
     m_klip(c,"pusula",u);                          /* tam ekran arka plan, kam_ac içinde */
     e_klip(c,"rota",u, 680,760, 560,760, 30, 3);   /* kart: merkez x,y, genişlik, yükseklik, köşe, açı */
-Üstüne Topkafa'yı, `f_...` etkilerini ve altyazıyı her zamanki gibi çiz. Topkafa klibe tepki versin: baksın, göstersin, şaşırsın. Klip bitince son karede durur; sahneyi klipten uzun tutma.
+Üstüne Topkafa'yı, `f_...` etkilerini ve altyazıyı her zamanki gibi çiz. Topkafa klibe tepki versin: baksın, göstersin, şaşırsın. Klip bitince son karede durur; sahneyi klipten uzun tutma. Tam ekran klipte de Topkafa'nın ayağı y 1690 civarında, ölçeği 1.4 olsun; aşağı kayarsa altyazı yüzüne biner. `cizim` klibinin ara yazılarını (`grep -n '<text'`) tek tek Türkçeleştir.
 
 ## Süre
 Klip arka planda çizilirken `film.c` yaz. Klip işi toplam en çok 4 dakikadır ve 2. aşamaya eklenir. Dolarsa bekleme: o sahneyi setten çiz. Klip üretilemezse video durmaz.
