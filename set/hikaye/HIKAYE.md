@@ -41,6 +41,9 @@ steps.5 notunu ilerledikçe yaz ("4. sahne canlandı, 2 sahne kaldı.").
 ## Dizide süreklilik
 `onceki` kartın `kaynak` klasöründe `istekler.json` varsa sabit karakter ve mekân tarifleri AYNEN oradan alınır, `karakter.jpg` ikinci referans olur. Önceki bölüm klasik videoysa: mp4 dosyasından yan karakterlerin göründüğü en temiz kareyi çıkar, `kaynak/<yeni ad>/onceki-kare.jpg` olarak depoya gönder ve raw adresini yalnız karakter resmini çizdirirken referans ver; kılık ve renkler aynı kalsın, çizim hikâye modu tarzında olsun.
 
+## Beğenilen videodan hikâye (`hikaye.kaynakVideo` dolu)
+Kullanıcı hazır bir videosunun hikâyesini bu modda baştan yaptırıyor. `kaynakVideo` o videonun kart kimliğidir; YALNIZ okunur, kartına, dosyasına ve paylaşımına dokunulmaz. `hikaye.metin` onun altyazılarıdır: sıra ve anlam aynı kalır, vurgu işaretlerini sen koyarsın. `konusma` alanından `duygu` ve `isaret`, `mekan` alanından yerler alınır; mp4 dosyasının karelerine bakıp olayları ve yan karakterleri tanı, sonra "Dizide süreklilik" bölümündeki gibi hikâye modu tarzında yeniden çiz. Sahne düzeni, kapak ve başlık eskisinden farklı olsun. Kart bir dizinin bölümüyse ("bolum" dolu, `onceki` dolu) ama hikâye başka videodansa, hikâye olduğu gibi anlatılır; önceki bölümden yalnız Topkafa'nın aksesuarı ve bölüm etiketi alınır, araya uydurma bağ yazılmaz.
+
 ## Düzeltme isteği
 `istekler.json` ve klipler `kaynak` klasöründen alınır. Yalnız istenen sahne yeniden çizilir ya da canlandırılır; ötekilere ve sese dokunulmaz. Harcanacak hak, değişen sahne başına en çok 90.
 
