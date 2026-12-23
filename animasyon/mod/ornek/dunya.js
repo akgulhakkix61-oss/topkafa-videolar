@@ -1,0 +1,1 @@
+window.AYAR = {"mod": "dunya", "sure": 3.8, "baslik": "simit isteyen", "birim": "ülke", "merkez": ["İstanbul", 41, 29], "hedefler": [["Londra", 51.5, -0.1], ["Berlin", 52.5, 13.4], ["Kahire", 30, 31.2], ["Moskova", 55.7, 37.6], ["Dubai", 25.2, 55.3], ["Madrid", 40.4, -3.7], ["Nairobi", -1.3, 36.8], ["Delhi", 28.6, 77.2]]};

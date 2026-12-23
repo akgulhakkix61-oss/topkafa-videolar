@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { once } from 'node:events';
 const here = path.dirname(new URL(import.meta.url).pathname);
-const { chromium } = createRequire(path.join(here, 'sahne/kit/package.json'))('playwright-core');
+const { chromium } = createRequire(path.join(here, 'package.json'))('playwright-core');
 const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf('--' + k); return i < 0 ? d : A.splice(i, 2)[1]; };
 const fps = +opt('fps', 30), isci = +opt('isci', 2), an = opt('an', ''), W = +opt('en', 1080), H = +opt('boy', 1920);
 let [src, out, sn] = A; src = path.resolve(src);
