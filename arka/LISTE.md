@@ -19,3 +19,12 @@ Biçim: `ad` | ne var | hava | ışık yerleri (x,y)
 - `kaptan-oda` | kaptan odası, dümenli yuvarlak pencere, deniz, haritalı raflar | gece, mor-turuncu | fener 560,945 ve 790,850, ay 630,515
 - `uzun-koridor` | iki yanı kapılı uzun karanlık koridor, dipte tek mum | gece, koyu mor | mum 545,1050
 - `konak-duvar` | geniş boş duvar, ahşap lambri, iki yanda mum (yazı ve gölge için iyi) | gece, pembe-mor | mum 65,755 ve 1015,755
+- `karli-yamac-gece` | karlı dağ yamacı, dolunay, yıldızlar, boş mavi kar zemin | gece, lacivert-buz mavisi | ay 557,608
+- `karli-yamac-sabah` | karlı dağ yamacı, solgun gökyüzü, geniş boş kar | sabah, açık mavi-şeftali | güneş yok
+- `karli-daglar` | sivri zirveli karlı sıradağlar, çam vadisi, doğan güneş | sabah, mavi-turuncu | güneş 555,925
+- `karli-koy` | karlı ahşap kütük evler, tüten bacalar, karlı sokak | sabah, turkuaz-turuncu | pencere 75,1130 ve 345,915 ve 1000,830 ve 690,1130, baca 1000,390
+- `karli-yol-ayrimi` | karlı çam ormanında geniş yol (ayrım yok, tabela eklenmeli) | gün doğumu, mavi-turuncu | ışık 90,560
+- `karli-orman-gece` | karlı açıklıkta dev yaşlı ağaç, koyu çam ormanı | gece, petrol mavisi | ışık yok
+- `cadir-ici` | eski bez çadırın içi, asılı iki fener, yastıklar, kilim, boş zemin | gece, turuncu | fener 545,980 ve 545,610
+- `kis-kulubu` | eski kayak kulübü odası, kar yağan pencere, raflar, kayaklar, uzun tezgâh | akşam, koyu yeşil | lamba 480,1010
+- `kar-firtinasi` | dağ geçidinde kar fırtınası, dik koyu yamaçlar, boş kar zemin | akşam, buz mavisi | ışık yok
