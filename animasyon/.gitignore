@@ -3,3 +3,4 @@ out/
 .work/
 vendor/
 *.log
+__pycache__/
