@@ -1,0 +1,1 @@
+window.AYAR = {"mod": "telefon", "sure": 3.9, "saat": "09:00", "tarih": "İş ilanları", "aralik": 0.75, "bildirimler": [["İş İlanı", "Kıdemli aroma ustası", "#e8622a"], ["Ücret", "Ne kadar?", "#2f8f5b"]], "duvar": ["#c23a6b", "#6a1f5c", "#1c0f36"], "renk": "#d8457a"};
