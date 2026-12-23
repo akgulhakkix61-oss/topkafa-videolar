@@ -7,6 +7,7 @@
 #include "hareket.h"
 #include "resim.h"
 #include "ekler.h"
+#include "altyazi.h"
 #define SURE 10.0
 /* her sahne kendi saatini u olarak alır (sahne başı 0) */
 static void s1(C*c,double u,double t){kam_ac(c,620,1350,1+.12*sm(0,2.4,u),0,t);m_oda(c,t,0);e_kutu(c,790,1690,1,.0,0xff8a2b,0xfff3c4);cairo_save(c);if(u>1.2){cairo_translate(c,10*sin(u*60)*(1-sm(1.9,2.1,u)),0);}cairo_restore(c);
@@ -17,9 +18,9 @@ static void s4(C*c,double u,double t){kam_ac(c,540,1300,1+.06*sin(u),0,t);m_uzay
 static struct{double bas;void(*ciz)(C*,double,double);int gec;}KUR[]={{0,s1,0},{2.4,s2,0},{4.6,s3,0x4a1a9c},{7.4,s4,0}};/* gec: 0 düz kesme, renk: daire geçişi */
 #define NS (int)(sizeof KUR/sizeof*KUR)
 static void sahne(C*c,double t){int i=NS-1;while(i>0&&t<KUR[i].bas)i--;cairo_save(c);KUR[i].ciz(c,t-KUR[i].bas,t);cairo_restore(c);for(int j=1;j<NS;j++)if(KUR[j].gec)gecis(c,t-KUR[j].bas,KUR[j].gec);}
-/* yazılar: baş, son, metin, renk */
-static struct{double a,b;const char*s;int h;}YAZ[]={{.05,2.2,"Bunu açma dediler",0xffffff},{2.5,4.3,"AÇTIM!",0xffd93d},{5.5,7.2,"Neredeyim ben?",0xffffff},{7.7,9.9,"Burası daha güzel!",0xffd93d}};
-static void yazi(C*c,double t){for(int i=0;i<(int)(sizeof YAZ/sizeof*YAZ);i++)if(t>=YAZ[i].a&&t<YAZ[i].b)baslik(c,YAZ[i].s,340,120,YAZ[i].h,cl((t-YAZ[i].a)/.25),1-sm(YAZ[i].b-.2,YAZ[i].b,t));}
+/* yazılar: baş, son, metin. Karakterin sözü “ ” içinde yazılır, kendiliğinden sarı olur. Dizi videosunda yazi() başına rozet(c,"BÖLÜM 2"); ekle */
+static struct{double a,b;const char*s;}YAZ[]={{.05,2.2,"Kutunun üstünde not vardı."},{2.5,4.3,"“Sakın açma!”"},{5.5,7.2,"Topkafa artık evde değildi."},{7.7,9.9,"“Burası daha güzel!”"}};
+static void yazi(C*c,double t){for(int i=0;i<(int)(sizeof YAZ/sizeof*YAZ);i++)altyazi(c,YAZ[i].s,YAZ[i].a,YAZ[i].b,t);}
 /* kapaklar: an, yazı, renk */
 static struct{double t;const char*s;int h;}KAP[]={{3.7,"SAKIN AÇMA!",0xffd93d},{8.6,"Bak nereye düştüm",0xffffff}};
 int main(int n,char**a){cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_RGB24,W,H);C*c=cairo_create(s);char f[64];

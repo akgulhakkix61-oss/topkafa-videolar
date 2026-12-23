@@ -19,7 +19,7 @@ Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
     cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
     mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
 
-Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
 Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h`, `esya.h` ve `ekler.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
 
 ## Hızlı çalışma
@@ -92,11 +92,30 @@ Kullanıcının kararı: Leonardo YALNIZ RESİM çizer. Videoyu, hareketi, sesi 
 Yuvarlak beyaz kafa, lacivert ceket, beyaz gömlek, iki sarı düğme, koyu gri pantolon, pembe yanak. Karakteri yeniden çizme. Alanlar: `agiz` 0 gülümseme, 1 "O", 2 düz, 3 açık gülme, 4 üzgün; `saskin` 0..1; `bakx`, `baky` -1..1; `lx ly rx ry` el yerleri; `zipla`, `egil`, `basik`, `gozluk`. Ölçek 1.5-2.2 arası iyi durur. Hiç donuk durmaz. Eller kafanın arkasında kalmasın.
 
 ## Kurgu
-- 0-1 sn: ilk karede merak var, olay başlamış olmalı. Kısa bir başlık (en çok 5 kelime).
+- 0-1 sn: ilk karede merak var, olay başlamış olmalı. İlk altyazı en çok 5 kelimedir, ayrıca başlık yazısı konmaz.
 - 1.5-2.5 saniyede bir yeni bir şey olur. Her tekrar öncekinden büyük ya da daha garip.
 - Zirve sona yakın. Son sahne beklenmedik, komik ve sessiz izleyen birinin de anlayacağı kadar açık olmalı. Mümkünse son kare ilk kareye bağlanır.
-- Yazı az: aynı anda tek satır, y 250-420 arası. Üstte 200, altta 350, sağda 140 pikselde önemli şey durmaz (uygulama düğmeleri kaplar).
+- Altyazı ve duygu: aşağıdaki "Altyazı ve duygu biçimi" bölümü ZORUNLUDUR. Üstte 200, altta 350, sağda 140 pikselde önemli şey durmaz (uygulama düğmeleri kaplar).
 - Ses olayla aynı karede başlar.
+
+## Altyazı ve duygu biçimi (her YENİ videoda zorunlu, kullanıcı seçti)
+Kullanıcı bu biçimi 23 Aralık 2026'da kalıcı kural yaptı. Çizen parça `altyazi.h` (iskelette hazır bağlı); `baslik` yalnız kapakta kullanılır, videoda kullanılmaz. Başka çizgi filmin karakteri, sahnesi ya da cümlesi alınmaz, yalnız bu anlatım biçimi uygulanır.
+**Yazı**
+- `altyazi(c, metin, bas, son, t)`: kalın tırnaklı harf, siyah kenar, göğüs hizası (y 1400), 1-3 satır, düz durur. Zıplayan, eğik, renk renk, kelime kelime gelen yazı yok. Karakterin yüzünü kapatıyorsa karakteri yukarı al ya da kamerayı kaydır, yazıyı taşıma.
+- Anlatıcı üçüncü ağızdan konuşur, krem beyazdır. Karakterin ağzından çıkan söz “ ” içinde yazılır, sarı olur. Bir videoda 2-5 karakter sözü olsun; hepsi söz olmasın.
+- Kısa ve tam cümle, sonunda nokta ya da işaret: 2-5 kelime, en çok 7. Ekranda 1.3-3 saniye. Cümleler peş peşe tek bir olayı ilerletir, her cümlede sahnede yeni bir şey olur.
+- Merak cümlesi bölünür: önce virgülle biten kısa parça ("Ama arkasında,"), hemen ardından asıl olay. Videoda en çok 2 kez, biri sona yakın. Büyük harfle bağırma yok.
+- Dizi videosunda üstte `rozet(c,"BÖLÜM 2")` baştan sona durur.
+**Duygu** (yazıyı süsleme, sahneyle anlat; her videoda en az 3 farklı duygu, art arda aynısı yok)
+- Şok, korku: `kam_ac` ile yüze hızlı yakınlaşma (z 1.8-2.3, sars 10-16), `saskin` 1, `d_sok`. Ses tonu: gasps in shock, whispers nervously.
+- Sevgi, özlem: sıcak renkli mekân, `d_kalp`, sakin yakınlaşma. Ses tonu: warm and tender, softly, nostalgic.
+- Kurnazlık, güven, zafer: baş hafif eğik, yan bakış, `d_pirilti`. Ses tonu: smug and playful, chuckles slyly.
+- Tehdit, sır, dönüm: `d_karar` ile her yer kararır, yalnız o kişi ya da eşya aydınlık kalır; `kam_kapat`tan sonra çağrılır. Ses tonu: low and ominous, slow, building tension.
+- Dışarıdan gelen ses: `d_ses` dalgaları. Söz sarı yazılır. Ses tonu sözü söyleyenin duygusudur.
+- Sakin anlatım: yavaş yakınlaşan tek eşya ya da yüz. Ses tonu: calm storyteller, curious.
+- `konusma` alanındaki `isaret` ve `duygu`, sahnede gösterilen duyguyla aynı olmalı. Tırnak işaretleri `yazi` ve `soz` içinde kalır.
+**Denetim (3. aşama)**: yazı yüzü kapatıyor mu, sarı yalnız karakter sözünde mi, ı ş ğ ü ö ç doğru mu, duygu sessiz izlerken de anlaşılıyor mu?
+Dizinin eski bölümünden kopyalanan `film.c` içinde eski `yazi` ve `baslik` kullanımı varsa bunlarla değiştir; karakter ve mekân aynı kalır, eski bölümün videosu değişmez. Düzeltme isteğinde (`duzeltme`) istenmedikçe eski videonun yazı biçimini değiştirme.
 
 ## Düzeltme isteği (kartta `duzeltme` alanı dolu)
 Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu video için yazdığı istektir; yalnız bu videonun içeriği için uygula.
