@@ -2,6 +2,14 @@
 
 Kullanıcı bu kuralları 24 Aralık 2026'da kendisi yazdı. Meslek videoları klasik ve hikâye videolarından AYRI bir türdür. Çizim, altyazı biçimi, seslendirme ve teslim için YAPIM.md geçerlidir; kanca, akış, bitiş, dersler ve kıyas için yalnız bu belge geçerlidir. İkisi çelişirse bu belge kazanır.
 
+## Hazır kurgu: doğrudan sahne ve animasyon
+Kullanıcı kuralı, 24 Aralık 2026: "Fikir var, kurgu hazır, üretimde ayrıca kaynak araştırılmasın." Meslek fikirleri bölümünde kaynaklar araştırılmış, karşılaştırılmış ve kurgu yazılmıştır.
+- Web araması yapma, kaynak linklerini açma, kanal analizi bekleme, Strateji kılavuzunu ve geçmiş video taramasını çalıştırma. Yeni fikir ya da yeni kurgu yazma.
+- Klasikte 1. aşama YOKTUR. Kartı sahiplenirken doğrudan `stage: 2`, `steps: {"2": {at, note: "Sahneler çiziliyor."}}` yaz; `steps.1` yazma. `analizAt` ve `kilavuz` yazılmaz.
+- `idea` cümlelerini sırasıyla sahnelere böl (sahne başına tek satır, yanında bilgi numarası), kara listeye bak, hemen `film.c` yaz. Bu bölme 2. aşamanın içindedir.
+- Uzun cümle altyazıya sığmıyorsa anlamı değişmeden kısa altyazılara bölünür; bilgi, sayı ve koşul düşürülmez.
+- Hikâye modunda senaryo aşaması yalnız hazır kurguyu sahnelere bölmektir.
+
 ## Bilgi (en önemli kural)
 - Bütün bilgi `arastirma.bilgi` listesinden gelir. Listede olmayan olay, kişi, isim, diyalog, kaza, sayı, şart ya da sürpriz EKLENMEZ.
 - `idea` metnindeki bilgiler ve sıraları korunur. Süre, listedeki kullanılmamış gerçek ayrıntılarla dolar, uydurmayla dolmaz.
@@ -36,7 +44,7 @@ YAPIM.md "Animasyon kütüphanesi" bölümündeki altı mod burada `isFikri` kar
 
 ## Ayrı tutulan şeyler
 - Bu türün deposu paneldeki `meslek` koleksiyonudur: `arsiv-*` araştırmalar, `ders-*` yalnız meslek videolarından çıkan dersler, `kurallar`. Klasik ve hikâye videoları bu koleksiyonu OKUMAZ; meslek videosunun kancası ve bitişi onlarda kullanılmaz.
-- YAPIM.md "Strateji kılavuzu" uygulanırken ders `kutuphane` yerine `meslek/ders-<kısa-ad>` belgesinden okunur ve oraya yazılır (alanlar aynı). `kutuphane` kayıtları burada kullanılmaz.
+- Üretim sırasında ders taraması yapılmaz. Yalnız paneldeki `meslek/ders-*` kayıtları varsa okunur ve sahnelemede uygulanır. `kutuphane` kayıtları burada kullanılmaz.
 - Başarı yalnız öteki meslek videolarının ortancasıyla kıyaslanır, aynı uygulama içinde. Beşten az meslek videosu varsa kıyas yapma, "zayıf" ya da "başarısız" deme.
 - YAPIM.md içindeki "Kurgu" açılış ve sürpriz son kuralları, "Top Kafa algoritması" karar ve döngü zorunluluğu, "sorudan sonra son şaşırtma" kuralı bu türde GEÇERSİZDİR. Kara liste ve `rules` kayıtları geçerlidir.
 
