@@ -99,23 +99,31 @@ Yuvarlak beyaz kafa, lacivert ceket, beyaz gömlek, iki sarı düğme, koyu gri 
 - Ses olayla aynı karede başlar.
 
 ## Altyazı ve duygu biçimi (her YENİ videoda zorunlu, kullanıcı seçti)
-Kullanıcı bu biçimi 23 Aralık 2026'da kalıcı kural yaptı. Çizen parça `altyazi.h` (iskelette hazır bağlı); `baslik` yalnız kapakta kullanılır, videoda kullanılmaz. Başka çizgi filmin karakteri, sahnesi ya da cümlesi alınmaz, yalnız bu anlatım biçimi uygulanır.
+Kullanıcı bu biçimi 23 Aralık 2026'da kalıcı kural yaptı. Çizen parça `altyazi.h` (iskelette hazır bağlı); `baslik` videoda kullanılmaz. Başkasının karakteri, sahnesi ya da cümlesi alınmaz, yalnız anlatım biçimi uygulanır.
 **Yazı**
-- `altyazi(c, metin, bas, son, t)`: kalın tırnaklı harf, siyah kenar, göğüs hizası (y 1400), 1-3 satır, düz durur. Zıplayan, eğik, renk renk, kelime kelime gelen yazı yok. Karakterin yüzünü kapatıyorsa karakteri yukarı al ya da kamerayı kaydır, yazıyı taşıma.
-- Anlatıcı üçüncü ağızdan konuşur, krem beyazdır. Karakterin ağzından çıkan söz “ ” içinde yazılır, sarı olur. Bir videoda 2-5 karakter sözü olsun; hepsi söz olmasın.
-- Kısa ve tam cümle, sonunda nokta ya da işaret: 2-5 kelime, en çok 7. Ekranda 1.3-3 saniye. Cümleler peş peşe tek bir olayı ilerletir, her cümlede sahnede yeni bir şey olur.
-- Merak cümlesi bölünür: önce virgülle biten kısa parça ("Ama arkasında,"), hemen ardından asıl olay. Videoda en çok 2 kez, biri sona yakın. Büyük harfle bağırma yok.
-- Dizi videosunda üstte `rozet(c,"BÖLÜM 2")` baştan sona durur.
-**Duygu** (yazıyı süsleme, sahneyle anlat; her videoda en az 3 farklı duygu, art arda aynısı yok)
-- Şok, korku: `kam_ac` ile yüze hızlı yakınlaşma (z 1.8-2.3, sars 10-16), `saskin` 1, `d_sok`. Ses tonu: gasps in shock, whispers nervously.
-- Sevgi, özlem: sıcak renkli mekân, `d_kalp`, sakin yakınlaşma. Ses tonu: warm and tender, softly, nostalgic.
-- Kurnazlık, güven, zafer: baş hafif eğik, yan bakış, `d_pirilti`. Ses tonu: smug and playful, chuckles slyly.
-- Tehdit, sır, dönüm: `d_karar` ile her yer kararır, yalnız o kişi ya da eşya aydınlık kalır; `kam_kapat`tan sonra çağrılır. Ses tonu: low and ominous, slow, building tension.
-- Dışarıdan gelen ses: `d_ses` dalgaları. Söz sarı yazılır. Ses tonu sözü söyleyenin duygusudur.
-- Sakin anlatım: yavaş yakınlaşan tek eşya ya da yüz. Ses tonu: calm storyteller, curious.
-- `konusma` alanındaki `isaret` ve `duygu`, sahnede gösterilen duyguyla aynı olmalı. Tırnak işaretleri `yazi` ve `soz` içinde kalır.
-**Denetim (3. aşama)**: yazı yüzü kapatıyor mu, sarı yalnız karakter sözünde mi, ı ş ğ ü ö ç doğru mu, duygu sessiz izlerken de anlaşılıyor mu?
-Dizinin eski bölümünden kopyalanan `film.c` içinde eski `yazi` ve `baslik` kullanımı varsa bunlarla değiştir; karakter ve mekân aynı kalır, eski bölümün videosu değişmez. Düzeltme isteğinde (`duzeltme`) istenmedikçe eski videonun yazı biçimini değiştirme.
+- `altyazi(c, metin, bas, son, t)`: kalın tırnaklı harf, siyah kenar, göğüs hizası (y 1400), 1-3 satır, düz durur. Zıplayan, eğik, kelime kelime gelen yazı yok. Karakterin yüzünü kapatıyorsa karakteri ya da kamerayı kaydır, yazıyı taşıma.
+- **Kilit söz sarı.** Her altyazıda cümlenin duygusunu taşıyan 1-3 kelime `*` içine alınır ve sarı olur: `Kimse *inanmadı.*` Gerisi beyaz kalır. Hep son kelime olmasın, en önemli olan olsun. Lafı gediğine koyan kısa bir karakter sözü bütünüyle sarı olabilir, videoda en çok 2 kez. Merak cümlesinin ilk parçası vurgusuz kalır. `bolum.senaryo` içinde `vurgu` varsa sarı olacak parça odur.
+- Anlatıcı üçüncü ağızdan konuşur. Karakterin ağzından çıkan söz “ ” içinde yazılır; videoda 2-6 karakter sözü olsun.
+- Kısa ve tam cümle, sonunda nokta ya da işaret: 2-5 kelime, en çok 7. Ekranda 1.3-3 saniye. Her cümlede sahnede yeni bir şey olur.
+- Merak cümlesi bölünür: önce virgülle biten kısa parça ("Ama arkasında,"), ardından asıl olay. En çok 2 kez, biri sona yakın.
+- Dizi videosunda üstte `rozet(c,"2. BÖLÜM")` durur.
+**Duygu** (yazı süslenmez, sahne anlatır; en az 3 farklı duygu, art arda aynısı yok)
+- Şok, korku: `kam_ac` ile yüze hızlı yakınlaşma (z 1.8-2.3, sars 10-16), `saskin` 1, `d_sok`.
+- Kahkaha, alay: `d_zemin(c,0,t)` sarı zemin, çarparak gelen `d_damga(...,"HAHAHA",...)`.
+- Öfke, patlama: `d_zemin(c,1,t)` kırmızı ışınlı zemin, yakın plan, açık ağız.
+- Sevgi, özlem: sıcak mekân, `d_kalp`. Kurnazlık, zafer: yan bakış, `d_pirilti`.
+- Tehdit, sır, dönüm: `d_karar` (kam_kapat'tan sonra), yalnız o kişi aydınlık. Gece, sonuç: `d_zemin(c,2,t)`.
+- Anlatılan şey gösterilir: karakter bir şey söylerken ya da düşünürken `d_balon` içinde resmi çizilir. Hüküm `d_damga` ile basılır (tip 1 "HÂLÂ YOK", tip 2 "AFERİN", tip 3 sarı lakap etiketi). Sesin geldiği yer `d_ses`.
+- Renkli zemin 1-2 saniyelik tepki sahnesidir; olayın kendisi mekânda geçer.
+**Akış** (30 saniyeden uzun videoda): 0-4 sn hikâyenin en ilginç özeti iki cümleyle; dizi ise ardından 2.5 sn `d_jenerik`; sonra olay sırayla; sona yakın `d_soru` kartı (seyirciye tek soru, YORUMA YAZ); sorudan SONRA 4-6 saniyelik son şaşırtma. 30 saniyeden kısa videoda jenerik yoktur, soru kartı en çok 3 sn sürer.
+**Ses tonu** (`konusma` içindeki `isaret` ve `duygu`)
+- Anlatıcı sakin, alçak ve düz konuşur, cümle sonunda sesi düşer: calm storyteller, matter-of-fact.
+- Karakter sözü anlatıcıdan belirgin canlı ve tizdir; her karakterin tonu ayrı olur: bright and eager, childlike excitement, tired and disappointed.
+- Şaka ve dönüm cümlesi bağırılmaz, daha kısık ve yavaş söylenir: deadpan, quiet and slow. Bağırma yalnız öfke patlamasındadır.
+- Altyazılar arasında 0.3-0.6 saniye boşluk, dönümden önce 0.8-1 saniye sessizlik bırak.
+- `yazi` ve `soz` alanlarına `*` yazılmaz; tırnaklar kalır. Ton, sahnede gösterilen duyguyla aynıdır.
+**Denetim (3. aşama)**: yazı yüzü kapatıyor mu, her cümlede doğru söz mü sarı, ı ş ğ ü ö ç doğru mu, ekranda `*` kalmış mı, duygu sessiz izlerken de anlaşılıyor mu?
+Dizinin eski bölümünden kopyalanan `film.c` içindeki eski `yazi` ve `baslik` bunlarla değiştirilir; karakter ve mekân aynı kalır, eski bölümün videosu değişmez. Düzeltme isteğinde (`duzeltme`) istenmedikçe eski videonun yazı biçimini değiştirme.
 
 ## Düzeltme isteği (kartta `duzeltme` alanı dolu)
 Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu video için yazdığı istektir; yalnız bu videonun içeriği için uygula.
