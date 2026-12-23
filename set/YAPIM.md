@@ -2,6 +2,9 @@
 
 Amaç: mekânı, eşyayı, hareketi ve sesi baştan yapmadan, vaktini hikâyeye ve komikliğe ayırmak. Kalite önce gelir; hız hazır parçalardan ve işleri birleştirmekten kazanılır.
 
+## Önce türe bak
+Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir.
+
 ## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
 Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda atla. Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
 - **Silinen kart** (`silindi` 0'dan büyük): Son silinenler'de bekliyor. Üretme, düzeltme, listelere ve sayılara katma. Üretim sürerken silinirse dur. Alanı sen değiştirme.
@@ -65,16 +68,10 @@ Panelde settings/topkafa kaydını oku. `acik` false ise bu bölümü atla; kay�
 - **Hareket** `h_...`: bekle, konus, yuru, kos, zipla, sasir, korku, dans, goster, dusun, salla, uzgun, yorul. İki hareket arası `h_gec(a,b,k)`. Düşme ve dönme `topkafa_don`. Kamera `kam_ac` ... `kam_kapat`, geçiş `gecis`.
 - **Ses** (`ses.py` içindeki OLAY satırı): dusme vurus hizli hizli_uzun tak metal cam buyu kotu iyi bulus parilti tik para hata zipla kazandi guc dolum dolum_uzun bip patlama sonme isinlan zap ruzgar yagmur esinti; Topkafa mırıltıları s_hmm s_aa s_oo s_vay s_eyvah s_hihi s_ay s_tamam s_nerede s_uf. MUZIK: neseli, gizemli, gergin, epik, sakin, yok.
 
-## Leonardo resimleri (arka planlar)
-Kullanıcının kararı: Leonardo YALNIZ RESİM çizer. Videoyu, hareketi, sesi ve yazıyı biz yaparız; Leonardo'ya video, ses ya da agent işi yaptırma. Hedef daha kaliteli ve daha canlı görüntü. Her videoda ana mekânlar Leonardo resmi olsun.
-1. **Önce hazır olana bak:** `depo/arka/LISTE.md` (al: `cd depo && git sparse-checkout add /arka/LISTE.md`). Uyan resim varsa onu al (`git sparse-checkout add /arka/<ad>.jpg`, sonra `is/arka/` içine kopyala, `bash resim.sh <ad>`). Hak gitmez. Ama son üç videoda kullanılmış mekânı tekrar kullanma.
-2. **Yenisini çizdir:** Leonardo aracı `mcp__Leonardo_MCP__generate` (ToolSearch ile yükle; sonucu `get_generation` ile al). İstek: {"model":"flux-schnell","parameters":{"prompt":"...","width":864,"height":1536,"quantity":1,"style_ids":["645e4195-f63d-4715-a3f2-3fb1e6eb8c70"],"prompt_enhance":"OFF"}}. Bir resim 3 hak. Bir videoda EN ÇOK 12 yeni resim (36 hak); 10 saniyelik videoda 3-4 yeter. Başka, daha pahalı model kullanma. İstekleri 1. aşamada, sahne planı biter bitmez hepsini aynı adımda gönder; onlar çizilirken film.c yaz.
-3. **İstek metni İngilizce**, kalıp: "Flat 2D cartoon background for a children's animation, <yer, zaman, ışık, renkler>, clean bold simple shapes, smooth flat colors, empty ground in the lower third, no people, no characters, no text, no letters, no watermark". Bir videonun bütün resimlerinde renk ve ışık tarifi aynı kalsın ki sahneler aynı dünyadan dursun. Gerçek kişi, marka, tanınan karakter ya da yaşayan sanatçı adı yazma. Topkafa'yı ASLA Leonardo'ya çizdirme, o hep `topkafa()` ile çizilir.
-4. **İndir:** `bash resim.sh <ad> <adres>` sonra resme bak. İçinde insan, yazı ya da bozukluk varsa bir kez yeniden iste, yine olmazsa hazır mekân kullan.
-5. **Canlandır:** resim tek başına donuk durur. Her resimli sahnede en az üçü olsun: yavaş kamera (`kam_ac`, yakınlık en az 1.03), resimdeki ışıkların üstüne `f_titrek`, havada `f_ucusan` (ateş böceği, toz, kar, yağmur, köz, yaprak), sahnede hareket eden bizim eşyalarımız ya da kişilerimiz, `f_ortam` (karakterlerden sonra). Topkafa'nın altına `shadow` koy, ayakları resimdeki zemine bassın.
-6. **Sakla:** yeni resmi `is/arka/<ad>.jpg` dosyasından `depo/arka/` içine kopyala, LISTE.md sonuna bir satır ekle, videoyla aynı gönderimde yolla (`git add --sparse arka`). `kaynak/` klasörüne resim koyma, film adından bulunur.
-7. **Kaç hak gitti:** 8. aşama notunda ve kartın `log` alanında söyle (örnek: "Leonardo: 4 resim, 12 hak."). Hazır resim kullandıysan "yeni hak gitmedi" de.
-8. **Leonardo açılmazsa, izin çıkmazsa ya da hak biterse** video durmaz: setteki hazır mekânlarla devam et ve log alanına "Leonardo açılmadı, hazır mekânlarla yapıldı." yaz. Kullanıcıya ait hak satın alma ya da ayar değiştirme işlemi yapma.
+## Arka plan resimleri (klasik videolar)
+Kullanıcının kararı (23 Aralık 2026): Leonardo'nun resmi de videosu da YALNIZ hikâye modunda kullanılır (`hikaye/HIKAYE.md`). Klasik videoda Leonardo'ya hiçbir iş gönderilmez, hak harcanmaz.
+1. **Hazır resimler:** `depo/arka/LISTE.md` (al: `cd depo && git sparse-checkout add /arka/LISTE.md`). Daha önce çizilmiş, uyan resim varsa kullan (`git sparse-checkout add /arka/<ad>.jpg`, sonra `is/arka/` içine kopyala, `bash resim.sh <ad>`). Son üç videoda kullanılmış mekânı tekrar kullanma. Uyan yoksa mekânı setten kur ya da kendin çiz.
+2. **Canlandır:** resim tek başına donuk durur. Her resimli sahnede en az üçü olsun: yavaş kamera (`kam_ac`, yakınlık en az 1.03), resimdeki ışıkların üstüne `f_titrek`, havada `f_ucusan` (ateş böceği, toz, kar, yağmur, köz, yaprak), sahnede hareket eden bizim eşyalarımız ya da kişilerimiz, `f_ortam` (karakterlerden sonra). Topkafa'nın altına `shadow` koy, ayakları resimdeki zemine bassın.
 
 ## Videolar birbirine benzemesin
 - Hazır parçalar başlangıçtır. Her videoda hikâyeye özel en az iki yeni şey çiz (o konunun eşyası, kılığı, yaratığı, tabelası). Topkafa'ya konuya uygun bir ayrıntı ekle (şapka, pelerin, forma rengi gibi, kafasının ya da gövdesinin üstüne çizerek).
@@ -139,7 +136,7 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 - Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote` alanlarını boşalt (""), `sessizId` ve `ses` alanlarını "Otomatik seslendirme" bölümüne göre YENİDEN yaz (eskisi kalmasın), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
 
 ## Dizi bölümü (kartta `bolum` alanı dolu)
-Bu kart bir dizinin YENİ bölümüdür. Fikir ve senaryo panelde yazıldı, kullanıcı gördü ve gönderdi. Yeniden fikir arama, senaryo yazma; doğrudan çizime geç.
+Bu kart bir dizinin YENİ bölümüdür. Fikir ve senaryo panelde yazıldı, kullanıcı gördü ve gönderdi. Yeniden fikir arama, senaryo yazma. `tur` "hikayeModu" ise çizim `hikaye/HIKAYE.md` ile yapılır ("Dizide süreklilik" bölümü dahil); aşağıdaki `film.c` kopyalama yalnız klasik bölüm içindir.
 - **Eski bölüme ASLA yazma.** Bütün yazmalar yalnız bu kartın kimliğine yapılır. `onceki` kartı ve dizinin öteki kartları yalnız okunur. Yeni bölümün mp4 dosyası, `kaynak/` klasörü ve kapakları yeni adla kaydedilir (örnek: topkafa-dort-anahtar-2-bolum.mp4, kaynak/dort-anahtar-2). Aynı adda dosya ya da klasör varsa üstüne yazma, başka ad seç.
 - 0. bölümdeki analiz kapısı geçerlidir. Hafıza, strateji kılavuzu taraması ve yeni fikir arama ATLANIR.
 - **1. aşama kısa:** `onceki` kartın `konusma`, `mekan` ve `kaynak` alanlarını oku, o `kaynak` klasöründeki `film.c` ve `ses.py` dosyalarını al. Karakterlerin çizimi, renkleri, sesleri ve mekân resimleri oradan aynen kopyalanır; yalnız sahneler yenidir. steps.1 notuna `bolum.kaldigi` alanını tek kısa cümleyle yaz ("Kaldığımız yer: ..."). Hemen 2. aşamaya geç.

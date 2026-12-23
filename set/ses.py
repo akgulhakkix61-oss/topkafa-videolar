@@ -6,6 +6,8 @@ OLAY=[(.3,'s_hmm',1,-.2),(1.3,'s_oo',1,-.2),(1.3,'zipla',.5,0),(3.2,'dolum',.7,.
 MUZIK='neseli'   # neseli, gizemli, gergin, epik, sakin, yok
 MGUC=.15
 CIK='mix.wav'
+import os,json
+if os.path.exists('olay.json'):_o=json.load(open('olay.json'));OLAY=[tuple(x) for x in _o['olay']];MUZIK=_o['muzik']   # hikâye modu olayları kur.py'den alır
 if len(sys.argv)>2:   # "sesli": konuşmalı sürüm. Karakter sesleri (s_...) ve müzik çıkar, efektler seyrekleşir
     MUZIK='yok';CIK='mix-sesli.wav';sec=[]
     for o in sorted((o for o in OLAY if not o[1].startswith('s_')),key=lambda o:-o[2]):

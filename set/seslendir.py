@@ -33,6 +33,7 @@ for k in range(1,n+1):
 K=[m-1]
 for k in range(n,0,-1):K.append(G[k,K[-1]])
 K=K[::-1];S=[D[K[k]][1] for k in range(n)];E=[D[K[k+1]][0] for k in range(n)]
+if ef=='olc':json.dump([round((E[k]-S[k])*h/SR+.09,3) for k in range(n)],open(cik,'w'));sys.exit()   # yalnız cümle sürelerini yazar (hikâye modu)
 sr,M=w.read(ef);M=M.astype(float)/32768;N=len(M);O=np.zeros(N);once=0;sorun=0
 for k in range(n):
     p=v[max(0,S[k]*h-int(.03*SR)):E[k]*h+int(.09*SR)].copy();sonraki=Y[k+1][0] if k+1<n else N/SR
