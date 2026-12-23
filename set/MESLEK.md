@@ -1,0 +1,46 @@
+# Meslek videosu rehberi (yalnız kartta `arastirma` varsa)
+
+Kullanıcı bu kuralları 24 Aralık 2026'da kendisi yazdı. Meslek videoları klasik ve hikâye videolarından AYRI bir türdür. Çizim, altyazı biçimi, seslendirme ve teslim için YAPIM.md geçerlidir; kanca, akış, bitiş, dersler ve kıyas için yalnız bu belge geçerlidir. İkisi çelişirse bu belge kazanır.
+
+## Bilgi (en önemli kural)
+- Bütün bilgi `arastirma.bilgi` listesinden gelir. Listede olmayan olay, kişi, isim, diyalog, kaza, sayı, şart ya da sürpriz EKLENMEZ.
+- `idea` metnindeki bilgiler ve sıraları korunur. Süre, listedeki kullanılmamış gerçek ayrıntılarla dolar, uydurmayla dolmaz.
+- Sahne planında her altyazının yanına dayandığı bilginin numarasını yaz. Numarası olmayan altyazı çıkarılır. Yalnız açılış sorusu ve bitiş cümlesi numarasızdır.
+- Araştırmada eksik ya da çelişkili olan şey açıkça söylenir: "Net veri yok", "Bölgeden bölgeye değişiyor".
+- Topkafa yalnız o işi yapan kişinin yerine geçer. Gerçek kişinin adı yazılmaz, yüzü çizilmez. Acı olay saygıyla, şakasız anlatılır.
+
+## Akış (dört bölüm, sırası değişmez)
+1. **Açılış, 0-4 sn:** ilk cümle mesleği söyler ve "ne kadar kazanıyor?" diye sorar. Örnek: "Sualtı kaynakçısı ne kadar kazanıyor?" Cevap burada VERİLMEZ, ardından işin en çarpıcı gerçeği gelir.
+2. **İş ve zorluğu, sürenin yarısından çoğu:** gün nasıl geçer, ne yapılır. Zorluk "yorucu" diye geçiştirilmez; fiziksel yük, saat, stres, müşteri ya da saha riski, giriş maliyeti, eğitim süresi gibi en az üç somut şeyle gösterilir. "Herkes yapar", "sıfır risk" gibi sözler yasaktır.
+3. **Kazanç, sona yakın:** iş anlatıldıktan SONRA söylenir. Tek kesin rakam verilmez, aralık verilir. Ülke ya da şehir, yıl, net ya da brüt, giriş ya da kıdemli olduğu söylenir ya da rakamın altında küçük yazıyla gösterilir. Kaynak net mi brüt mü demiyorsa öyle yazılır. Prim, yemek, bahşiş, vardiya farkı, vergi ve sigorta bilgisi varsa kısaca eklenir.
+4. **Kapanış:** bu türe özel tek bir bitiş cümlesi. `idea` hangisiyle bitiyorsa o kullanılır:
+   - "Sen olsan bu işi yapar mıydın? Yorumlara yaz."
+   - "Maaşı nasıl buldun? Yorumlara yaz."
+   - "Bu iş sana göre mi? Yorumlara yaz."
+   Sorudan sonra yeni olay gelmez. Son kare ilk kareye bağlanabilir ama yeni bilgi söylenmez.
+
+## Animasyon (bu türde ağırlık animasyondadır)
+YAPIM.md "Animasyon kütüphanesi" bölümündeki altı mod burada `isFikri` kartındaki gibi kullanılır: 4-8 klip. Hepsini değil, bilgiye uyanları seç, aynı mod en çok 2 kez.
+- Açılış: `telefon` (iş ilanı ya da çağrı) veya `dunya` (işin yapıldığı yerler).
+- İşin akışı: `harita` (gidilen yol), `hologram` (çalışılan yer, tehlikeli nokta).
+- Zorluk ve alet: `parca` (aletin ya da giysinin katmanları).
+- Kazanç anı: `para`. Adımlar aralığın alt ve üst ucudur, sayı altyazıyla aynıdır.
+- Kapanış setteki mekânda, Topkafa büyükken geçer.
+- Ekranda aynı anda altyazı dışında en çok bir büyük rakam ve bir kısa etiket durur. Maaş aralığı, saat ve kritik şart söylendiği anda büyük ve net görünür, sonra kaybolur.
+- Klipteki yazı ve sayılar da bilgi listesinden gelir. Listede olmayan yer, tutar ya da bildirim yazılmaz.
+
+## Yasal ve etik sınır
+- Kayıt dışı çalışma, vergi kaçırma ya da yasa dışı kazanç "ek gelir" gibi gösterilmez.
+- Ehliyet, belge ya da şirket kurma gerekiyorsa güncel şart ve yılı söylenir. Kesin hukuk ya da para öğüdü verilmez.
+- Tehlikeli işin yöntemi öğretilmez.
+
+## Ayrı tutulan şeyler
+- Bu türün deposu paneldeki `meslek` koleksiyonudur: `arsiv-*` araştırmalar, `ders-*` yalnız meslek videolarından çıkan dersler, `kurallar`. Klasik ve hikâye videoları bu koleksiyonu OKUMAZ; meslek videosunun kancası ve bitişi onlarda kullanılmaz.
+- YAPIM.md "Strateji kılavuzu" uygulanırken ders `kutuphane` yerine `meslek/ders-<kısa-ad>` belgesinden okunur ve oraya yazılır (alanlar aynı). `kutuphane` kayıtları burada kullanılmaz.
+- Başarı yalnız öteki meslek videolarının ortancasıyla kıyaslanır, aynı uygulama içinde. Beşten az meslek videosu varsa kıyas yapma, "zayıf" ya da "başarısız" deme.
+- YAPIM.md içindeki "Kurgu" açılış ve sürpriz son kuralları, "Top Kafa algoritması" karar ve döngü zorunluluğu, "sorudan sonra son şaşırtma" kuralı bu türde GEÇERSİZDİR. Kara liste ve `rules` kayıtları geçerlidir.
+
+## Teslim
+- Karta `kaynaklar` [{ad, url}] yaz, YouTube açıklamasının sonuna "Kaynak: ..." ekle. Kazanç için yıl ve yer açıklamada da geçer. "Hikâye kurgudur" yazma.
+- Başlıkta tek kesin maaş rakamı verilmez.
+- Karta `algoritma` yerine `meslekPlan` [{altyazi, no}] yaz: her altyazının dayandığı bilgi numaraları.

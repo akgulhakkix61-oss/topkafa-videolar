@@ -13,7 +13,7 @@ Kullanıcının `topkafaai-senaryo` skill'i (Skill aracında `anthropic-skills:t
 - Soru sorulmaz. Kart cevaptır: `hikaye.metin`, `hikaye.ton` ve `hikaye.tonNot` (kullanıcının kendi anlatım isteği, önce gelir), `seconds`, format her zaman dikey 9:16.
 - Skill'deki karakter kitabı KULLANILMAZ, başka kanalın karakterleridir. Başrol her zaman Topkafa. Yan karakterler özgün tasarlanır.
 - Topkafa'nın ağzı ve pembe yanağı vardır; "yüz boş kalır" kuralı onun için geçersizdir.
-- Kartta `arastirma` varsa YAPIM.md "Araştırmaya dayalı video" bölümü zorunludur: uydurma olay, kişi ve diyalog eklenmez.
+- Kartta `arastirma` varsa meslek videosudur: `../MESLEK.md` belgesinin bilgi, akış, kazanç, bitiş ve yasal sınır kuralları bu belgeden önce gelir (altı animasyon modu hikâye modunda yine kullanılmaz). Kartta `arastirma` yoksa o belge okunmaz.
 - Süreleri ses belirler, kelime tahmini değil. Dosya, SRT, tablo çıktısı verilmez.
 Kullanıcı yeni hikâye skill'i eklerse adı buraya yazılır; yalnız burada kullanılır.
 
