@@ -80,13 +80,14 @@ Kullanıcının kararı (23 Aralık 2026): Leonardo'nun resmi de videosu da YALN
 2. **Canlandır:** resim tek başına donuk durur. Her resimli sahnede en az üçü olsun: yavaş kamera (`kam_ac`, yakınlık en az 1.03), resimdeki ışıkların üstüne `f_titrek`, havada `f_ucusan` (ateş böceği, toz, kar, yağmur, köz, yaprak), sahnede hareket eden bizim eşyalarımız ya da kişilerimiz, `f_ortam` (karakterlerden sonra). Topkafa'nın altına `shadow` koy, ayakları resimdeki zemine bassın.
 
 ## Animasyon kütüphanesi (klasik videolar, gerekince)
-Kullanıcı 23 Aralık 2026'da dört animasyon paketi verdi ve klasik videolarda ihtiyaç duyulunca kullanılmasını istedi. Depodaki `animasyon/` klasöründe 70 stil var: 3 boyutlu Topkafa, hologram, rota haritası, büyüyen grafik, sessiz film, gölge oyunu, kâğıt kesme, piksel oyun, zaman çizelgesi gibi.
+Kullanıcı 23 Aralık 2026'da dört animasyon paketi verdi ve klasik videolarda ihtiyaç duyulunca kullanılmasını istedi. Depodaki `animasyon/` klasöründe 69 stil var: hologram, rota haritası, büyüyen grafik, sessiz film, gölge oyunu, kâğıt kesme, piksel oyun, zaman çizelgesi gibi.
 - Sahne planını yazarken her sahneye sor: setteki mekân ve eşya bunu yeterince iyi anlatıyor mu? Bir sahne başka bir stille belirgin biçimde daha anlaşılır ya da çarpıcı olacaksa kütüphaneyi kullan. Gerekmiyorsa hiç indirme.
 - Kullanacaksan: `cd depo && git sparse-checkout add '/animasyon/' && cd ..`, `depo/animasyon/KULLANIM.md` belgesini baştan sona oku, `LISTE.jpg` resmine bak. Kurulum, süre sınırı ve yasaklar orada. Yalnız oradaki `kur.sh` çalıştırılır.
-- Klip `klip.h` ile filme girer (`m_klip`, `e_klip`); Topkafa, altyazı, ses ve kapak yine bu rehberdeki gibi yapılır. En çok 3 klip (iş fikri videoları hariç).
+- Klip `klip.h` ile filme girer (`m_klip`, `e_klip`); Topkafa, altyazı, ses ve kapak yine bu rehberdeki gibi yapılır. En çok 3 klip.
 - Son üç klasik videoda kullanılan stili tekrar kullanma; kullandığını kartın `mekan` alanına da yaz ("oda 2, animasyon hologram").
 - **Beğeni kapısı (kullanıcı kuralı):** klipten önce mutlaka kare al ve bak. Görüntü saçma, anlamsız, bozuk, sönük ya da setteki çizimden zayıfsa o stili KULLANMA; başka stil dene ya da sahneyi setten çiz. Stil, kullanılmış olsun diye konmaz.
-- **İş fikri videoları (kartta `isFikri` varsa):** kullanıcı bunlarda özellikle 3 boyutlu görüntü istiyor. Önce `topkafa3d` (3 boyutlu Topkafa ve kişiler), gerekirse öteki 3 boyutlu stiller. Açılış, karar anı ve son sahne 3 boyutlu olsun: en çok 6 klip, toplam 18-24 saniye; kalanı setteki çizimle yapılır. 3 boyutlu sahneler tek html içinde, aynı mahalle ve aynı kişilerle kurulur, kapaklar da 3 boyutlu kareden alınır. Çizim yaklaşık 9-12 dakika sürer, 2. aşama bu kartlarda o kadar uzayabilir; beklerken `film.c`, sesler ve metinler yazılır. Çizim sürerken 5 dakikada bir karttaki `runAt` yenilenir.
+- **Topkafa'nın görünümü değişmez (kullanıcı kuralı, 24 Aralık 2026):** Topkafa her videoda yalnız `topkafa.h` içindeki 2 boyutlu çizimdir. 3 boyutlu, bloklu, oyuncak gibi ya da başka stilde Topkafa YAPILMAZ. Kütüphane yalnız arka plan, eşya ve bilgi sahnesi içindir.
+- **3 boyutlu stiller kullanılmaz:** kullanıcı 3 boyutlu örneği beğenmedi. Yasak olanlar: sahne `roblox`, `sims`, `ps2`, `minecraft`, `low-poly`, `zach-d-films`; cizim 57, 58, 59, 62, 80. İş fikri videolarında da geçerlidir. Kullanıcı beğendiği animasyonların görsellerini gönderecek; gelince burası ona göre yazılır, o zamana kadar iş fikri videoları setin alışılmış 2 boyutlu çizimiyle yapılır.
 - Hikâye modunda kullanılmaz.
 
 ## Videolar birbirine benzemesin

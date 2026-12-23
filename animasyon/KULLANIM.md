@@ -5,7 +5,7 @@ Kullanıcının 23 Aralık 2026'da verdiği dört paket. Klasik videonun bir sah
 Önce `LISTE.jpg` resmine bak: her stilin bir karesi, adı ve hızı orada. Süreler 5 saniyelik klip içindir ve ölçülmüştür. Yeşil: rahat kullan. Sarı: bir tane, kısa. Kırmızı: yalnız 1 saniyelik klip ya da tek kare. Listedeki resimler paketin örneğidir, videoda aynısı çizilmez.
 
 ## Önce bunlar
-- **3 boyutlu Topkafa** (`sahne/skills/topkafa3d/SKILL.md`): kullanıcının beğendiği görünüm. İş fikri videolarının ana stili, öteki klasik videolarda da kullanılabilir.
+- **Topkafa değişmez, 3 boyutlu stiller yasak:** ayrıntısı YAPIM.md "Animasyon kütüphanesi" bölümünde. Aşağıda ve `LISTE.jpg` resminde görünseler de `roblox`, `sims`, `ps2`, `minecraft`, `low-poly`, `zach-d-films`, 57, 58, 59, 62, 80 kullanılmaz.
 - **Beğeni kapısı:** her stilde önce kare al, bak. Saçma, bozuk ya da zayıf görünüyorsa kullanma.
 
 ## Ne zaman
@@ -21,11 +21,11 @@ Kullanıcının 23 Aralık 2026'da verdiği dört paket. Klasik videonun bir sah
 | Uzay, ölçek | sahne `kurzgesagt`, tarif `karadelik` |
 | Gece, gerilim, geri sayım | tarif `neon` |
 | Çarpan tek söz | tarif `parcacik` |
-| Oyun dünyası, komik abartı | sahne `ps2`, `sims`, `roblox`, `minecraft`, cizim `64-pixel-art-rpg` |
-| "Şöyle olsaydı" açıklaması | sahne `stick-figure`, `zach-d-films` |
+| Oyun dünyası, komik abartı | cizim `64-pixel-art-rpg` |
+| "Şöyle olsaydı" açıklaması | sahne `stick-figure` |
 
 ## Kurallar
-1. **En çok 3 klip**, her biri 2-5 saniye (iş fikri videolarında en çok 6 klip, toplam 18-24 saniye, YAPIM.md'deki kurala göre). Videonun çoğu Topkafa'nın kendi dünyasında geçer; stil yalnız o sahneye girer.
+1. **En çok 3 klip**, her biri 2-5 saniye. Videonun çoğu Topkafa'nın kendi dünyasında geçer; stil yalnız o sahneye girer.
 2. **Hazır örnek hikâye aynen kullanılmaz** (çaydanlık, araba kovalayan nine, lavlı sınıf, istasyondaki köpek, korsan, zırh). Stil kalır, nesneler ve olay bu videonun hikâyesinden gelir. `map-route`, `graph`, `dan-koe`, `minimalistic-graphics` ve tarifler ayarla değişir, hemen kullanılabilir.
 3. **Ekrandaki her yazı Türkçe.** `cizim` örneklerinde İngilizce yazı var: kopyada hepsini değiştir, karelerde denetle. Altyazıyı klip değil `film.c` çizer; kliplerin kendi altyazısını boş bırak.
 4. Sayı, tarih, harita ve haber uydurulmaz; `gazete-haberi` ve `kanit-masasi` gerçek haber ya da belge gibi sunulmaz. Marka, oyun ve kanal adı ne ekranda ne metinlerde geçer.
@@ -46,7 +46,7 @@ Başka paket kurulmaz, başka siteden bir şey indirilmez. `depo/animasyon` içi
     node ../depo/animasyon/cek.mjs ani/pusula klip/pusula.mp4 5
 `murekkep` için `cizim` listesine kendi çizgilerini, `hologram` için `parcalar` listesine kendi nesneni yaz (açıklama `ayar.js` ve `stiller.js` başında).
 
-## 2. sahne (15 stil ve 3 boyutlu Topkafa)
+## 2. sahne (15 stil)
     echo '{"destination":"Eski Liman","minutes":9,"distance":2.8}' > ani/rota.json
     python3 ../depo/animasyon/sahne/skills/map-route/build.py ani/rota.json --snap 1.5,3   # ani/rota.snaps/ içine bakmalık kare
     python3 ../depo/animasyon/sahne/skills/map-route/build.py ani/rota.json && cp ani/rota.mp4 klip/rota.mp4
@@ -71,7 +71,7 @@ Liste `cizim/src/catalog.ts` (39 stil, 4:5) ve `cizim/src/reel/index.ts` (9 stil
 Üstüne Topkafa'yı, `f_...` etkilerini ve altyazıyı her zamanki gibi çiz. Topkafa klibe tepki versin: baksın, göstersin, şaşırsın. Klip bitince son karede durur; sahneyi klipten uzun tutma. Tam ekran klipte de Topkafa'nın ayağı y 1690 civarında, ölçeği 1.4 olsun; aşağı kayarsa altyazı yüzüne biner. `cizim` klibinin ara yazılarını (`grep -n '<text'`) tek tek Türkçeleştir.
 
 ## Süre
-Klip arka planda çizilirken `film.c` yaz. Klip işi toplam en çok 4 dakikadır (iş fikri videosunda 12) ve 2. aşamaya eklenir. Dolarsa bekleme: o sahneyi setten çiz. Klip üretilemezse video durmaz.
+Klip arka planda çizilirken `film.c` yaz. Klip işi toplam en çok 4 dakikadır ve 2. aşamaya eklenir. Dolarsa bekleme: o sahneyi setten çiz. Klip üretilemezse video durmaz.
 Kaynak saklanırken kullanılan `ayar.js`, json ya da `.tsx` dosyası da `kaynak/<ad>/` içine konur (klip mp4'ü konmaz). Kartın steps.2 notuna hangi stilin kullanıldığını yaz ("Pusula sahnesi hologram stiliyle çizildi.").
 
 ## Lisans
