@@ -4,6 +4,8 @@ Amaç: mekânı, eşyayı, hareketi ve sesi baştan yapmadan, vaktini hikâyeye 
 
 ## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
 Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda atla. Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
+- **Silinen kart** (`silindi` 0'dan büyük): Son silinenler'de bekliyor. Üretme, düzeltme, listelere ve sayılara katma. Üretim sürerken silinirse dur. Alanı sen değiştirme.
+- **Diziler** `settings/diziler` belgesinde durur (liste > katmanlar `k` > video kimlikleri `v`). Devam bölümü üretirken aynı dizinin önceki bölümlerini oku, karakter ve olay sırası uysun. Yeni kartta `onceki` alanını doldur; diziye eklemeyi kullanıcı panelden yapar, belgeyi sen değiştirme.
 - **Yenileme sürüyor** (benzerIs.at 15 dakikadan yeni, `bitti` ve `hata` yok): başlama. Kartı eski haline döndür (queued: true, stage: 0, runAt ve steps alanlarını sil, log: "Önce kanallar analiz ediliyor, bitince başlayacak.") ve o videoyu bırak. Analizi yapan, bitince üretimi yeniden başlatır.
 - **Analiz yok ya da results/benzer.at 7 günden eski**: benzerIzin.at 60 dakikadan yeniyse (kullanıcı eldeki analizle başlat dedi) devam et. Değilse başlama: kartı aynı biçimde sıraya döndür, log: "Analiz eskimiş. Panelde Top Kafa bölümünden kanalları yenile."
 - **Analiz taze**: devam et. Kanal derslerini (results/benzer.dersler), kendi kanalının strateji kılavuzunu ve Top Kafa kurallarını senaryodan ÖNCE oku, en az bir dersi kancada ya da başlıkta gerçekten kullan. settings/topkafa.acik false ise dersleri kullanma ama kapı yine geçerlidir.
