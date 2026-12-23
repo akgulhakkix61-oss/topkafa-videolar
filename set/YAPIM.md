@@ -136,7 +136,7 @@ Kullanıcı bitmiş bir videonun değişmesini istedi. `duzeltme` alanı onun bu
 - Kartta `duzeltmeler` varsa kullanıcının önceki istekleridir: yeni istek açıkça değiştirmedikçe onlar da geçerli kalır, geri alınmaz. Bu alanı silme, değiştirme.
 - İstek süreyi ya da sonu değiştiriyorsa `seconds` ve `idea` buna göre değişebilir. İstenmeyen şeyi değiştirme.
 - `log` alanı "Senin yüklediğin video" ile başlıyorsa video kullanıcının kendi dosyasıdır: görüntüsünü yeniden çizme. Yalnız kapak, başlık, açıklama ve etiketleri düzelt; istek bundan fazlasıysa stage 8 yap ve log alanına neden yapılamadığını yaz.
-- Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote`, `sessizId`, `ses` alanlarını boşalt (""), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
+- Bitince yeni `assetId`, kapaklar ve yeni adlı bir dosyayla `mediaUrl` yaz; `duzeltme`, `review`, `reviewNote` alanlarını boşalt (""), `sessizId` ve `ses` alanlarını "Otomatik seslendirme" bölümüne göre YENİDEN yaz (eskisi kalmasın), log alanına neyi değiştirdiğini tek cümleyle yaz. Eski dosyaları silme. Yapılamazsa stage 8 ve queued false yap, eski video kalsın.
 
 ## Dizi bölümü (kartta `bolum` alanı dolu)
 Bu kart bir dizinin YENİ bölümüdür. Fikir ve senaryo panelde yazıldı, kullanıcı gördü ve gönderdi. Yeniden fikir arama, senaryo yazma; doğrudan çizime geç.
@@ -172,15 +172,25 @@ Kullanıcı gerçek bir hikâye anlatan videonun linkini verdi (`kaynakLink`). V
 5. **Karta yaz:** `title` (hikâyenin kısa adı), `kind` "Gerçek hikâye", `kaynaklar` [{ad, url}] (doğruladığın sayfalar, 2-4 tane), `difference` (kaynak videodan farkı). YouTube açıklamasının sonuna "Kaynak: ..." ekle. 1. aşama notunda hangi olay olduğunu ve kaç kaynaktan doğrulandığını söyle.
 
 ## Konuşma metni: altyazının aynısı + ses tonu (her videoda)
-Kullanıcı videoyu ElevenLabs ile seslendirir. Konuşma, ekrandaki altyazının AYNISIDIR. Yeni söz, tepki, yorum ya da ek kelime ASLA yazılmaz; altyazı kısaltılmaz, değiştirilmez. Senin eklediğin tek şey, sahnedeki duyguya uyan ses tonudur. 7. aşamada paylaşım metinleriyle birlikte hazırla ve bitirirken kartın `konusma` alanına koy:
+Video ElevenLabs ile seslendirilir (sonraki bölüm). Konuşma, ekrandaki altyazının AYNISIDIR. Yeni söz, tepki, yorum ya da ek kelime ASLA yazılmaz; altyazı kısaltılmaz, değiştirilmez. Senin eklediğin tek şey, sahnedeki duyguya uyan ses tonudur. 7. aşamada paylaşım metinleriyle birlikte hazırla ve bitirirken kartın `konusma` alanına koy:
 
     konusma: [{"bas": 11.5, "son": 13.2, "yazi": "Domuz öldü", "duygu": "üzgün", "isaret": "sighs sadly", "soz": "Domuz öldü"}, ...]
 
 - Her altyazı (`YAZ` satırı) bir kayıttır, sıra ve saniyeler filmdekinin aynısıdır. İki satırlı altyazı tek kayıtta boşlukla birleşir. `soz`, `yazi` ile birebir aynıdır. Konuşma balonu ve tabela yazıları girmez.
 - `isaret` ElevenLabs v4 için İngilizce ses tonu, 1-4 kelime (gasps in shock, whispers nervously, laughs with relief gibi). Sahnedeki olaya ve yüz ifadesine göre seçilir, art arda aynısı kullanılmaz. `duygu` Türkçe tek kelimedir.
 - Altyazılar sesli okunacağı için filmi yaparken doğal ve konuşulur yaz, süresine sığdır (saniyede en çok 10 karakter, sayılar okunuşuyla sayılır).
-- Aynı anda `konusmaId` alanına bu videonun yeni `assetId` değerini yaz. Panel altyazıların bu videoya ait olduğunu buradan anlar; yazılmazsa altyazılar gösterilmez.
+- Aynı anda `konusmaId` alanına bu videonun SESSİZ dosyasının kimliğini yaz (sesli videoda `sessizId`, seslendirme olmadıysa `assetId`). Panel altyazıların bu videoya ait olduğunu buradan anlar; yazılmazsa altyazılar gösterilmez.
 - Düzeltmede ya da aynı kartta yeni bölüm yapıldığında kartta ESKİ videonun `konusma` kaydı durur. Onu asla bırakma: `konusma` ve `konusmaId` her yeni videoda baştan yazılır.
+
+## Otomatik seslendirme (her YENİ videoda zorunlu, kullanıcı 23 Aralık 2026'da istedi)
+Her yeni videoyu, yeni bölümü ve düzeltmeyi sen seslendirirsin. Kullanıcının kendi yüklediği videolar (`own`) ve eski hazır videolar seslendirilmez. 6. aşamada `bitir.sh` sessiz videoyu çıkardıktan, `son.jpg` denetlendikten SONRA yapılır; böylece bozuk video için hak gitmez.
+1. **Metin.** `konusma` listesini yaz. `yazi.json`: `[[bas, son, "altyazı"], ...]`, `YAZ` satırlarının aynısı, `*` işaretsiz. Ses metni: her altyazı ayrı satırda, başında köşeli ayraçta `isaret`: `[calm storyteller, low voice] Gece üçte telefon çaldı.` Altyazının tek harfi değişmez, kelime eklenmez.
+2. **Hak.** ElevenLabs bağlantısındaki `account_get_usage` ile kalan hakka bak (character_limit - character_count). Metnin toplam harf sayısından (ayraçlar dahil) azsa seslendirme yapma, "Olmazsa" maddesine geç. Hak ya da plan satın alma, bağlantı ayarı değiştirme.
+3. **Bir kez üret.** `creative_generate_speech`: model_id `eleven_v4`, voice_id `DpEiQMnL9WxMsymCsjPY` (Emrullah, kullanıcının seçtiği anlatıcı), generations_count 1. Video başına YALNIZ BİR üretim; beğenmedim diye ya da hata aldım diye tekrarlama, her çağrı hak harcar. 15 saniye bekle, `creative_get_flow_run_status` ile bitmesini gör, `creative_get_generations` ile `preview_url` al, `curl -sS -o ses.mp3 "<adres>"` ile indir. Adresi ve hesap bilgisini hiçbir yere yazma. Bağlantıdaki başka araçları (görsel, video, müzik, agent, çalışma alanı) kullanma.
+4. **Birleştir.** `bash sesli.sh <saniye> cikti.mp4 ses.mp3 yazi.json cikti-sesli.mp4`. Konuşmayı böler, altyazıların saniyesine koyar, müziği ve karakter seslerini çıkarır, efektleri çok kısar. Bu kısık ayar kullanıcının kuralıdır, yükseltme. Çıktıda "GEÇ KALDI" varsa o altyazının süresini `film.c` ve `yazi.json` içinde uzatıp videoyu yeniden çıkar, AYNI ses.mp3 ile yeniden birleştir.
+5. **Yaz.** İki dosyayı da panele yükle. `assetId` sesli video, `sessizId` sessiz video, `konusmaId` = `sessizId`, `ses` = {metin: ses metni, at: <ms>}. Deponun köküne ve `mediaUrl` alanına SESLİ video gider. `ses.mp3` ve `yazi.json` `kaynak/<ad>/` içine konur. log alanına "Emrullah seslendirdi." ekle.
+**Düzeltmede:** altyazılar değişmediyse `kaynak/<ad>/ses.mp3` yeniden kullanılır, yeni ses üretilmez.
+**Olmazsa** (hak yetmedi, bağlantı yok, indirme olmadı): video durdurulmaz. Sessiz videoyu `assetId` yap, `sessizId` ve `ses` boş kalsın, `konusmaId` = `assetId`. log alanına ve activity'ye sebebi tek sade cümleyle yaz (örnek: "Ses hakkın yetmedi, video sessiz hazırlandı.").
 
 ## Yeni parçaları sakla
 Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayacak eşya, kılık ya da mekânı (en çok 3 tane) `depo/set/ekler.h` dosyasının SONUNA ekle: ad `e_`, `f_` ya da `m_` ile başlasın, konum ve ölçek alsın, üstünde tek satır Türkçe açıklama olsun. Yalnız bu hikâyeye özel şeyi ekleme. Eklemeden sonra `iskelet.c` bu dosyayla derlenmeli (`gcc -fsyntax-only -Idepo/set depo/set/iskelet.c $(pkg-config --cflags cairo)`); derlenmezse eklemeyi geri al. Setin öteki dosyalarını değiştirme. Yeni üretilen ses de `set/banka/` içine mp3 olarak eklenebilir. Hepsi videonun gönderimiyle birlikte gider. Gönderim reddedilirse `git pull --rebase` yapıp bir kez daha dene.
@@ -192,6 +202,6 @@ Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `d
 3. `bash kare.sh 0.2 1.5 3 ...` (8-12 an; ilk dördü panel önizlemesi olur). `kareler.jpg` resmine bak. `on1.jpg`..`on4.jpg` dosyalarını panele yükle (`frameIds`).
 4. Yalnız `ref` varsa: hazır analizdeki merak anlarıyla kıyasla. `ref` olsun olmasın karelerde şunları denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
-6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar. Dosya boyutu kendiliğinden 27 MB altında kalır. 45 saniyeden uzun videoda bu komut iki dakikayı geçebilir, zaman sınırını 10 dakika ver.
+6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar. Dosya boyutu kendiliğinden 27 MB altında kalır. Ardından "Otomatik seslendirme" bölümünü uygula. 45 saniyeden uzun videoda bu komut iki dakikayı geçebilir, zaman sınırını 10 dakika ver.
 7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter. Aynı anda `konusma` alanını da yaz (yukarıdaki bölüm).
-8. Panele yükle, kartı bitir. Kartı kapatmadan denetle: `konusma` bu filmin `YAZ` satırlarıyla birebir aynı mı, `konusmaId` yeni `assetId` mi, `ses` ve `sessizId` boş mu?
+8. Panele yükle, kartı bitir. Kartı kapatmadan denetle: `konusma` bu filmin `YAZ` satırlarıyla birebir aynı mı, `assetId` sesli, `sessizId` sessiz video mu, `konusmaId` `sessizId` ile aynı mı, `ses.metin` dolu mu? (Seslendirme olmadıysa `sessizId` ve `ses` boş, `konusmaId` yeni `assetId`.)

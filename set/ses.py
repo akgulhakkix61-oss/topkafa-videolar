@@ -5,6 +5,12 @@ import scipy.io.wavfile as w
 OLAY=[(.3,'s_hmm',1,-.2),(1.3,'s_oo',1,-.2),(1.3,'zipla',.5,0),(3.2,'dolum',.7,.2),(3.3,'patlama',.8,.2),(3.4,'s_aa',1,-.2),(4.6,'hizli_uzun',.9,0),(4.7,'s_eyvah',1,0),(5.5,'dusme',1.1,0),(6.2,'s_oo',1,0),(7.5,'kazandi',.8,0),(7.6,'parilti',.7,0),(8.2,'s_hihi',1,-.2),(9.1,'s_vay',1,-.2)]
 MUZIK='neseli'   # neseli, gizemli, gergin, epik, sakin, yok
 MGUC=.15
+CIK='mix.wav'
+if len(sys.argv)>2:   # "sesli": konuşmalı sürüm. Karakter sesleri (s_...) ve müzik çıkar, efektler seyrekleşir
+    MUZIK='yok';CIK='mix-sesli.wav';sec=[]
+    for o in sorted((o for o in OLAY if not o[1].startswith('s_')),key=lambda o:-o[2]):
+        if all(abs(o[0]-q[0])>=1.5 for q in sec):sec.append(o)
+    OLAY=sorted(sec)
 SN=float(sys.argv[1]);SR=48000;N=int(SR*SN);out=np.zeros((N+SR*7,2));C={}
 def rd(n):
     b=subprocess.run(['ffmpeg','-loglevel','error','-i',f'banka/{n}.mp3','-f','f32le','-ac','2','-ar','48000','-'],capture_output=True,check=True).stdout
@@ -25,4 +31,4 @@ if MUZIK in KAL:
     for k in range(int(SN/ad)):
         if D[k%len(D)]:nota(k*ad,D[k%len(D)],MGUC*(1.15 if k%8==0 else 1),uz,tel,-.15 if k%2 else .15)
         if D[k%len(D)] and k%8==4:nota(k*ad,D[k%len(D)]+24,MGUC*.4,uz,4,.3)
-y=out[:N].copy();y*=.89/max(1e-9,np.abs(y).max());f=int(.12*SR);y[-f:]*=np.linspace(1,0,f)[:,None];w.write('mix.wav',SR,(y*32767).astype(np.int16));print('mix.wav',SN,'sn')
+y=out[:N].copy();y*=.89/max(1e-9,np.abs(y).max());f=int(.12*SR);y[-f:]*=np.linspace(1,0,f)[:,None];w.write(CIK,SR,(y*32767).astype(np.int16));print(CIK,SN,'sn')
