@@ -3,7 +3,7 @@
 Amaç: mekânı, eşyayı, hareketi ve sesi baştan yapmadan, vaktini hikâyeye ve komikliğe ayırmak. Kalite önce gelir; hız hazır parçalardan ve işleri birleştirmekten kazanılır.
 
 ## Önce türe bak
-Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir.
+Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir. Klasik videoda `topkafaai-senaryo` skill'i YÜKLENMEZ, `hikaye/` klasörü kullanılmaz (kullanıcı kuralı).
 
 ## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
 Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda atla. Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.

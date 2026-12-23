@@ -10,6 +10,15 @@ Kullanıcının `topkafaai-senaryo` skill'i (Skill aracında `anthropic-skills:t
 - Süreleri ses belirler, kelime tahmini değil. Dosya, SRT, tablo çıktısı verilmez.
 Kullanıcı yeni hikâye skill'i eklerse adı buraya yazılır; yalnız burada kullanılır.
 
+### Skill'den alınan öz (skill yüklenemese de geçerlidir)
+- **Anlatım kişisi:** hikâye "olsaydın" biçimindeyse ya da tarihte gündelik hayatı anlatıyorsa izleyiciye "sen" denir ("Çantanı omzuna attın."), Topkafa "sen"dir. Dizi bölümleri ve kullanıcının hazır metni kendi kişisini korur.
+- **Yapı:** açılış (yeri hemen anlatan plan) > neden başladın > yeni düzen, gündelik somut ayrıntı (eşya, yemek, iş) > kırılma > çözülme > kapanış ve seyirciye "Sen olsaydın ... mıydın?" sorusu. 20 saniyede yalnız açılış, kırılma, kapanış. Mizah abartıdan değil somut ayrıntıdan gelir.
+- **Kısa karakter kartı** (1. aşamada kendine yaz): iş, istek, bir huy, tek aksesuar. Huy en az iki sahnede görünsün.
+- **Beden dili:** umut baş yukarıda, dik duruş; endişe eller önde kenetli; üzüntü omuzlar düşük, bakış yere; korku gövde geride, eller göğüste; öfke yumruk, gövde önde; sevinç kollar açık; gurur eller belde; utanç baş eğik, şapkası elinde; merak öne eğilmiş; yalnızlık küçük figür, geniş boş yer. İsteğe duygu adı değil bu hareket yazılır. Aynı duruş art arda gelmez.
+- **Işık:** gündüz ve umut parlak mavi, canlı yeşil; gece lacivert ve pencerede sıcak sarı; geçiş turuncu-pembe gün batımı; ev içi sıcak amber; baskı ve korku soğuk mavi, tek ışık. Bütün videoya tek palet uygulanmaz.
+- **Süreler düzensiz:** kimi sahne 3, kimi 5 saniye. Ağır sahnede daha çok görüntü. Zamanın geçtiği mekândaki değişimle gösterilir (boş arsa, temel, bitmiş ev).
+- **Açıklama metni:** önce "sen" diye başlayan kanca, sonra videodaki ayrıntılar, soru ve yorum daveti. Tarih hikâyesinde bir cümle: sadeleştirilmiş, mizahi bir anlatımdır.
+
 ## Hak sınırı
 Kart gönderilirken kullanıcı `hikaye.hakTahmini` sayısını gördü. Toplam harcama bunun en çok 1.25 katıdır. Kullanıcı en uygun fiyatlı yolu istedi; aynı sahneyle denendi, kalite yetti. Resim: `bytedance/seedream-5.0-flash`, 20 hak. Canlandırma: `seedance-1.0-pro-fast`, 480x864, 4 saniye, 40 hak. Sahne başına 60. İlk resim ve ilk klip gönderilmeden önce `get_generation_cost` ile fiyata bak (hak harcamaz); fiyat bu sayıların 1.3 katını geçmişse dur, "Olmazsa" bölümü. Başka model, daha uzun klip, daha yüksek çözünürlük, büyütme, Leonardo sesi ya da agent kullanılmaz. Her çağrının `cost` cevabını topla. Hak satın alınmaz.
 
