@@ -11,3 +11,11 @@ Biçim: `ad` | ne var | hava | ışık yerleri (x,y)
 - `cilingir-dukkani` | duvarları kilit dolu çilingir atölyesi, tezgâh, asılı lamba | gece, petrol mavisi-turuncu | lamba 657,920
 - `peron-gece` | sisli tren rayları, iki yanda lambalar, ay (ayak basılan yer raylardır) | gece, petrol mavisi-turuncu | ay 530,380, lambalar 260,970 ve 780,940
 - `gise-gece` | istasyon duvarı, ahşap gişe penceresi, üstünde büyük hoparlör, sağda açık kapı | gece, petrol mavisi-turuncu | zemin ışığı 540,1880
+- `konak-salon` | eski konak salonu, taş şömine, avize, iki uzun pencere, ahşap zemin | gece, mor-turuncu | ateş 555,1230 ve 560,860, avize 560,210, mum 70,1110 ve 1030,1110
+- `konak-dis` | tepede kuleli eski konak, dev dolunay, kıvrılan yol, kuru ağaçlar | gece, mor-turuncu | ay 650,560, pencere 555,800 ve 710,860 ve 560,960
+- `cati-oda` | yoksul çatı odası, yuvarlak pencere, mum, çatlak duvar, sağda kapı | gece, mor-kırmızı | mum 585,985 ve 340,1090, pencere 450,805
+- `konak-giris` | konak girişi, ortada kırmızı halılı merdiven, taş zemin | gece, turuncu | mum 75,560 ve 990,560 ve 150,680 ve 930,690
+- `kadife-oda` | kırmızı kadife perdeli oda, altın çerçeveli ayna, ayaklı lamba | gece, mor-kırmızı | lamba 865,945, avize 360,130 ve 740,130
+- `kaptan-oda` | kaptan odası, dümenli yuvarlak pencere, deniz, haritalı raflar | gece, mor-turuncu | fener 560,945 ve 790,850, ay 630,515
+- `uzun-koridor` | iki yanı kapılı uzun karanlık koridor, dipte tek mum | gece, koyu mor | mum 545,1050
+- `konak-duvar` | geniş boş duvar, ahşap lambri, iki yanda mum (yazı ve gölge için iyi) | gece, pembe-mor | mum 65,755 ve 1015,755
