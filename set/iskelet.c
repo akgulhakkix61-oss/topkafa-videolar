@@ -6,6 +6,7 @@
 #include "esya.h"
 #include "hareket.h"
 #include "resim.h"
+#include "klip.h"
 #include "ekler.h"
 #include "altyazi.h"
 #define SURE 10.0

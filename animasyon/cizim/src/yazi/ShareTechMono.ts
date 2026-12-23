@@ -1,0 +1,12 @@
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-ext-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-ext-500.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-ext-600.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-ext-700.css";
+import "@fontsource/jetbrains-mono/latin-800.css";
+import "@fontsource/jetbrains-mono/latin-ext-800.css";
+import { yap } from "./ortak";
+export const loadFont = yap("JetBrains Mono", [400, 500, 600, 700, 800]);

@@ -1,0 +1,12 @@
+import "@fontsource/newsreader/latin-400.css";
+import "@fontsource/newsreader/latin-ext-400.css";
+import "@fontsource/newsreader/latin-500.css";
+import "@fontsource/newsreader/latin-ext-500.css";
+import "@fontsource/newsreader/latin-600.css";
+import "@fontsource/newsreader/latin-ext-600.css";
+import "@fontsource/newsreader/latin-700.css";
+import "@fontsource/newsreader/latin-ext-700.css";
+import "@fontsource/newsreader/latin-800.css";
+import "@fontsource/newsreader/latin-ext-800.css";
+import { yap } from "./ortak";
+export const loadFont = yap("Newsreader", [400, 500, 600, 700, 800]);

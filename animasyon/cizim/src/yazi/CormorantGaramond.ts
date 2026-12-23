@@ -1,0 +1,12 @@
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-ext-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/cormorant-garamond/latin-ext-500.css";
+import "@fontsource/cormorant-garamond/latin-ext-500-italic.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-ext-600.css";
+import "@fontsource/cormorant-garamond/latin-700.css";
+import "@fontsource/cormorant-garamond/latin-ext-700.css";
+import { yap } from "./ortak";
+export const loadFont = yap("Cormorant Garamond", [400, 500, 600, 700]);

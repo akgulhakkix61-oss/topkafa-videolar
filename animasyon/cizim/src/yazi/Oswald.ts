@@ -1,0 +1,10 @@
+import "@fontsource/oswald/latin-400.css";
+import "@fontsource/oswald/latin-ext-400.css";
+import "@fontsource/oswald/latin-500.css";
+import "@fontsource/oswald/latin-ext-500.css";
+import "@fontsource/oswald/latin-600.css";
+import "@fontsource/oswald/latin-ext-600.css";
+import "@fontsource/oswald/latin-700.css";
+import "@fontsource/oswald/latin-ext-700.css";
+import { yap } from "./ortak";
+export const loadFont = yap("Oswald", [400, 500, 600, 700]);

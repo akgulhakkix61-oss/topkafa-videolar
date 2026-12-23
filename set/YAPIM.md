@@ -28,7 +28,7 @@ Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
     cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
     mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
 
-Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma.
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `klip.h`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma (tek istisna: aşağıdaki "Animasyon kütüphanesi").
 Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h`, `esya.h` ve `ekler.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
 
 ## Hızlı çalışma
@@ -79,6 +79,14 @@ Kullanıcının kararı (23 Aralık 2026): Leonardo'nun resmi de videosu da YALN
 1. **Hazır resimler:** `depo/arka/LISTE.md` (al: `cd depo && git sparse-checkout add /arka/LISTE.md`). Daha önce çizilmiş, uyan resim varsa kullan (`git sparse-checkout add /arka/<ad>.jpg`, sonra `is/arka/` içine kopyala, `bash resim.sh <ad>`). Son üç videoda kullanılmış mekânı tekrar kullanma. Uyan yoksa mekânı setten kur ya da kendin çiz.
 2. **Canlandır:** resim tek başına donuk durur. Her resimli sahnede en az üçü olsun: yavaş kamera (`kam_ac`, yakınlık en az 1.03), resimdeki ışıkların üstüne `f_titrek`, havada `f_ucusan` (ateş böceği, toz, kar, yağmur, köz, yaprak), sahnede hareket eden bizim eşyalarımız ya da kişilerimiz, `f_ortam` (karakterlerden sonra). Topkafa'nın altına `shadow` koy, ayakları resimdeki zemine bassın.
 
+## Animasyon kütüphanesi (klasik videolar, gerekince)
+Kullanıcı 23 Aralık 2026'da dört animasyon paketi verdi ve klasik videolarda ihtiyaç duyulunca kullanılmasını istedi. Depodaki `animasyon/` klasöründe 69 stil var: hologram, rota haritası, büyüyen grafik, sessiz film, gölge oyunu, kâğıt kesme, piksel oyun, zaman çizelgesi gibi.
+- Sahne planını yazarken her sahneye sor: setteki mekân ve eşya bunu yeterince iyi anlatıyor mu? Bir sahne başka bir stille belirgin biçimde daha anlaşılır ya da çarpıcı olacaksa kütüphaneyi kullan. Gerekmiyorsa hiç indirme.
+- Kullanacaksan: `cd depo && git sparse-checkout add '/animasyon/' && cd ..`, `depo/animasyon/KULLANIM.md` belgesini baştan sona oku, `LISTE.jpg` resmine bak. Kurulum, süre sınırı ve yasaklar orada. Yalnız oradaki `kur.sh` çalıştırılır.
+- Klip `klip.h` ile filme girer (`m_klip`, `e_klip`); Topkafa, altyazı, ses ve kapak yine bu rehberdeki gibi yapılır. En çok 3 klip.
+- Son üç klasik videoda kullanılan stili tekrar kullanma; kullandığını kartın `mekan` alanına da yaz ("oda 2, animasyon hologram").
+- Hikâye modunda kullanılmaz.
+
 ## Videolar birbirine benzemesin
 - Hazır parçalar başlangıçtır. Her videoda hikâyeye özel en az iki yeni şey çiz (o konunun eşyası, kılığı, yaratığı, tabelası). Topkafa'ya konuya uygun bir ayrıntı ekle (şapka, pelerin, forma rengi gibi, kafasının ya da gövdesinin üstüne çizerek).
 - Kullanılan mekânlar video kartlarının `mekan` alanında yazar. Son üç videodaki mekân ve `v` ikilisini tekrar kullanma. Bitirirken kendi kartına `mekan` alanını yaz (örnek: "oda 2, uzay 1").
@@ -87,7 +95,7 @@ Kullanıcının kararı (23 Aralık 2026): Leonardo'nun resmi de videosu da YALN
 
 ## Değişmez kurallar
 - Her yazı, başlık ve ses metni Türkçe. Görüntüde İngilizce tek kelime olmaz. ı, ş, ğ, ü, ö, ç karelerde doğru çıkmalı.
-- Blender yok, Nim yok. Çizim C + cairo, video FFmpeg. 1080x1920, 30 kare, H.264, yuv420p. Süre kartın `seconds` alanı kadar. Yeni klasik video en az 60 saniyedir. Kartın fikri kısaysa süre bekleyen sahneyle, yavaşlatmayla ya da tekrarla doldurulmaz: olay hemen başlar, sorun büyür, en az iki kez yön değiştirir, zor karar anı gelir, sürprizle döner ve soruyla biter. 23 Aralık 2026'dan önce eklenen kartlar kendi süresinde kalır.
+- Blender yok, Nim yok. Çizim C + cairo (gerekince animasyon kütüphanesinden klip), video FFmpeg. 1080x1920, 30 kare, H.264, yuv420p. Süre kartın `seconds` alanı kadar. Yeni klasik video en az 60 saniyedir. Kartın fikri kısaysa süre bekleyen sahneyle, yavaşlatmayla ya da tekrarla doldurulmaz: olay hemen başlar, sorun büyür, en az iki kez yön değiştirir, zor karar anı gelir, sürprizle döner ve soruyla biter. 23 Aralık 2026'dan önce eklenen kartlar kendi süresinde kalır.
 - Referansın kopyası olmaz: yalnız izleten mantığı alınır. `topics` ve bitmiş videolarda olan fikir tekrar edilmez.
 - Gerçek kişi yüzü, marka ya da tanınan başka çizgi karakter çizilmez. Uydurma rakam ya da bilgi yazılmaz.
 
