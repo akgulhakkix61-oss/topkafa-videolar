@@ -31,7 +31,7 @@ kare=[round(b*FPS) for b in B];L=[]
 for i,s in enumerate(S):
     if isinstance(s['klip'],list):   # uzun sahnede iki klip arka arkaya
         ff(*[x for k in s['klip'] for x in('-i',k)],'-filter_complex',''.join(f'[{q}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps={FPS}[c{q}];' for q in range(len(s['klip'])))+''.join(f'[c{q}]' for q in range(len(s['klip'])))+f"concat=n={len(s['klip'])}[o]",'-map','[o]','-c:v','libx264','-crf','15','-preset','veryfast',f'ara/k{i}.mp4');s['klip']=f'ara/k{i}.mp4'
-    N=kare[i+1]-kare[i];d=N/FPS;g=sure(s['klip']);h=min(1.35,max(1,(d+.05)/g));y=f'ara/s{i}.mp4';J=[j for j in range(n) if Y[j][0]==i];gir=[];f=f"[0:v]setpts={h:.4f}*PTS,fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=5:5:.5,tpad=stop_mode=clone:stop_duration=30[v0]";q='v0'
+    N=kare[i+1]-kare[i];d=N/FPS;g=sure(s['klip']);h=min(1.35,max(1,(d+.05)/g));y=f'ara/s{i}.mp4';J=[j for j in range(n) if Y[j][0]==i];gir=[];f=f"[0:v]setpts={h:.4f}*PTS,fps={FPS},hqdn3d=1:1:3:3,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=7:7:0.9:5:5:0,tpad=stop_mode=clone:stop_duration=30[v0]";q='v0'
     for z,j in enumerate(J):
         sp.run(['./yaz','alt',f'ara/y{j}.png',Y[j][1]],check=True);a,b=Z[j][0]-kare[i]/FPS,min(Z[j][1]-kare[i]/FPS,d);gir+=['-loop','1','-framerate',FPS,'-t',d,'-i',f'ara/y{j}.png'];f+=f";[{z+1}:v]format=rgba,fade=in:st={max(0,a):.3f}:d=0.1:alpha=1,fade=out:st={b-.1:.3f}:d=0.1:alpha=1[a{z}];[{q}][a{z}]overlay=0:1190:enable='between(t,{a:.3f},{b:.3f})'[w{z}]";q=f'w{z}'
     k=len(J)+1
