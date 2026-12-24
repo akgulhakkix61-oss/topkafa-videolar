@@ -31,7 +31,7 @@ Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
     cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
     mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
 
-Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `klip.h`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `kapak.py`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma (tek istisna: aşağıdaki "Animasyon kütüphanesi").
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `klip.h`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `kapak.py`, `kapak-koy.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma (tek istisna: aşağıdaki "Animasyon kütüphanesi").
 Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h`, `esya.h` ve `ekler.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
 
 ## Hızlı çalışma
@@ -187,7 +187,8 @@ Kullanıcı kuralı, 24 Aralık 2026 ("uygula"): izleyici profilde hangi diziyi,
 - **Denetim:** `kapaklar.jpg` profildeki kırpılmış halidir, mutlaka bak: yazı yüzü kapatıyor mu, rozet bir yüzün üstüne geliyor mu, küçükken okunuyor mu? `y` ile kaydırıp düzelt.
 - `kapak.json` ile birlikte asıl kapağı da (`kapak1.jpg`) `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla.
 - **Paylaşımda kapak (zorunlu):** kullanıcı videoyu panelden paylaşınca kapak da kendiliğinden gitsin diye karta iki alan yaz: `kapakUrl` = `https://raw.githubusercontent.com/akgulhakkix61-oss/topkafa-videolar/main/kaynak/<video adı>/kapak1.jpg` ve `kapakId` = `coverIds` içindeki İLK kimlik. Dosya depoya gerçekten gittikten sonra yaz. İkisi eşleşmezse panel kapağı göndermez.
-- Kapak sonradan değişirse dosyayı YENİ adla koy (`kapak1-b.jpg` gibi, eski adres bir süre eski resmi verir), `kapakUrl` ve `kapakId` alanlarını yeniden yaz. Bu, düzeltme kartlarında ve kullanıcının kendi yüklediği videolarda da geçerlidir.
+- **Kapak videonun içinde (zorunlu, kullanıcı kuralı, 24 Aralık 2026):** kullanıcı kapağı ayrıca indirmek istemiyor. Klasik, hikâye, meslek, iş fikri, hızlı merak ve dizi bölümü fark etmez: `kapaklar.jpg` denetlenip kapak kesinleşince, dosyaları panele ve depoya yüklemeden HEMEN ÖNCE iki dosyaya da kapağı koy: `bash kapak-koy.sh cikti-sesli.mp4 kapak1.jpg cikti-sesli.mp4`, sonra sessiz dosya için aynısı (ikisi aynı anda çalışabilir, 80 saniyelik video 1-2 dakika). İlk 3 karenin yerine kapak gelir; süre, ses ve altyazı zamanı değişmez. Çıkan dosyanın ilk karesine bak (`ffmpeg -v error -y -i cikti-sesli.mp4 -frames:v 1 ilk.jpg`): kapak görünmüyorsa kartı bitirme. Önizleme karelerini ve açılış sahnesini bu kareye göre değerlendirme.
+- Kapak sonradan değişirse dosyayı YENİ adla koy (`kapak1-b.jpg` gibi, eski adres bir süre eski resmi verir), `kapakUrl` ve `kapakId` alanlarını yeniden yaz, `kapak-koy.sh` komutunu yeni kapakla yeniden çalıştırıp videoyu da yenile. Bu, düzeltme kartlarında ve kullanıcının kendi yüklediği videolarda da geçerlidir.
 - Eski videoların kapaklarına kullanıcı istemeden dokunma.
 
 ## Kaynağı sakla
@@ -247,4 +248,4 @@ Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `d
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.
 6. `bash bitir.sh 10 cikti.mp4`: ses, görüntü, birleştirme ve kapaklar birlikte çıkar. `son.jpg` resmine bak (sekiz kare ve iki kapak). Süre, 1080x1920 ve ses seviyesi çıktıda yazar. Dosya boyutu kendiliğinden 27 MB altında kalır. Ardından "Otomatik seslendirme" bölümünü uygula. 45 saniyeden uzun videoda bu komut iki dakikayı geçebilir, zaman sınırını 10 dakika ver.
 7. Metinler: Instagram, TikTok, YouTube için ayrı başlık ve açıklama. YouTube başlığında `#shorts` olsun, en çok 90 karakter. Aynı anda `konusma` alanını da yaz (yukarıdaki bölüm).
-8. Panele yükle, kartı bitir. Kartı kapatmadan denetle: `konusma` bu filmin `YAZ` satırlarıyla birebir aynı mı, `assetId` sesli, `sessizId` sessiz video mu, `konusmaId` `sessizId` ile aynı mı, `ses.metin` dolu mu? (Seslendirme olmadıysa `sessizId` ve `ses` boş, `konusmaId` yeni `assetId`.)
+8. `kapak-koy.sh` ile kapağı sesli ve sessiz videonun içine koy ("Kapak düzeni"). Panele yükle, kartı bitir. Kartı kapatmadan denetle: `konusma` bu filmin `YAZ` satırlarıyla birebir aynı mı, `assetId` sesli, `sessizId` sessiz video mu, `konusmaId` `sessizId` ile aynı mı, `ses.metin` dolu mu? (Seslendirme olmadıysa `sessizId` ve `ses` boş, `konusmaId` yeni `assetId`.)
