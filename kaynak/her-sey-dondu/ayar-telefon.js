@@ -1,0 +1,1 @@
+window.AYAR = {"mod": "telefon", "sure": 2.1, "saat": "17:42", "tarih": "24 Aralık Perşembe", "aralik": 0.3, "bildirimler": [["Vapur", "Karşıya 20 dakika kaldı", "#2f6fb5"], ["Hatırlatma", "Annemin sesini yedekle!", "#2f8f5b"], ["Annem", "Sesli mesaj · 0:38", "#d63a5a"]]};
