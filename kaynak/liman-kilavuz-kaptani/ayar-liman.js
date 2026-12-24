@@ -1,0 +1,1 @@
+window.AYAR = {"mod":"hologram","sure":4.6,"baslik":"liman girişi","alan":[10,10],"bloklar":[{"x":0.4,"y":0.4,"w":2.2,"d":9.2,"h":0.5,"ad":"Kıyı"},{"x":7.4,"y":0.4,"w":2.2,"d":9.2,"h":0.5},{"x":2.8,"y":3.2,"w":4.4,"d":0.7,"h":1.5,"ad":"Köprü","kirmizi":true,"yuk":150},{"x":4.3,"y":5.6,"w":1.3,"d":3.4,"h":0.9,"ad":"Gemi","yuk":210}]};

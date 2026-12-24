@@ -1,0 +1,123 @@
+[
+{
+"isaret": "low, curious, close",
+"soz": "Liman kılavuz kaptanı ne kadar kazanıyor?",
+"bos": 0.45
+},
+{
+"isaret": "hushed, amazed",
+"soz": "Bu işte dev gemiye, gemi yol alırken tırmanıyorsun.",
+"bos": 0.7
+},
+{
+"isaret": "calm storyteller, low",
+"soz": "Gece. Açık denizdesin. Küçük bir teknede bekliyorsun.",
+"bos": 0.45
+},
+{
+"isaret": "awed, slower",
+"soz": "Karşından bir gemi geliyor. Boyu iki futbol sahası kadar!",
+"bos": 0.45
+},
+{
+"isaret": "tense, quick",
+"soz": "Ama gemi çok hızlı.",
+"bos": 0.35
+},
+{
+"isaret": "firm radio call, loud",
+"soz": "“Hızınızı düşürün!”",
+"bos": 0.6,
+"ses": "telsiz"
+},
+{
+"isaret": "low, uneasy",
+"soz": "Gemi yavaşlıyor ama durmuyor.",
+"bos": 0.45
+},
+{
+"isaret": "suspenseful",
+"soz": "Yanından bir ip merdiven sarkıyor.",
+"bos": 0.4
+},
+{
+"isaret": "nervous",
+"soz": "Dalga merdiveni bir yukarı, bir aşağı oynatıyor.",
+"bos": 0.5
+},
+{
+"isaret": "whispers, holding breath",
+"soz": "Doğru anı bekliyorsun.",
+"bos": 0.9
+},
+{
+"isaret": "sudden, breathless",
+"soz": "Ve atlıyorsun!",
+"bos": 0.6
+},
+{
+"isaret": "straining, out of breath",
+"soz": "Üç kat boyunca tırmanıyorsun.",
+"bos": 0.6
+},
+{
+"isaret": "grave, quiet",
+"soz": "Bir kılavuz kaptanın bastığı basamak koptu. O kurtuldu.",
+"bos": 0.5
+},
+{
+"isaret": "sad, slow",
+"soz": "Ama Amerika'da, 2006 ile 2012 arasında dört kılavuz kaptan öldü.",
+"bos": 0.8
+},
+{
+"isaret": "relieved, proud",
+"soz": "Sonunda köprü üstündesin. Yönü ve hızı artık sen söylüyorsun.",
+"bos": 0.45
+},
+{
+"isaret": "tense storyteller",
+"soz": "Gece demeden, sis demeden, fırtına demeden.",
+"bos": 0.45
+},
+{
+"isaret": "grave, low",
+"soz": "2007'de sisli bir günde bir gemi köprüye çarptı. Denize tonlarca yakıt aktı.",
+"bos": 0.7
+},
+{
+"isaret": "matter-of-fact",
+"soz": "Bu işe hemen giremiyorsun. Önce yıllarca gemilerde çalışıyorsun.",
+"bos": 0.45
+},
+{
+"isaret": "clear, informative",
+"soz": "Türkiye'de çalışacağın her bölge için ayrı eğitim alıyorsun.",
+"bos": 0.4
+},
+{
+"isaret": "honest, plain",
+"soz": "Türkiye'deki kazanç için net veri bulunamadı.",
+"bos": 0.55
+},
+{
+"isaret": "slow, building suspense",
+"soz": "Amerika'nın iki bölgesinde yıllık ortalama kazanç,",
+"bos": 0.3
+},
+{
+"isaret": "impressed, amazed",
+"soz": "450 ile 577 bin dolar!",
+"bos": 0.9
+},
+{
+"isaret": "calm, careful",
+"soz": "Eğitimdeki aday ise 102 ile 114 bin dolar alıyor.",
+"bos": 0.7
+},
+{
+"isaret": "direct, close, warm",
+"soz": "Sen olsan bu işi yapar mıydın? Yorumlara yaz.",
+"bos": 1.6
+}
+]
