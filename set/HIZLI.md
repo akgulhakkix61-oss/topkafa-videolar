@@ -1,5 +1,5 @@
 # HIZLI MERAK (kartta `hizli` alanı varsa)
-Kurgu hazır gelir. Araştırma, yeni fikir ve kanal analizi YAPILMAZ: kart alınınca `stage: 2`, doğrudan sahne ve animasyon. Bu belge YAPIM.md ve SEN.md ile çelişirse kazanır. Çalışan örnek: `kaynak/hizli-merak-pirinc/`.
+Kurgu hazır gelir. Araştırma, yeni fikir ve kanal analizi YAPILMAZ: kart alınınca `stage: 2`, doğrudan sahne ve animasyon. Bu belge YAPIM.md ve SEN.md ile çelişirse kazanır. Kartta `isFikri` da doludur; bu yalnız kurgunun hazır olduğunu söyler, iş fikri videosunun animasyon kütüphanesi kuralı burada uygulanmaz. Kapak `"tur":"tek"` düzenindedir. Çalışan örnek: `kaynak/hizli-merak-pirinc/`.
 Tarz, kullanıcının 24 Aralık 2026'da verdiği @turkluther ve @saniyeoriginal kısa videolarının ölçümünden çıktı. Yalnız düzen örnek alınır; cümle, görüntü, espri kopyalanmaz.
 
 ## Ölçülen ritim
