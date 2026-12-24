@@ -126,7 +126,8 @@ static const Sah S[]={s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,
 static double bas(int i){return i?LS[i]-.12:0;}
 static void sahne(C*c,double t){int i=NL-1;while(i>0&&t<bas(i))i--;double b=bas(i==29?28:i);cairo_save(c);S[i](c,t-b,t);cairo_restore(c);if(i==30&&t-b<.12){cairo_rectangle(c,0,0,W,H);dol(c,0,1-(t-b)/.12);}}
 static struct{double l,d;const char*s;int h;}KAP[]={{0,1.6,"ARAYAN SENSİN!",0xffd93d},{21,1.4,"O YOLCU SENSİN",0xffffff}};
+static const double KY[]={385,385};
 int main(int n,char**a){cairo_surface_t*s=cairo_image_surface_create(CAIRO_FORMAT_RGB24,W,H);C*c=cairo_create(s);char f[64];
  if(!strcmp(a[1],"satir")){/* her satırın d. saniyesi */for(int i=0;i<NL;i++){double t=bas(i)+atof(a[2])*((i+1<NL?bas(i+1):SURE)-bas(i));sahne(c,t);soz(c,t);sprintf(f,"%s%02d.png",a[3],i);cairo_surface_write_to_png(s,f);if(cairo_status(c))printf("HATA %d %s\n",i,cairo_status_to_string(cairo_status(c)));}return 0;}
- if(!strcmp(a[1],"cover")){for(int i=0;i<2;i++){double t=LS[(int)KAP[i].l]+KAP[i].d;sahne(c,t);baslik(c,KAP[i].s,300,150,KAP[i].h,1,1);sprintf(f,"kapak%d.png",i+1);cairo_surface_write_to_png(s,f);}return 0;}
+ if(!strcmp(a[1],"cover")){for(int i=0;i<2;i++){double t=LS[(int)KAP[i].l]+KAP[i].d;sahne(c,t);baslik(c,KAP[i].s,KY[i],150,KAP[i].h,1,1);sprintf(f,"kapak%d.png",i+1);cairo_surface_write_to_png(s,f);}return 0;}
  for(int i=atoi(a[1]);i<atoi(a[2]);i++){sahne(c,i/FPS);soz(c,i/FPS);if(cairo_status(c)){fprintf(stderr,"HATA %d %s\n",i,cairo_status_to_string(cairo_status(c)));return 1;}cairo_surface_flush(s);fwrite(cairo_image_surface_get_data(s),1,(size_t)W*H*4,stdout);}return 0;}
