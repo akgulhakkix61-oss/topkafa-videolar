@@ -1,0 +1,311 @@
+{
+ "sure": 75,
+ "rozet": "",
+ "muzik": "yok",
+ "sahneler": [
+  {
+   "klip": "kl/1.mp4",
+   "resim": "re/1.jpg",
+   "yazilar": [
+    "*Aroma ustası* ne kadar kazanıyor?"
+   ],
+   "efekt": [
+    [
+     "parilti",
+     0.15,
+     0.5
+    ]
+   ]
+  },
+  {
+   "klip": "kl/2.mp4",
+   "resim": "re/2.jpg",
+   "yazilar": [
+    "Dünyada *beş yüz kadar* sertifikalı usta var."
+   ],
+   "efekt": [
+    [
+     "bulus",
+     0.3,
+     0.45
+    ]
+   ]
+  },
+  {
+   "klip": "kl/3.mp4",
+   "resim": "re/3.jpg",
+   "yazilar": [
+    "Topkafa laboratuvara girdi.",
+    "Her şişede *ayrı bir koku* vardı."
+   ],
+   "efekt": [
+    [
+     "esinti",
+     0.2,
+     0.5
+    ]
+   ]
+  },
+  {
+   "klip": "kl/4.mp4",
+   "resim": "re/4.jpg",
+   "yazilar": [
+    "Çilek tadını *on beş kadar* maddeden kurdu."
+   ],
+   "efekt": [
+    [
+     "tik",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "klip": "kl/5.mp4",
+   "resim": "re/5.jpg",
+   "yazilar": [
+    "Binlerce kokuyu ve tadı *ezberledi.*"
+   ],
+   "efekt": [
+    [
+     "esinti",
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "klip": "kl/6.mp4",
+   "resim": "re/6.jpg",
+   "yazilar": [
+    "Karıştırdı, kokladı, tattı, *düzeltti.*"
+   ],
+   "efekt": [
+    [
+     "dolum",
+     0.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "klip": "kl/7.mp4",
+   "resim": "re/7.jpg",
+   "yazilar": [
+    "Ama her deneme *tutmaz.*",
+    "Bir ustanın çarkıfelek denemesi,"
+   ],
+   "efekt": [
+    [
+     "dolum",
+     0.3,
+     0.5
+    ]
+   ]
+  },
+  {
+   "klip": "kl/8.mp4",
+   "resim": "re/8.jpg",
+   "yazilar": [
+    "*spor çorabı* gibi koktu!"
+   ],
+   "efekt": [
+    [
+     "dusme",
+     0.1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "klip": "kl/9.mp4",
+   "resim": "re/9.jpg",
+   "yazilar": [
+    "Bir kiraz denemesi *ilaç tadına* kaydı."
+   ],
+   "efekt": [
+    [
+     "tak",
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "klip": "kl/10.mp4",
+   "resim": "re/10.jpg",
+   "yazilar": [
+    "Baharat aroması *on beş, yirmi denemede* tuttu."
+   ],
+   "efekt": [
+    [
+     "iyi",
+     1.9,
+     0.45
+    ]
+   ]
+  },
+  {
+   "klip": "kl/11.mp4",
+   "resim": "re/11.jpg",
+   "yazilar": [
+    "Soğuk içecekte güzel olan tat,",
+    "*fırının sıcağında* bozulabilir."
+   ],
+   "efekt": [
+    [
+     "ruzgar",
+     0.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "klip": "kl/12.mp4",
+   "resim": "re/12.jpg",
+   "yazilar": [
+    "Deniz ürünü aroması hazırlayınca,",
+    "koku *ustanın üstüne* siner."
+   ],
+   "efekt": [
+    [
+     "tik",
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "klip": "kl/13.mp4",
+   "resim": "re/13.jpg",
+   "yazilar": [
+    "Üretimde ciddi bir *risk* var."
+   ],
+   "efekt": [
+    [
+     "esinti",
+     0.1,
+     0.6
+    ]
+   ]
+  },
+  {
+   "klip": "kl/14.mp4",
+   "resim": "re/14.jpg",
+   "yazilar": [
+    "Solunan bazı kimyasallar akciğeri *kalıcı* bozabilir."
+   ],
+   "efekt": [
+    [
+     "esinti",
+     0.3,
+     0.5
+    ]
+   ]
+  },
+  {
+   "klip": "kl/15.mp4",
+   "resim": "re/15.jpg",
+   "yazilar": [
+    "Amerika'da sertifika *en az yedi yıl* sürüyor."
+   ],
+   "efekt": [
+    [
+     "parilti",
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "klip": "kl/16.mp4",
+   "resim": "re/16.jpg",
+   "yazilar": [
+    "Sınavda kokuları *adını görmeden* tanır."
+   ],
+   "efekt": [
+    [
+     "bulus",
+     0.8,
+     0.45
+    ]
+   ]
+  },
+  {
+   "klip": "kl/17.mp4",
+   "resim": "re/17.jpg",
+   "yazilar": [
+    "Türkiye'de kazanç için *net veri yok.*"
+   ],
+   "efekt": [
+    [
+     "ruzgar",
+     0.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "klip": "kl/18.mp4",
+   "resim": "re/18.jpg",
+   "yazilar": [
+    "Amerika'da çoğu usta yılda,",
+    "*78 ile 116 bin dolar* kazanıyor."
+   ],
+   "efekt": [
+    [
+     "para",
+     2.1,
+     0.6
+    ]
+   ]
+  },
+  {
+   "klip": [
+    "kl/19.mp4",
+    "kl/19b.mp4"
+   ],
+   "resim": "re/19.jpg",
+   "yazilar": [
+    "Kıdemli usta ilanı: *160 ile 230 bin dolar.*",
+    "Ayrıca *başarı primi* var."
+   ],
+   "efekt": [
+    [
+     "para",
+     1.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "klip": "kl/20.mp4",
+   "resim": "re/20.jpg",
+   "yazilar": [
+    "Bu iş *sana göre mi?* Yorumlara yaz."
+   ],
+   "efekt": [
+    [
+     "parilti",
+     0.3,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "soru": {
+  "ust": "BU İŞ",
+  "s1": "SANA GÖRE",
+  "s2": "Mİ?"
+ },
+ "kapak": [
+  {
+   "sahne": 1,
+   "yazi": "NE KADAR KAZANIYOR?"
+  },
+  {
+   "sahne": 8,
+   "yazi": "ÇORAP KOKTU!"
+  }
+ ]
+}
