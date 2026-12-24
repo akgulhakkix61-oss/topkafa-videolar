@@ -1,0 +1,137 @@
+[
+{
+"isaret": "gasps in shock",
+"soz": "Çat! Asansörün halatı koptu.",
+"bos": 0.5
+},
+{
+"isaret": "low, hushed storyteller",
+"soz": "Yirminci kattasın.",
+"bos": 0.4
+},
+{
+"isaret": "frightened whisper",
+"soz": "“Düşüyor muyum?”",
+"bos": 0.45
+},
+{
+"isaret": "calm, reassuring, low",
+"soz": "Hayır. Çoğu asansörde en az dört halat var.",
+"bos": 0.3
+},
+{
+"isaret": "quiet, certain",
+"soz": "Tek biri bile kabini taşıyabilir.",
+"bos": 0.5
+},
+{
+"isaret": "slow, ominous",
+"soz": "Peki hepsi koparsa?",
+"bos": 0.8
+},
+{
+"isaret": "sudden, urgent",
+"soz": "Kabin aşağı fırlıyor!",
+"bos": 0.4
+},
+{
+"isaret": "tense, quick",
+"soz": "Ama frenler raylara yapışıyor.",
+"bos": 0.45
+},
+{
+"isaret": "sighs with relief",
+"soz": "“Oh, kurtuldum!”",
+"bos": 0.6
+},
+{
+"isaret": "very quiet, slow",
+"soz": "Ya frenler de tutmazsa?",
+"bos": 0.8
+},
+{
+"isaret": "gasps, breathless",
+"soz": "Şimdi gerçekten düşüyorsun.",
+"bos": 0.35
+},
+{
+"isaret": "awed, floating, soft",
+"soz": "Ayakların yerden kesiliyor.",
+"bos": 0.35
+},
+{
+"isaret": "childlike excitement",
+"soz": "“Uçuyorum!”",
+"bos": 0.35
+},
+{
+"isaret": "deadpan, flat",
+"soz": "Hayır. Kabinle birlikte düşüyorsun.",
+"bos": 0.45
+},
+{
+"isaret": "sly, bright idea",
+"soz": "“Son anda zıplarım!”",
+"bos": 0.45
+},
+{
+"isaret": "deadpan, quiet and slow",
+"soz": "Kötü plan.",
+"bos": 0.45
+},
+{
+"isaret": "faster, serious",
+"soz": "Hızın yüz kilometreyi geçebilir.",
+"bos": 0.35
+},
+{
+"isaret": "dry, matter-of-fact",
+"soz": "Zıplamak seni çok az yavaşlatır.",
+"bos": 0.55
+},
+{
+"isaret": "slow, heavy",
+"soz": "New York'ta bir kadın, asansörle yetmiş beş kat düştü.",
+"bos": 0.6
+},
+{
+"isaret": "awed whisper",
+"soz": "Ağır yaralandı. Ama yaşadı.",
+"bos": 0.4
+},
+{
+"isaret": "warm, amazed",
+"soz": "Dibe yığılan halatlar ona yastık oldu.",
+"bos": 0.6
+},
+{
+"isaret": "direct, close, serious",
+"soz": "Sen olsan ne yapardın?",
+"bos": 0.35
+},
+{
+"isaret": "inviting, clear",
+"soz": "A, zıpla. B, sırtüstü yat. Yorumlara yaz.",
+"bos": 1.2
+},
+{
+"isaret": "whispers a secret",
+"soz": "Bir sır daha. Motorun freni bozulursa...",
+"bos": 0.5
+},
+{
+"isaret": "sudden, astonished",
+"soz": "Asansör yukarı kaçabilir!",
+"bos": 0.4
+},
+{
+"isaret": "calm, explaining",
+"soz": "Çünkü öbür uçtaki ağırlık senden ağır.",
+"bos": 0.7
+},
+{
+"isaret": "tired, dry humor",
+"soz": "“Ben merdivenden ineyim.”",
+"bos": 1.6
+}
+]
