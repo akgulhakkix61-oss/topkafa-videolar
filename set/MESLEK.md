@@ -1,4 +1,5 @@
 # Meslek videosu rehberi (yalnız kartta `arastirma` varsa)
+**Hızlı merak ayrı tutulur (kullanıcı kuralı, 24 Aralık 2026).** Kartta `hizli` alanı YOKSA hızlı merakın hiçbir şeyi kullanılmaz: `HIZLI.md`, `hizli.py`, `hizli.h`, `bitir-hizli.sh`, hızlı konuşma ve saniyelik görsel ritmi. `mod: "hizli"` yazan `rules`, `examples`, `channels` ve `kutuphane` kayıtları ile `hizli` alanlı videoların `ratings`, izlenme sonuçları ve `kara` kuralları (`is` alanı o videoyu gösterir) okunmaz, ders sayılmaz. Tek istisna: kullanıcı kartın `ref` alanında o örneği kendisi seçtiyse yalnız o analiz kullanılır, anlatım yine kendi türünün rehberindeki gibidir.
 
 Kullanıcı bu kuralları 24 Aralık 2026'da kendisi yazdı. Meslek videoları klasik ve hikâye videolarından AYRI bir türdür. Çizim, altyazı biçimi, seslendirme ve teslim için YAPIM.md geçerlidir; kanca, akış, bitiş, dersler ve kıyas için yalnız bu belge geçerlidir. İkisi çelişirse bu belge kazanır.
 

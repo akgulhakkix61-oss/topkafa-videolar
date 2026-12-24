@@ -1,4 +1,5 @@
 # HIZLI MERAK (kartta `hizli` alanı varsa)
+Bu tarz YALNIZ `hizli` kartlarında geçerlidir, öteki türlere taşınmaz. Buradan çıkan ders ortak havuza değil, `kutuphane/hizli-<ad>` kaydına `mod: "hizli"` ile yazılır. Öteki türlerin dersleri de burada kullanılmaz.
 Kurgu hazır gelir. Araştırma, yeni fikir ve kanal analizi YAPILMAZ: kart alınınca `stage: 2`, doğrudan sahne ve animasyon. Bu belge YAPIM.md ve SEN.md ile çelişirse kazanır. Kartta `isFikri` da doludur; bu yalnız kurgunun hazır olduğunu söyler, iş fikri videosunun animasyon kütüphanesi kuralı burada uygulanmaz. Kapak `"tur":"tek"` düzenindedir. Çalışan örnek: `kaynak/hizli-merak-pirinc/`.
 Tarz, kullanıcının 24 Aralık 2026'da verdiği @turkluther ve @saniyeoriginal kısa videolarının ölçümünden çıktı. Yalnız düzen örnek alınır; cümle, görüntü, espri kopyalanmaz.
 
