@@ -1,6 +1,6 @@
-# SEN TARZI: seslendirme, altyazı ve tepki (Klasik, Hikâye ve Meslek modu)
-Kullanıcı 24 Aralık 2026'da örnek videoyu izleyip "çok güzel oldu, aynen uygula, bundan sonra klasik mod ve hikâyede bu tarz seslendirmeler istiyorum" dedi. Aynı gün meslek örneğini de beğenip "meslekte uygula" dedi. Her yeni Klasik, Hikâye ve Meslek videosunda ZORUNLUDUR. Çalışan örnek: `kaynak/bankta-calan-telefon/`.
-Geçmediği yerler: İş fikri (`isFikri`) kartları YAPIM.md'deki eski biçimde kalır. Meslek (`arastirma`) kartlarında bilgi, akış ve bitiş için `MESLEK.md` önce gelir.
+# SEN TARZI: seslendirme, altyazı ve tepki (bütün modlar)
+Kullanıcı 24 Aralık 2026'da örnek videoyu izleyip "çok güzel oldu, aynen uygula, bundan sonra klasik mod ve hikâyede bu tarz seslendirmeler istiyorum" dedi. Aynı gün meslek örneğini de beğenip "meslekte uygula" dedi. Ardından "iş fikrine de uygula" dedi. Her yeni Klasik, Hikâye, Meslek ve İş fikri videosunda ZORUNLUDUR. Çalışan örnek: `kaynak/bankta-calan-telefon/`.
+Meslek (`arastirma`) kartlarında bilgi, akış ve bitiş için `MESLEK.md` önce gelir.
 YAPIM.md ile çelişirse bu belge kazanır.
 
 ## Anlatım
@@ -35,6 +35,12 @@ YAPIM.md ile çelişirse bu belge kazanır.
 6. `olay.json` ({"olay":[[sn,ad,güç,yön]],"muzik":"yok"}) yaz, sonra `bash bitir-sen.sh cikti-sesli.mp4 cikti-sessiz.mp4` (80 saniyelik video yaklaşık 2 dakika, zaman sınırını 10 dakika ver). `son.jpg` resmine bak. `sesli.sh` ve `bitir.sh` bu yolda kullanılmaz.
 7. `konusma` listesi `yazi.json` satırlarıdır; `kaynak/<ad>/` içine `satir.json`, `words.json`, `ses.mp3`, `yazi.json`, `olay.json`, `film.c` gider.
 Döküm alınamazsa: altyazı `altyazi()` ile, birleştirme `sesli.sh` ile eski yoldan yapılır; anlatım, ton ve tepki kuralları yine geçerlidir. log alanında söylenir.
+
+## İş fikri videolarında (kartta `isFikri`)
+- `idea` kurgusu üçüncü ağızla yazılmışsa "sen"e çevrilir: "Topkafa sabunu kalıba döker" yerine "Sabunu kalıba döküyorsun". Yalnız kişi ve zaman değişir; bilgi, sayı, koşul, olay ve sıra değişmez. İşi kuran kişi gerçek, adı geçen biriyse o "sen" yapılmaz, üçüncü ağızda kalır.
+- Kanca ve bitiş `idea` metnindeki gibidir. A/B seçim kartı ve son şaşırtma yalnız `idea` içinde varsa yapılır, sonradan eklenmez.
+- Gerilim için bilgi, kazanç rakamı ya da vaat eklenmez. Tırnaklı söz yalnız `idea` içindeki olayı söyler, sayısı için alt sınır yoktur.
+- Animasyon modları YAPIM.md "Animasyon kütüphanesi" bölümündeki gibi 4-8 sahnede kullanılır.
 
 ## Hikâye modunda
 Anlatım, ton ve tepki aynıdır. Ses zaten önce üretilir; ardından döküm alınıp `words.json` çalışma klasörüne konur. `hikaye/kur.py` dosyayı görünce söylenen kelimeyi kendisi sarı yakar. `plan.json` içinde `*` kullanılmaz.
