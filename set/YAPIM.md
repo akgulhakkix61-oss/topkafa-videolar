@@ -12,7 +12,7 @@ Paneldeki `rules` kayıtlarında `kara: true` olanlar, kullanıcının düşük 
 Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir. Kartta `arastirma` varsa meslek videosudur, `MESLEK.md` de okunur. Klasik videoda `topkafaai-senaryo` skill'i YÜKLENMEZ, `hikaye/` klasörü kullanılmaz (kullanıcı kuralı).
 
 ## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
-Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda, bir de meslek videolarında (kartta `arastirma`) TAMAMEN atla: onların araştırması ve kurgusu hazırdır, kanal analizi beklenmez, `MESLEK.md` "Hazır kurgu" bölümüyle doğrudan 2. aşamadan başlanır. Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
+Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda, bir de kurgusu hazır gelen videolarda (kartta `arastirma` ya da `isFikri`) TAMAMEN atla: kanal analizi beklenmez, doğrudan 2. aşamadan başlanır ("Hazır kurgu" bölümü). Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
 - **Silinen kart** (`silindi` 0'dan büyük): Son silinenler'de bekliyor. Üretme, düzeltme, listelere ve sayılara katma. Üretim sürerken silinirse dur. Alanı sen değiştirme.
 - **Diziler** `settings/diziler` belgesinde durur (liste > katmanlar `k` > video kimlikleri `v`). Devam bölümü üretirken aynı dizinin önceki bölümlerini oku, karakter ve olay sırası uysun. Yeni kartta `onceki` alanını doldur; diziye eklemeyi kullanıcı panelden yapar, belgeyi sen değiştirme.
 - **Yenileme sürüyor** (benzerIs.at 15 dakikadan yeni, `bitti` ve `hata` yok): başlama. Kartı eski haline döndür (queued: true, stage: 0, runAt ve steps alanlarını sil, log: "Önce kanallar analiz ediliyor, bitince başlayacak.") ve o videoyu bırak. Analizi yapan, bitince üretimi yeniden başlatır.
@@ -54,7 +54,7 @@ Her aşamanın en uzun süresi, dakika: 1 fikir ve sahne planı 1.5 (linkten hik
 4. **İşle.** kutuphane/<kısa-ad>: {tur: "kanca|tempo|gorsel|anlatim|baslik|son", kural (tek cümle, uygulanabilir), sonuc: "yarar|zarar", neden, kanit: [{url, olcu, deger}], sayi (farklı video sayısı), guc: sayi >= 3 ise "guclu", değilse "zayif", at}. Aynı ders varsa yenisini açma, kanıt ekle. Sonraki video tersini gösterirse `karsi` sayısını artır; karsi >= sayi olursa guc "gecersiz". İşlenen tutunma kaydına durum "islendi" yaz.
 5. **Senaryoya ekle (zorunlu kural seti).** Konuya uyan en çok 7 kuralı seç: önce "guclu", sonra "zayif"; "gecersiz" kullanılmaz. Seçilenlerin HEPSİ bu videoda uygulanır. Çelişirlerse güçlü olan kazanır. Kartın `kilavuz` alanına yaz: [{kural, nasil (hangi sahnede, kaçıncı saniyede), guc}]. Panel bu alanı göstermez. Kullanıcının seçtiği fikir, süre, referans kopyalamama ve güvenlik kuralları her zaman kılavuzdan önce gelir. Kütüphane boşsa atla.
 6. **Denetle.** 3. aşamada karelere bakarken her kuralın gerçekten uygulandığını kontrol et, uygulanmayanı düzelt.
-Süre: bu iş en çok 3 dakika sürer ve 1. aşamanın süresine eklenir. Dolarsa kalan videoyu sonraki sefere bırak. Düzeltme isteğinde (`duzeltme`) ve meslek videosunda (`arastirma`) bu bölüm atlanır.
+Süre: bu iş en çok 3 dakika sürer ve 1. aşamanın süresine eklenir. Dolarsa kalan videoyu sonraki sefere bırak. Düzeltme isteğinde (`duzeltme`) ve kurgusu hazır videoda (`arastirma` ya da `isFikri`) bu bölüm atlanır.
 
 ## Top Kafa algoritması (marka ve hikâye motoru)
 Panelde settings/topkafa kaydını oku. `acik` false ise bu bölümü atla; kayıt yoksa ya da true ise uygula. Kartın `algoritma` alanına {profil: "top_kafa_v1", tur, dongu} yaz (dongu: son sahnenin açılışa nasıl bağlandığı, tek cümle).
@@ -207,6 +207,14 @@ Her yeni videoyu, yeni bölümü ve düzeltmeyi sen seslendirirsin. Kullanıcın
 
 ## Yeni parçaları sakla
 Set zamanla büyür. Bu videoda çizdiğin ve başka videolarda da işe yarayacak eşya, kılık ya da mekânı (en çok 3 tane) `depo/set/ekler.h` dosyasının SONUNA ekle: ad `e_`, `f_` ya da `m_` ile başlasın, konum ve ölçek alsın, üstünde tek satır Türkçe açıklama olsun. Yalnız bu hikâyeye özel şeyi ekleme. Eklemeden sonra `iskelet.c` bu dosyayla derlenmeli (`gcc -fsyntax-only -Idepo/set depo/set/iskelet.c $(pkg-config --cflags cairo)`); derlenmezse eklemeyi geri al. Setin öteki dosyalarını değiştirme. Yeni üretilen ses de `set/banka/` içine mp3 olarak eklenebilir. Hepsi videonun gönderimiyle birlikte gider. Gönderim reddedilirse `git pull --rebase` yapıp bir kez daha dene.
+
+## Hazır kurgu (kartta `arastirma` ya da `isFikri` varsa)
+Kullanıcı kuralı, 24 Aralık 2026: meslek ve iş fikri videolarında fikir ve kurgu adımı yoktur, doğrudan sahnelere geçilir. Kurgu `idea` alanında hazırdır.
+- Klasikte 1. aşama YOKTUR. Kart `stage: 2` ve yalnız `steps.2` ile sahiplenilir. Yeni fikir arama, kurguyu yeniden yazma, kanal analizi bekleme, strateji ve geçmiş video taraması yapma.
+- `idea` cümlelerini sırasıyla sahnelere böl, kara listeye bak, hemen `film.c` yaz; bu bölme 2. aşamanın içindedir. Olaylar ve sıraları değişmez, uzun cümle anlamı aynı kalarak kısa altyazılara bölünür.
+- Hikâye modunda senaryo aşaması yalnız hazır kurguyu sahnelere bölmektir.
+- Kartta `duzeltme` varsa istenen düzeltme yapılır, gerisi aynı kalır.
+- `isFikri` videosunda ayrıca meslek kuralları KULLANILMAZ; kanca ve bitiş `idea` metnindeki gibidir.
 
 ## Meslek videosu (kartta `arastirma` varsa)
 Ayrı bir türdür. Bu belgeyle birlikte `MESLEK.md` belgesini de baştan sona oku; kanca, akış, bitiş, dersler ve kıyas orada yazar ve çelişkide o kazanır. Kartta `arastirma` yoksa `MESLEK.md` okunmaz, meslek kancası ("ne kadar kazanıyor?") ve meslek bitişleri kullanılmaz, paneldeki `meslek` koleksiyonuna bakılmaz.
