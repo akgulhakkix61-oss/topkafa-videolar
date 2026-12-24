@@ -33,7 +33,7 @@ YAPIM.md ile çelişirse bu belge kazanır.
 4. `python3 dizgi.py`: `zaman.h`, `yazi.json`, `konusma_ham.wav`. "UYARI" çıkarsa o satırın sesini kontrol et.
 5. `film.c`: `#include "sen.h"` ve `"zaman.h"`; sahneler LS[i] ile başlar, `yazi()` yerine `soz(c,t)`. Kareler, çizim ve denetim YAPIM.md gibi.
 6. `olay.json` ({"olay":[[sn,ad,güç,yön]],"muzik":"yok"}) yaz, sonra `bash bitir-sen.sh cikti-sesli.mp4 cikti-sessiz.mp4` (80 saniyelik video yaklaşık 2 dakika, zaman sınırını 10 dakika ver). `son.jpg` resmine bak. `sesli.sh` ve `bitir.sh` bu yolda kullanılmaz.
-7. `konusma` listesi `yazi.json` satırlarıdır; `kaynak/<ad>/` içine `satir.json`, `words.json`, `ses.mp3`, `yazi.json`, `olay.json`, `film.c` gider.
+7. `konusma` listesi `yazi.json` satırlarıdır; `kaynak/<ad>/` içine `satir.json`, `words.json`, `ses.mp3`, `yazi.json`, `olay.json`, `film.c`, `kapak.json` gider. Kapaklar YAPIM.md "Kapak düzeni" bölümüne göre, `kapak.json` 6. adımdan önce yazılır.
 Döküm alınamazsa: altyazı `altyazi()` ile, birleştirme `sesli.sh` ile eski yoldan yapılır; anlatım, ton ve tepki kuralları yine geçerlidir. log alanında söylenir.
 
 ## İş fikri videolarında (kartta `isFikri`)

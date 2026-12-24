@@ -29,7 +29,7 @@ Set bu depodadır (`set/` klasörü). Videolar inmeden yalnız seti almak için:
     cd depo && git sparse-checkout set --no-cone '/set/' '/README.md' && git checkout -q main && cd ..
     mkdir is && cp -r depo/set/. is/ && cd is && cp iskelet.c film.c
 
-Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `klip.h`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma (tek istisna: aşağıdaki "Animasyon kütüphanesi").
+Çalışmayı `is` klasöründe yap, `depo/set` içine dokunma. İçindekiler: `lib.h`, `topkafa.h`, `mekan.h`, `esya.h`, `hareket.h`, `ekler.h`, `resim.h`, `resim.sh`, `klip.h`, `altyazi.h`, `iskelet.c`, `ses.py`, `kare.sh`, `bitir.sh`, `kapak.py`, `banka/` (38 ses) ve örnek resimler. sfx aracını indirme, paket kurma (tek istisna: aşağıdaki "Animasyon kütüphanesi").
 Başlarken `mekanlar.jpg`, `esyalar.jpg`, `hareketler.jpg`, `stil-1.jpg` resimlerine aynı adımda birlikte bak. Bu resimler neyin hazır olduğunu gösterir. Fonksiyonların ne aldığı başlık dosyalarındaki kısa açıklamalarda; `hareket.h` ile `iskelet.c` dosyalarını bütünüyle, `mekan.h`, `esya.h` ve `ekler.h` için yalnız `grep -B1 '^static void [mef]_'` çıktısını oku.
 
 ## Hızlı çalışma
@@ -162,7 +162,7 @@ Bu kart bir dizinin YENİ bölümüdür. Fikir ve senaryo panelde yazıldı, kul
 - `bolum.not` kullanıcının kendi isteğidir, senaryodan önce gelir; gereken yeri değiştir.
 - `bolum.ders` önceki bölümün analizidir, 3. aşamada karelere bakarken uygulandığını denetle.
 - Gerçek tarih anlatan dizide her bilgiyi en az iki güvenilir kaynaktan doğrula; doğrulanamayan altyazıyı doğrusuyla değiştir ve notta söyle.
-- Açılış karesi önceki bölümden farklı olsun. Videoda ve kapakta bölüm numarası görünsün. `dizi`, `bolum` ve `onceki` alanlarını silme, değiştirme. `settings/diziler` belgesine dokunma; panel bölümü diziye kendisi ekledi.
+- Açılış karesi önceki bölümden farklı olsun. Videoda ve kapakta bölüm numarası görünsün ("Kapak düzeni" bölümü, `"tur":"dizi"`). `dizi`, `bolum` ve `onceki` alanlarını silme, değiştirme. `settings/diziler` belgesine dokunma; panel bölümü diziye kendisi ekledi.
 
 ## Yeniden tasarım (kartta `yeniden` alanı dolu)
 Kullanıcı, analiz edilmiş kendi videosunun hataları düzeltilmiş YENİ bir sürümünü istedi. Bu yeni bir videodur: eski karta (`onceki`), eski videoya ve paylaşım kayıtlarına dokunma.
@@ -172,6 +172,19 @@ Kullanıcı, analiz edilmiş kendi videosunun hataları düzeltilmiş YENİ bir 
 - Düzeltme yayın saatiyle ilgiliyse videoda uygulanmaz, atla.
 - 4. aşamada her `duzelt` maddesini karelerde tek tek denetle. Uygulanmayan varsa düzelt.
 - Başlık ve kapaklar eskisinden farklı olsun, başlıkta "yeni sürüm" yazmasın. `difference` alanına eski sürümden farkını, `log` alanına hangi düzeltmelerin yapıldığını tek cümleyle yaz.
+
+## Kapak düzeni (bütün yeni videolar, zorunlu)
+Kullanıcı kuralı, 24 Aralık 2026 ("uygula"): izleyici profilde hangi diziyi, kaçıncı bölümden izleyeceğini kapaktan anlar. İki kapak da `kapak.py` ile çizilir; `KAP` ya da `plan.json` içindeki eski kapaklar kullanılmaz (onlar yalnız betik çalışsın diye durur). `kapak.json` dosyasını 6. aşamadan ÖNCE yaz; `bitir.sh`, `bitir-sen.sh` ve `kur.py` kapakları kendisi çizer. Biçimi `kapak.py` başında. Sonradan düzeltmek için yalnız `python3 kapak.py` yeter.
+- **Türü seç:**
+  - Kartta `arastirma` varsa, ya da `isFikri` kartı bir mesleği anlatıyorsa: `"tur":"meslek"`, `"meslek":"LİMAN KILAVUZ KAPTANI"`. Alttaki "NE KADAR KAZANIYOR?" ve "? KAZANÇ" rozeti kendiliğinden gelir. Kazanç rakamı kapağa YAZILMAZ.
+  - Kart bir dizinin bölümüyse (`dizi` ya da `bolum` dolu, ya da kimliği veya `onceki` kimliği `settings/diziler` içinde): `"tur":"dizi"`, `ad` ve `bolum`. Ad için önce `settings/diziler` içindeki `ad`, orada yoksa `dizi.ad`. Son bölümde `"final":true`.
+  - Öteki her video: `"tur":"tek"`.
+- **Renk diziye aittir:** önceki bölümün `kaynak` klasöründe `kapak.json` varsa `ad`, `renk` ve `koyu` oradan AYNEN alınır. Yeni dizide `renk` boş kalabilir, betik adına göre seçer; panelde duran başka bir diziyle aynı renk çıkarsa paletten başkasını `renk` alanına yaz. Yeşil yalnız meslek, sarı yalnız tek bölümlük içindir.
+- **Merak cümlesi:** `s1` ve `s2`, her biri 2-3 kısa kelime, en çok 18 harf, büyük harf. Yarım kalmış bir olay söyler, sonucu söylemez, videoda olmayanı vaat etmez. "Sen" dili uygunsa kullanılır. Örnek: "DÖRT KİŞİDEN / BİRİ YALANCI", "TELEFON ÇALIYOR / ARAYAN SENSİN".
+- **Resim:** klasikte `an` (altyazısız temiz çizilir), hikâye modunda `resim` (`re/N.jpg`). Yüzü büyük, arkası sade, içinde yazı ya da rakam olmayan sahne seç. Aynı dizinin bölümlerinde farklı sahne kullan. İki kapakta sahne ve cümle farklı olsun; ilki asıl kapaktır, panelden inen odur.
+- **Denetim:** `kapaklar.jpg` profildeki kırpılmış halidir, mutlaka bak: yazı yüzü kapatıyor mu, rozet bir yüzün üstüne geliyor mu, küçükken okunuyor mu? `y` ile kaydırıp düzelt.
+- `kapak.json` dosyasını `kaynak/<video adı>/` klasörüne koy.
+- Eski videoların kapaklarına kullanıcı istemeden dokunma.
 
 ## Kaynağı sakla
 Her video bitince `film.c` ve `ses.py` dosyalarını depoda `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla ve klasör yolunu kartın `kaynak` alanına yaz. Panele kaynak dosyası yükleme. Depo herkese açıktır: panel verisi, analiz, kişisel bilgi ya da şifre koyma.
@@ -224,7 +237,7 @@ Strateji kılavuzunda bir ders çıkarırken videonun türüne bak: `arastirma` 
 ## Üretim sırası
 Paneldeki geri sayım aşama saatlerinden hesaplanır. Her aşamaya geçerken `date +%s000` komutunu o anda yeniden çalıştır ve `at` ile `runAt` alanlarına tam o sayıyı yaz. Saati yuvarlama, tahmin etme, eskisini kullanma.
 1. Önce "Strateji kılavuzu" bölümünü uygula, `kilavuz` alanını yaz. Fikri saniye saniye yaz, hangi hazır parçaların kullanılacağını seç. Kartın `idea` alanını değiştirme, yalnız geliştir.
-2. `film.c`: sahneler (`KUR`), yazılar (`YAZ`), kapaklar (`KAP`).
+2. `film.c`: sahneler (`KUR`), yazılar (`YAZ`), eski kapak satırı (`KAP`, yer tutar). Asıl kapaklar `kapak.json` ile, "Kapak düzeni" bölümüne göre.
 3. `bash kare.sh 0.2 1.5 3 ...` (8-12 an; ilk dördü panel önizlemesi olur). `kareler.jpg` resmine bak. `on1.jpg`..`on4.jpg` dosyalarını panele yükle (`frameIds`).
 4. Yalnız `ref` varsa: hazır analizdeki merak anlarıyla kıyasla. `ref` olsun olmasın karelerde şunları denetle: ilk kare merak uyandırıyor mu, taşan ya da kesilen yazı var mı, el ve kol doğru mu, son sahne anlaşılıyor mu, stil kareleriyle aynı dünyadan mı? Kuşkulu kareye tek başına, tam boy bak. Eksikleri toplu düzelt, tekrar bak.
 5. `ses.py` içindeki OLAY ve MUZIK satırlarını yaz.

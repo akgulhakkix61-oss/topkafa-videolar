@@ -11,5 +11,6 @@ I=$(ffmpeg -hide_banner -i konusma.wav -af ebur128 -f null - 2>&1 | grep 'I:' | 
 ffmpeg -v error -y -i v.mp4 -i konusma.wav -map 0:v -map 1:a -c:v copy -af "volume=${G}dB,alimiter=limit=0.84:level=false" -ar 48000 -c:a aac -b:a 192k -t $SN -movflags +faststart "$1"
 ffmpeg -v error -y -i v.mp4 -i mix-sesli.wav -map 0:v -map 1:a -c:v copy -af volume=-9dB -c:a aac -b:a 160k -t $SN -movflags +faststart "$2"
 ./film cover; for i in 1 2; do convert kapak$i.png -quality 90 kapak$i.jpg; done
+[ -f kapak.json ] && python3 kapak.py || echo "UYARI: yeni düzen kapak yok, kapak.json yazıp python3 kapak.py çalıştır"
 rm -f z*.png; ffmpeg -v error -y -i "$1" -vf "fps=10/$SN,scale=300:-1" z%02d.png; montage z*.png kapak1.jpg kapak2.jpg -resize 300x -tile 6x -geometry +6+6 -quality 86 son.jpg
 ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv "$1"; ffmpeg -hide_banner -i "$1" -af ebur128 -f null - 2>&1 | grep 'I:' | tail -1; ls -la "$1"

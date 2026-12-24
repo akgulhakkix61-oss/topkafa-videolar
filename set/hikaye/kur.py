@@ -70,6 +70,8 @@ sp.run(['python3','ses.py',str(SN)],check=True);ff('-i','ara/v.mp4','-i','mix.wa
 if SES!='yok':sp.run(['bash','sesli.sh',str(SN),O2,SES,'yazi.json',O1],check=True)
 for i,k in enumerate(P['kapak']):
     r=S[k['sahne']-1]['resim'];ham=f'ara/k{i}.png';sp.run(['convert',r,'-filter','Lanczos','-resize','1080x1920^','-gravity','center','-extent','1080x1920','-unsharp','0x1','PNG32:'+ham],check=True);sp.run(['./yaz','kapak',f'kapak{i+1}.png',ham,k['yazi']]+([P['rozet']] if P.get('rozet') else []),check=True);sp.run(['convert',f'kapak{i+1}.png','-quality','90',f'kapak{i+1}.jpg'],check=True)
+if os.path.exists('kapak.json'):sp.run(['python3','kapak.py'],check=True)
+else:print('UYARI: yeni düzen kapak yok, kapak.json yazıp python3 kapak.py çalıştır')
 an=[(B[i]+B[i+1])/2 for i in range(len(S))]
 for i,a in enumerate(an):ff('-ss',f'{a:.2f}','-i',O2,'-frames:v',1,'-vf','scale=300:-1',f'ara/z{i:02d}.png')
 ff('-ss',SN-.3,'-i',O2,'-frames:v',1,'-vf','scale=300:-1','ara/z98.png');z=sorted(f'ara/{x}' for x in os.listdir('ara') if re.match(r'z\d+\.png',x))

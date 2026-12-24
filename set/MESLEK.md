@@ -57,6 +57,9 @@ YAPIM.md "Animasyon kütüphanesi" bölümündeki altı mod burada `isFikri` kar
 - Başarı yalnız öteki meslek videolarının ortancasıyla kıyaslanır, aynı uygulama içinde. Beşten az meslek videosu varsa kıyas yapma, "zayıf" ya da "başarısız" deme.
 - YAPIM.md içindeki "Kurgu" açılış ve sürpriz son kuralları, "Top Kafa algoritması" karar ve döngü zorunluluğu, "sorudan sonra son şaşırtma" kuralı bu türde GEÇERSİZDİR. Kara liste ve `rules` kayıtları geçerlidir.
 
+## Kapak
+YAPIM.md "Kapak düzeni" bölümü, `"tur":"meslek"`. Kapakta meslek adı ve "NE KADAR KAZANIYOR?" yazar, rakam yazmaz. Sahne: Topkafa o işin kıyafetiyle, işin en çarpıcı anında.
+
 ## Teslim
 - Karta `kaynaklar` [{ad, url}] yaz, YouTube açıklamasının sonuna "Kaynak: ..." ekle. Kazanç için yıl ve yer açıklamada da geçer. "Hikâye kurgudur" yazma.
 - Başlıkta tek kesin maaş rakamı verilmez.
