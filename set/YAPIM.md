@@ -183,7 +183,9 @@ Kullanıcı kuralı, 24 Aralık 2026 ("uygula"): izleyici profilde hangi diziyi,
 - **Merak cümlesi:** `s1` ve `s2`, her biri 2-3 kısa kelime, en çok 18 harf, büyük harf. Yarım kalmış bir olay söyler, sonucu söylemez, videoda olmayanı vaat etmez. "Sen" dili uygunsa kullanılır. Örnek: "DÖRT KİŞİDEN / BİRİ YALANCI", "TELEFON ÇALIYOR / ARAYAN SENSİN".
 - **Resim:** klasikte `an` (altyazısız temiz çizilir), hikâye modunda `resim` (`re/N.jpg`). Yüzü büyük, arkası sade, içinde yazı ya da rakam olmayan sahne seç. Aynı dizinin bölümlerinde farklı sahne kullan. İki kapakta sahne ve cümle farklı olsun; ilki asıl kapaktır, panelden inen odur.
 - **Denetim:** `kapaklar.jpg` profildeki kırpılmış halidir, mutlaka bak: yazı yüzü kapatıyor mu, rozet bir yüzün üstüne geliyor mu, küçükken okunuyor mu? `y` ile kaydırıp düzelt.
-- `kapak.json` dosyasını `kaynak/<video adı>/` klasörüne koy.
+- `kapak.json` ile birlikte asıl kapağı da (`kapak1.jpg`) `kaynak/<video adı>/` klasörüne koy, mp4 ile aynı gönderimde yolla.
+- **Paylaşımda kapak (zorunlu):** kullanıcı videoyu panelden paylaşınca kapak da kendiliğinden gitsin diye karta iki alan yaz: `kapakUrl` = `https://raw.githubusercontent.com/akgulhakkix61-oss/topkafa-videolar/main/kaynak/<video adı>/kapak1.jpg` ve `kapakId` = `coverIds` içindeki İLK kimlik. Dosya depoya gerçekten gittikten sonra yaz. İkisi eşleşmezse panel kapağı göndermez.
+- Kapak sonradan değişirse dosyayı YENİ adla koy (`kapak1-b.jpg` gibi, eski adres bir süre eski resmi verir), `kapakUrl` ve `kapakId` alanlarını yeniden yaz. Bu, düzeltme kartlarında ve kullanıcının kendi yüklediği videolarda da geçerlidir.
 - Eski videoların kapaklarına kullanıcı istemeden dokunma.
 
 ## Kaynağı sakla
