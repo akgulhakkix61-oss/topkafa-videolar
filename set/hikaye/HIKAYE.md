@@ -1,6 +1,8 @@
 # HİKÂYE MODU (kartta `tur`: "hikayeModu")
 Kullanıcının en önem verdiği mod. Klasik videodan tamamen ayrı üretilir: sahneleri Leonardo çizer VE canlandırır; `film.c`, `mekan.h`, `esya.h`, `hareket.h`, `bitir.sh`, `iskelet.c` KULLANILMAZ. Leonardo'nun resmi ve videosu, aşağıdaki skill yalnız bu modda kullanılır.
-YAPIM.md içinden geçerli olanlar: analiz kapısı (0), hafıza, strateji kılavuzu, Top Kafa algoritması, altyazı kuralları (kilit söz `*...*` ile sarı), konuşma metni, otomatik seslendirme, dizi bölümü (senaryo, numara ve eski bölüme yazmama kuralları), değişmez kurallar, süre damgaları. Süre sınırları bölümü bu modda geçerli değildir.
+YAPIM.md içinden geçerli olanlar: analiz kapısı (0), hafıza, strateji kılavuzu, Top Kafa algoritması, altyazı kuralları (söylenen kelime sarı yanar, `*` kullanılmaz), konuşma metni, otomatik seslendirme, dizi bölümü (senaryo, numara ve eski bölüme yazmama kuralları), değişmez kurallar, süre damgaları. Süre sınırları bölümü bu modda geçerli değildir.
+
+**Seslendirme, "sen" anlatımı, altyazı ve tepkiler `../SEN.md` belgesine göredir; baştan sona oku.** Çelişirse o kazanır (kullanıcı kuralı, 24 Aralık 2026).
 
 ## Kara liste (ilk iş, atlanamaz)
 Paneldeki `rules` kayıtlarında `kara: true` olanlar, kullanıcının düşük puan verdiği işlerdeki yöntemlerdir. Bir daha kullanılmaz.
@@ -44,7 +46,7 @@ Soru kartlı son sahnede karakter ekranın ALT yarısında, üst yarı sade gök
 Sonuç `get_generation`; indir: `curl -fsS -o re/N.jpg "<adres>"` (adres cdn.leonardo.ai). Adresi canlandırma için sakla.
 **3 Resim denetimi.** Her resme TEK TEK, tam boy bak: kafa yuvarlak ve beyaz mı, Topkafa bir tane mi, ceket ve aksesuar aynı mı, el ve kol doğru mu, yazı ya da yabancı eşya var mı, sahne senaryoyu anlatıyor mu, öncekiyle aynı dünyadan mı? Kusurlu resmi, kusuru söyleyen istekle bir kez yeniden çizdir. İlk dört resmi 540 genişlikte `frameIds` olarak panele yükle. Bu denetim geçmeden canlandırma yok: canlandırma pahalıdır.
 **4** yok, atlanır. Doğrudan 5'e geç.
-**5 Canlandırma.** Önce SES: YAPIM.md "Otomatik seslendirme" 1-3. maddelerle `ses.mp3` üret (bu modda ses, videodan önce gelir; süreleri o belirler). `hikaye.ton` ses tonuna yansır. Sonra bütün sahneleri gönder:
+**5 Canlandırma.** Önce SES: YAPIM.md "Otomatik seslendirme" 1-3. maddelerle `ses.mp3` üret (bu modda ses, videodan önce gelir; süreleri o belirler). `hikaye.ton` ses tonuna yansır. Ardından bir kez `creative_transcribe_audio` ile döküm al, `words.json` olarak kaydet (SEN.md). Sonra bütün sahneleri gönder:
 `{"model":"seedance-1.0-pro-fast","parameters":{"width":480,"height":864,"duration":4,"quantity":1,"prompt_enhance":"OFF","guidances":{"start_frame":[{"image":{"type":"URL","url":"<sahne resminin cdn adresi>"}}]},"prompt":"..."}}`
 Hareket isteği: `2D cartoon animation, 9:16. <Very slow gentle push-in | static camera | slow pull-back>. 0-2s: <tek beden hareketi>. 2-4s: <ikinci hareket>, then holds still.` + çevrede yaşayan 2-3 şey (ışık, duman, su, kumaş, yaprak, kar) + `The character design never changes: perfectly round plain cream-white head, two black oval eyes, pink cheeks, one small simple line mouth, no nose, no eyebrows, no hair, no teeth, no talking. Clothing, colors, hands and background stay the same. Flat hand-drawn cartoon style.`
 Duygu adı YAZMA (surprise, sad, angry): model kaş çiziyor. Beden söyle: omuzları kalkar, geri çekilir, başı hafif eğilir. `leans back` da kaş çizdirebiliyor, yerine `straightens up` ya da `takes a small step` yaz. Baş dönmesin, arkasını dönmesin, elden ele eşya geçmesin. Art arda aynı kamera yok.

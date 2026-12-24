@@ -1,0 +1,40 @@
+# SEN TARZI: seslendirme, altyazı ve tepki (Klasik ve Hikâye modu)
+Kullanıcı 24 Aralık 2026'da örnek videoyu izleyip "çok güzel oldu, aynen uygula, bundan sonra klasik mod ve hikâyede bu tarz seslendirmeler istiyorum" dedi. Her yeni Klasik ve Hikâye modu videosunda ZORUNLUDUR. Çalışan örnek: `kaynak/bankta-calan-telefon/`.
+Geçmediği yerler: İş fikri (`isFikri`) kartları YAPIM.md'deki eski biçimde kalır. Meslek (`arastirma`) kartlarında yalnız `MESLEK.md` bunu açıkça söylüyorsa kullanılır.
+YAPIM.md ile çelişirse bu belge kazanır.
+
+## Anlatım
+- Bütün hikâye şimdiki zamanda ve izleyiciye "sen" diyerek anlatılır: "Kapı çalıyor. Açıyorsun. Adam sana bir zarf veriyor." Topkafa "sen"dir, adı anlatımda geçmez.
+- "Sen, sana, seni, senin" dönüm noktalarında kullanılır, her cümleye doldurulmaz.
+- Cümleler 1-6 kelime, sade ve ilk duyuşta anlaşılır. Tek başına duyulduğunda anlaşılmayan cümle yazılmaz.
+- Karakterlerin sözü tırnak içindedir, videoda 4-8 tane, her karakterin tonu ayrı.
+- Kullanıcının kendi yazdığı hazır metin, `bolum.senaryo` ve üçüncü ağızla başlamış dizi kendi kişisini korur; seslendirme, altyazı ve tepki kuralları onlarda da geçerlidir.
+- Açılış: ilk 5 saniyede yarım kalmış bir olay. Sona yakın "Sen olsan ...?" ve A/B seçimi (iki resimli kart, YORUMA YAZ). Ardından açılışa bağlanan son şaşırtma. Dizinin yarım kalan bölümünde de seçim kartı olur.
+
+## Ses tonu
+- Anlatıcı alçak ve yakındır: low, hushed storyteller. Merakta yavaşlar, tehlikede fısıldar, şokta ani ve canlı olur (gasps in shock), kararda ciddileşir (direct, close, serious).
+- Her satırın `isaret`i sahnedeki duyguya göre ayrı yazılır, art arda aynısı olmaz. Hiçbir video baştan sona tek tonda okunmaz.
+- Telefondan ya da telsizden gelen söz `"ses":"telefon"` / `"telsiz"` ile işlenir.
+- Nefes: normal 0.35-0.5 sn, dönümden önce 0.7-1 sn, seçim kartından sonra 1.3 sn (`bos`).
+- Müzik yok. Efekt konuşmanın en az 20 dB altında (`karistir.py` bunu kendisi yapar, yükseltme).
+
+## Altyazı
+- Cümle beyazdır, söylenen kelime sesle aynı anda sarı yanar (`sen.h`, `soz(c,t)`). Kilit sözü `*` ile işaretleme bu tarzda yoktur.
+- Kelime saniyeleri tahmin edilmez, dökümden gelir.
+
+## Tepki
+- Her önemli olaydan sonra yüz tepkisi: yakınlaşma, büyüyen göz, açılan ağız, ter damlası, titreme (`h_sasir`, `d_sok`). Kahkahada sarı, şokta kırmızı zemin kısa süre.
+- En az üç sahne izleyicinin gözünden olur (elde telefon, uzanan el, omuz üstü).
+
+## Klasikte yapım sırası (ses videodan ÖNCE gelir)
+1. `satir.json` yaz: her satır bir sahnedir. `python3 dizgi.py metin` ses metnini ve harf sayısını verir. Konuşma saniyede yaklaşık 12 harf okunur; 60 saniyelik video için en az 620 harf (işaretler hariç).
+2. Hakka bak (`account_get_usage`: metin + 200 kadar döküm). Kartın hâlâ geçerli olduğunu yeniden oku. `creative_create_flow`, sonra `creative_generate_speech` BİR kez (eleven_v4, Emrullah, generations_count 1). Dönen node_id ile `creative_transcribe_audio` BİR kez (eleven_scribe_v1, connect_from [node_id]).
+3. `creative_get_flow_run_status` bitince ses adresini `ses.mp3`, dökümün `words_download_url` adresini `words.json` olarak indir. Adresleri hiçbir yere yazma.
+4. `python3 dizgi.py`: `zaman.h`, `yazi.json`, `konusma_ham.wav`. "UYARI" çıkarsa o satırın sesini kontrol et.
+5. `film.c`: `#include "sen.h"` ve `"zaman.h"`; sahneler LS[i] ile başlar, `yazi()` yerine `soz(c,t)`. Kareler, çizim ve denetim YAPIM.md gibi.
+6. `olay.json` ({"olay":[[sn,ad,güç,yön]],"muzik":"yok"}), sonra `python3 ses.py <sn> sesli && python3 karistir.py` -> `konusma.wav`. Görüntüyle birleştir, ses -14 LUFS. `sesli.sh` bu yolda kullanılmaz. Sessiz dosya için aynı görüntü `mix-sesli.wav` ile birleştirilir.
+7. `konusma` listesi `yazi.json` satırlarıdır; `kaynak/<ad>/` içine `satir.json`, `words.json`, `ses.mp3`, `yazi.json`, `olay.json`, `film.c` gider.
+Döküm alınamazsa: altyazı `altyazi()` ile, birleştirme `sesli.sh` ile eski yoldan yapılır; anlatım, ton ve tepki kuralları yine geçerlidir. log alanında söylenir.
+
+## Hikâye modunda
+Anlatım, ton ve tepki aynıdır. Ses zaten önce üretilir; ardından döküm alınıp `words.json` çalışma klasörüne konur. `hikaye/kur.py` dosyayı görünce söylenen kelimeyi kendisi sarı yakar. `plan.json` içinde `*` kullanılmaz.

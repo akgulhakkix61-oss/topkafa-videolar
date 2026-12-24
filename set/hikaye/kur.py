@@ -24,6 +24,20 @@ ara=min(.75,bos/n);art=bos-ara*n;t=.15;Z=[]
 for j,(i,_) in enumerate(Y):
     sonu=j==n-1 or Y[j+1][0]!=i;Z.append([round(t,3),round(t+D[j]+min(.35,ara*.8),3)]);t+=D[j]+ara+(art/len(S) if sonu else 0)
 B=[0.]+[round(next(Z[j][0] for j in range(n) if Y[j][0]==i)-.12,3) for i in range(1,len(S))]+[SN];uz=[B[i+1]-B[i] for i in range(len(S))]
+# SEN TARZI: words.json varsa söylenen kelime sesle birlikte sarı yanar. KW[j]=[(kelime, sahneye göre değil filme göre saniye)]
+KW=None
+if SES!='yok' and os.path.exists('words.json'):
+    w=json.load(open('words.json'));w=w if isinstance(w,list) else w['words'];k=[];tag=False
+    for x in w:
+        q=x['text'].strip()
+        if q.startswith('['):tag=True
+        if q and not tag:k.append(x)
+        if q.endswith(']'):tag=False
+    if len(k)==sum(len(y.split()) for y in duz):
+        KW=[];i=0
+        for j,y in enumerate(duz):
+            c=y.split();g=k[i:i+len(c)];i+=len(c);b,e=g[0]['start'],g[-1]['end'];KW.append([(u,Z[j][0]+.04+(x['start']-b)/max(.1,e-b)*D[j]) for u,x in zip(c,g)])
+    else:print('uyarı: döküm kelimeleri metinle uyuşmadı, altyazı düz beyaz kalır')
 print('sahne süreleri',[round(x,2) for x in uz]);[print('UYARI: sahne',i+1,f'{x:.1f} sn, tek klip için uzun; ikinci klip ya da daha çok sahne kullan') for i,x in enumerate(uz) if x>(5.6 if isinstance(S[i]['klip'],str) else 11)]
 json.dump([[a,b,y] for (a,b),y in zip(Z,duz)],open('yazi.json','w'),ensure_ascii=False)
 json.dump({'olay':[[round(B[i]+e[1],2),e[0],e[2],0] for i,s in enumerate(S) for e in s.get('efekt',[])],'muzik':P.get('muzik','yok')},open('olay.json','w'))
@@ -35,6 +49,14 @@ for i,s in enumerate(S):
     for z,j in enumerate(J):
         sp.run(['./yaz','alt',f'ara/y{j}.png',Y[j][1]],check=True);a,b=Z[j][0]-kare[i]/FPS,min(Z[j][1]-kare[i]/FPS,d);gir+=['-loop','1','-framerate',FPS,'-t',d,'-i',f'ara/y{j}.png'];f+=f";[{z+1}:v]format=rgba,fade=in:st={max(0,a):.3f}:d=0.1:alpha=1,fade=out:st={b-.1:.3f}:d=0.1:alpha=1[a{z}];[{q}][a{z}]overlay=0:1190:enable='between(t,{a:.3f},{b:.3f})'[w{z}]";q=f'w{z}'
     k=len(J)+1
+    if KW:   # her kelime için ayrı yanan altyazı
+        gir=[];f=f.split(';')[0];q='v0';k=1
+        for j in J:
+            b=min(Z[j][1]-kare[i]/FPS,d)
+            for z,(u,tw) in enumerate(KW[j]):
+                c=[x for x,_ in KW[j]];c[z]='*'+c[z]+'*';png=f'ara/y{j}_{z}.png';sp.run(['./yaz','alt',png,' '.join(c)],check=True)
+                a=max(0,(Z[j][0] if z==0 else tw)-kare[i]/FPS);son_=KW[j][z+1][1]-kare[i]/FPS if z+1<len(c) else b
+                gir+=['-loop','1','-framerate',FPS,'-t',d,'-i',png];f+=f";[{q}][{k}:v]overlay=0:1190:enable='gte(t,{a:.3f})*lt(t,{min(son_,b):.3f})'[w{k}]";q=f'w{k}';k+=1
     if P.get('rozet'):
         if not i:sp.run(['./yaz','rozet','ara/rz.png',P['rozet']],check=True)
         gir+=['-loop','1','-framerate',FPS,'-t',d,'-i','ara/rz.png'];f+=f";[{q}][{k}:v]overlay=0:210[rz]";q='rz';k+=1

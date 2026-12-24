@@ -1,0 +1,166 @@
+[
+{
+"isaret": "low, hushed storyteller",
+"soz": "Gece yarısı. Bankta bir telefon çalıyor.",
+"bos": 0.45
+},
+{
+"isaret": "curious, quiet",
+"soz": "Telefon senin değil.",
+"bos": 0.35
+},
+{
+"isaret": "puzzled, slower",
+"soz": "Ama ekranda senin adın yazıyor.",
+"bos": 0.5
+},
+{
+"isaret": "holding breath",
+"soz": "Açıyorsun.",
+"bos": 0.7
+},
+{
+"isaret": "urgent whisper",
+"soz": "“Sakın arkana bakma!”",
+"bos": 0.7,
+"ses": "telefon"
+},
+{
+"isaret": "slow, chilled",
+"soz": "Bu ses... senin sesin.",
+"bos": 0.55,
+"bol": false
+},
+{
+"isaret": "whispers through a phone",
+"soz": "“Ben senim. On dakika sonraki sen.”",
+"bos": 0.6,
+"ses": "telefon"
+},
+{
+"isaret": "lightly amused",
+"soz": "Gülüyorsun. Şaka sanıyorsun.",
+"bos": 0.45
+},
+{
+"isaret": "calm, certain, low",
+"soz": "“Şimdi bir kedi geçecek.”",
+"bos": 0.35,
+"ses": "telefon"
+},
+{
+"isaret": "startled",
+"soz": "Kedi geçiyor.",
+"bos": 1.0
+},
+{
+"isaret": "calm, certain, low",
+"soz": "“Şimdi lamba sönecek.”",
+"bos": 0.7,
+"ses": "telefon"
+},
+{
+"isaret": "tense whisper",
+"soz": "Lamba sönüyor.",
+"bos": 0.8
+},
+{
+"isaret": "very quiet, slow",
+"soz": "Artık gülmüyorsun.",
+"bos": 0.8
+},
+{
+"isaret": "breathless, urgent",
+"soz": "“Son otobüs geliyor. Sakın binme!”",
+"bos": 0.45,
+"ses": "telefon"
+},
+{
+"isaret": "nervous",
+"soz": "Sen, “Neden?” diyorsun.",
+"bos": 0.45,
+"bol": false
+},
+{
+"isaret": "flat, cold",
+"soz": "Telefon kapanıyor.",
+"bos": 0.8
+},
+{
+"isaret": "tense storyteller",
+"soz": "Otobüs tam senin önünde duruyor.",
+"bos": 0.7
+},
+{
+"isaret": "slow, suspenseful",
+"soz": "Kapı açılıyor. Şoför sana bakıyor.",
+"bos": 0.4
+},
+{
+"isaret": "gruff, tired old man",
+"soz": "“Geç kaldın. Biniyor musun?”",
+"bos": 0.55
+},
+{
+"isaret": "hushed",
+"soz": "İçeride tek bir yolcu var.",
+"bos": 0.4
+},
+{
+"isaret": "slower, quieter",
+"soz": "Başını kaldırıyor.",
+"bos": 0.6
+},
+{
+"isaret": "gasps in shock",
+"soz": "O yolcu sensin!",
+"bos": 0.75
+},
+{
+"isaret": "uneasy",
+"soz": "Sana elini uzatıyor.",
+"bos": 0.35
+},
+{
+"isaret": "warm, inviting",
+"soz": "“Gel, seni kurtarayım.”",
+"bos": 0.55
+},
+{
+"isaret": "tense, quick",
+"soz": "Telefon yeniden çalıyor.",
+"bos": 0.3
+},
+{
+"isaret": "frightened whisper",
+"soz": "“Ona inanma. O sen değilsin!”",
+"bos": 0.6,
+"ses": "telefon"
+},
+{
+"isaret": "grave, low",
+"soz": "Biri sana yalan söylüyor.",
+"bos": 0.7
+},
+{
+"isaret": "faster, urgent",
+"soz": "Kapı kapanıyor. Üç... iki...",
+"bos": 0.9
+},
+{
+"isaret": "direct, close, serious",
+"soz": "Sen olsan biner miydin?",
+"bos": 0.35
+},
+{
+"isaret": "inviting, clear",
+"soz": "A, bin. B, kaç. Yorumlara yaz.",
+"bos": 1.3
+},
+{
+"isaret": "very quiet, slow, eerie",
+"soz": "Ve arkandaki bankta... bir telefon daha çalıyor.",
+"bos": 1.6,
+"bol": false
+}
+]
