@@ -1,0 +1,1 @@
+window.AYAR = {"mod": "telefon", "sure": 4.4, "saat": "05:12", "tarih": "Fırtınadan sonra", "aralik": 0.72, "bildirimler": [["Hat Ekibi", "1. gün: uzun mesai", "#e8622a"], ["Hat Ekibi", "2. gün: uzun mesai", "#e8622a"], ["Hat Ekibi", "3. gün: uzun mesai", "#e8622a"]], "duvar": ["#51607c", "#2b3550", "#141a2c"], "renk": "#7f93bd"};
