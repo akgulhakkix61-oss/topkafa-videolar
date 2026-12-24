@@ -9,11 +9,12 @@ Paneldeki `rules` kayıtlarında `kara: true` olanlar, kullanıcının düşük 
 3. Önizleme karelerinde bir kez daha bak. Kara listedeki bir yöntem görünüyorsa render alma, düzelt.
 
 ## Önce türe bak
+**Kartta `hizli` alanı varsa video HIZLI MERAK tarzındadır: `HIZLI.md` belgesini baştan sona oku, çelişkide o kazanır.** Kurgu hazırdır, doğrudan 2. aşamadan başlanır; kanal analizi, strateji taraması ve A/B seçim kartı yoktur (kullanıcı kuralı, 24 Aralık 2026).
 **Klasik, Hikâye, Meslek ve İş fikri videoları SEN TARZINDA yapılır: `SEN.md` belgesini baştan sona oku** (kullanıcı kuralı, 24 Aralık 2026). Aşağıdaki "Altyazı ve duygu biçimi", "Konuşma metni" ve "Otomatik seslendirme" bölümleriyle çelişirse `SEN.md` kazanır.
 Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir. Kartta `arastirma` varsa meslek videosudur, `MESLEK.md` de okunur. Klasik videoda `topkafaai-senaryo` skill'i YÜKLENMEZ, `hikaye/` klasörü kullanılmaz (kullanıcı kuralı).
 
 ## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
-Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda, bir de kurgusu hazır gelen videolarda (kartta `arastirma` ya da `isFikri`) TAMAMEN atla: kanal analizi beklenmez, doğrudan 2. aşamadan başlanır ("Hazır kurgu" bölümü). Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
+Yalnız yeni üretimde geçerlidir; kullanıcının yüklediği (own) ve sesi değişen (linkBekle) videolarda, bir de kurgusu hazır gelen videolarda (kartta `arastirma`, `isFikri` ya da `hizli`) TAMAMEN atla: kanal analizi beklenmez, doğrudan 2. aşamadan başlanır ("Hazır kurgu" bölümü). Panelden results/benzer, settings/benzerIs ve settings/benzerIzin kayıtlarını oku. Zaman için `date +%s000`.
 - **Silinen kart** (`silindi` 0'dan büyük): Son silinenler'de bekliyor. Üretme, düzeltme, listelere ve sayılara katma. Üretim sürerken silinirse dur. Alanı sen değiştirme.
 - **Diziler** `settings/diziler` belgesinde durur (liste > katmanlar `k` > video kimlikleri `v`). Devam bölümü üretirken aynı dizinin önceki bölümlerini oku, karakter ve olay sırası uysun. Yeni kartta `onceki` alanını doldur; diziye eklemeyi kullanıcı panelden yapar, belgeyi sen değiştirme.
 - **Yenileme sürüyor** (benzerIs.at 15 dakikadan yeni, `bitti` ve `hata` yok): başlama. Kartı eski haline döndür (queued: true, stage: 0, runAt ve steps alanlarını sil, log: "Önce kanallar analiz ediliyor, bitince başlayacak.") ve o videoyu bırak. Analizi yapan, bitince üretimi yeniden başlatır.

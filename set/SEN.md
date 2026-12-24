@@ -1,7 +1,7 @@
 # SEN TARZI: seslendirme, altyazı ve tepki (bütün modlar)
 Kullanıcı 24 Aralık 2026'da örnek videoyu izleyip "çok güzel oldu, aynen uygula, bundan sonra klasik mod ve hikâyede bu tarz seslendirmeler istiyorum" dedi. Aynı gün meslek örneğini de beğenip "meslekte uygula" dedi. Ardından "iş fikrine de uygula" dedi. Her yeni Klasik, Hikâye, Meslek ve İş fikri videosunda ZORUNLUDUR. Çalışan örnek: `kaynak/bankta-calan-telefon/`.
 Meslek (`arastirma`) kartlarında bilgi, akış ve bitiş için `MESLEK.md` önce gelir.
-YAPIM.md ile çelişirse bu belge kazanır.
+YAPIM.md ile çelişirse bu belge kazanır. Hızlı merak (`hizli`) kartlarında `HIZLI.md` önce gelir: konuşma hızlıdır, A/B kartı yoktur.
 
 ## Anlatım
 - Bütün hikâye şimdiki zamanda ve izleyiciye "sen" diyerek anlatılır: "Kapı çalıyor. Açıyorsun. Adam sana bir zarf veriyor." Topkafa "sen"dir, adı anlatımda geçmez.

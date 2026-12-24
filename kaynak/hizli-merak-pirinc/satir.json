@@ -1,0 +1,107 @@
+[
+{
+"isaret": "urgent, fast",
+"soz": "Telefonun suya düştü!",
+"bos": 0.1
+},
+{
+"isaret": "fast, energetic",
+"soz": "Herkes aynı şeyi söylüyor: Pirince göm!",
+"bos": 0.1
+},
+{
+"isaret": "curious, fast",
+"soz": "Peki pirinç gerçekten işe yarıyor mu?",
+"bos": 0.16
+},
+{
+"isaret": "fast storyteller",
+"soz": "İkinci el telefon satan bir şirket, bunu 2014'te test etti.",
+"bos": 0.08
+},
+{
+"isaret": "quick, matter-of-fact",
+"soz": "Telefon yerine, ıslak süngerler aldılar.",
+"bos": 0.08
+},
+{
+"isaret": "rapid listing",
+"soz": "Birini pirinç kutusuna koydular. Birini yulafa. Birini kuskusa.",
+"bos": 0.08
+},
+{
+"isaret": "amused surprise",
+"soz": "Birini de, kedi kumuna!",
+"bos": 0.14
+},
+{
+"isaret": "fast, building tension",
+"soz": "Kapakları kapattılar. Tam 24 saat beklediler. Sonra hepsini tek tek tarttılar.",
+"bos": 0.12
+},
+{
+"isaret": "quick, matter-of-fact",
+"soz": "Yulaf, orta sırada. Kuskus da öyle.",
+"bos": 0.08
+},
+{
+"isaret": "amused, fast",
+"soz": "Kedi kumu, daha da iyi!",
+"bos": 0.16
+},
+{
+"isaret": "lowering voice, suspense",
+"soz": "Sıra, herkesin güvendiği pirinçte.",
+"bos": 0.35
+},
+{
+"isaret": "shocked, loud",
+"soz": "Sonuncu! Malzemelerin en kötüsü!",
+"bos": 0.12
+},
+{
+"isaret": "laughing, fast",
+"soz": "Yani kedi kumu bile, pirinci geçti.",
+"bos": 0.18
+},
+{
+"isaret": "mysterious, close",
+"soz": "Ama asıl şaşırtan bu değil.",
+"bos": 0.14
+},
+{
+"isaret": "fast storyteller",
+"soz": "Bir sünger daha vardı. Onu hiçbir şeye koymadılar. Masada öylece bıraktılar.",
+"bos": 0.25
+},
+{
+"isaret": "amazed, energetic",
+"soz": "Ve en çok kuruyan, o sünger oldu! Pirinci de geçti, kedi kumunu da!",
+"bos": 0.14
+},
+{
+"isaret": "deadpan, amused",
+"soz": "Yani birinci olan şey, hiçbir şey yapmamaktı.",
+"bos": 0.18
+},
+{
+"isaret": "serious, fast",
+"soz": "Dahası var. Dev bir telefon üreticisi de uyarıyor: Pirince koyma! Küçük parçaları, telefona zarar verebilir.",
+"bos": 0.14
+},
+{
+"isaret": "direct, close, fast",
+"soz": "Peki ne yapacaksın? Telefonu kapat. Kabloyu çıkar. Kuru, havadar bir yere bırak. Ve bekle.",
+"bos": 0.18
+},
+{
+"isaret": "playful, smiling",
+"soz": "Pirinci de ziyan etme. Pilav yap!",
+"bos": 0.14
+},
+{
+"isaret": "cheerful, then sudden panic",
+"soz": "Yanına da bir bardak su koy. Dur, telefon! Telefon!",
+"bos": 0.0
+}
+]
