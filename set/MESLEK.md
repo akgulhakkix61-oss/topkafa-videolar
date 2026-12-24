@@ -2,6 +2,15 @@
 
 Kullanıcı bu kuralları 24 Aralık 2026'da kendisi yazdı. Meslek videoları klasik ve hikâye videolarından AYRI bir türdür. Çizim, altyazı biçimi, seslendirme ve teslim için YAPIM.md geçerlidir; kanca, akış, bitiş, dersler ve kıyas için yalnız bu belge geçerlidir. İkisi çelişirse bu belge kazanır.
 
+## Sen tarzı (zorunlu)
+Kullanıcı 24 Aralık 2026'da Liman Kılavuz Kaptanı örneğini izleyip "meslekte uygula" dedi. Her yeni meslek videosu `SEN.md` tarzında yapılır; o belgeyi de baştan sona oku. Çalışan örnek: `kaynak/liman-kilavuz-kaptani/`.
+- Seslendirme, kelime kelime yanan altyazı (`sen.h`), yüz tepkileri, telsiz/telefon sesi ve yapım sırası (`dizgi.py`, `bitir-sen.sh`) oradan alınır.
+- `idea` kurgusu üçüncü ağızla yazılmışsa "sen"e çevrilir: "Topkafa merdivene atlar" yerine "Merdivene atlıyorsun". Yalnız kişi ve zaman değişir; bilgi, sayı, koşul ve sıra değişmez. Açılış sorusu ve bitiş cümlesi aynen kalır.
+- Bilgi kuralları önce gelir: gerilim için bilgi eklenmez. Tırnaklı söz yalnız bilgi listesinde dayanağı varsa yazılır, sayısı için alt sınır yoktur.
+- `SEN.md` içindeki A/B seçim kartı ve son şaşırtma burada YOKTUR; akış ve bitiş bu belgedeki gibidir. Bitişte `d_soru` kartı kullanılır.
+- Ölüm ve kaza cümleleri sakin, saygılı okunur; kahkaha zemini kullanılmaz.
+- Her cümle tek başına duyulduğunda anlaşılır olmalı.
+
 ## Hazır kurgu: doğrudan sahne ve animasyon
 Kullanıcı kuralı, 24 Aralık 2026: "Fikir var, kurgu hazır, üretimde ayrıca kaynak araştırılmasın." Meslek fikirleri bölümünde kaynaklar araştırılmış, karşılaştırılmış ve kurgu yazılmıştır.
 - Web araması yapma, kaynak linklerini açma, kanal analizi bekleme, Strateji kılavuzunu ve geçmiş video taramasını çalıştırma. Yeni fikir ya da yeni kurgu yazma.
@@ -15,7 +24,7 @@ Kullanıcı kuralı, 24 Aralık 2026: "Fikir var, kurgu hazır, üretimde ayrıc
 - `idea` metnindeki bilgiler ve sıraları korunur. Süre, listedeki kullanılmamış gerçek ayrıntılarla dolar, uydurmayla dolmaz.
 - Sahne planında her altyazının yanına dayandığı bilginin numarasını yaz. Numarası olmayan altyazı çıkarılır. Yalnız açılış sorusu ve bitiş cümlesi numarasızdır.
 - Araştırmada eksik ya da çelişkili olan şey açıkça söylenir: "Net veri yok", "Bölgeden bölgeye değişiyor".
-- Topkafa yalnız o işi yapan kişinin yerine geçer. Gerçek kişinin adı yazılmaz, yüzü çizilmez. Acı olay saygıyla, şakasız anlatılır.
+- Topkafa ("sen") yalnız o işi yapan kişinin yerine geçer. Gerçek kişinin adı yazılmaz, yüzü çizilmez. Acı olay saygıyla, şakasız anlatılır.
 
 ## Akış (dört bölüm, sırası değişmez)
 1. **Açılış, 0-4 sn:** ilk cümle mesleği söyler ve "ne kadar kazanıyor?" diye sorar. Örnek: "Sualtı kaynakçısı ne kadar kazanıyor?" Cevap burada VERİLMEZ, ardından işin en çarpıcı gerçeği gelir.

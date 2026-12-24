@@ -1,6 +1,6 @@
-# SEN TARZI: seslendirme, altyazı ve tepki (Klasik ve Hikâye modu)
-Kullanıcı 24 Aralık 2026'da örnek videoyu izleyip "çok güzel oldu, aynen uygula, bundan sonra klasik mod ve hikâyede bu tarz seslendirmeler istiyorum" dedi. Her yeni Klasik ve Hikâye modu videosunda ZORUNLUDUR. Çalışan örnek: `kaynak/bankta-calan-telefon/`.
-Geçmediği yerler: İş fikri (`isFikri`) kartları YAPIM.md'deki eski biçimde kalır. Meslek (`arastirma`) kartlarında yalnız `MESLEK.md` bunu açıkça söylüyorsa kullanılır.
+# SEN TARZI: seslendirme, altyazı ve tepki (Klasik, Hikâye ve Meslek modu)
+Kullanıcı 24 Aralık 2026'da örnek videoyu izleyip "çok güzel oldu, aynen uygula, bundan sonra klasik mod ve hikâyede bu tarz seslendirmeler istiyorum" dedi. Aynı gün meslek örneğini de beğenip "meslekte uygula" dedi. Her yeni Klasik, Hikâye ve Meslek videosunda ZORUNLUDUR. Çalışan örnek: `kaynak/bankta-calan-telefon/`.
+Geçmediği yerler: İş fikri (`isFikri`) kartları YAPIM.md'deki eski biçimde kalır. Meslek (`arastirma`) kartlarında bilgi, akış ve bitiş için `MESLEK.md` önce gelir.
 YAPIM.md ile çelişirse bu belge kazanır.
 
 ## Anlatım

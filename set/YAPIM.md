@@ -9,7 +9,7 @@ Paneldeki `rules` kayıtlarında `kara: true` olanlar, kullanıcının düşük 
 3. Önizleme karelerinde bir kez daha bak. Kara listedeki bir yöntem görünüyorsa render alma, düzelt.
 
 ## Önce türe bak
-**Klasik ve Hikâye modu videoları SEN TARZINDA yapılır: `SEN.md` belgesini baştan sona oku** (kullanıcı kuralı, 24 Aralık 2026). `isFikri` kartlarında okunmaz. Aşağıdaki "Altyazı ve duygu biçimi", "Konuşma metni" ve "Otomatik seslendirme" bölümleriyle çelişirse `SEN.md` kazanır.
+**Klasik, Hikâye ve Meslek videoları SEN TARZINDA yapılır: `SEN.md` belgesini baştan sona oku** (kullanıcı kuralı, 24 Aralık 2026). `isFikri` kartlarında okunmaz. Aşağıdaki "Altyazı ve duygu biçimi", "Konuşma metni" ve "Otomatik seslendirme" bölümleriyle çelişirse `SEN.md` kazanır.
 Kartta `tur` "hikayeModu" ise video bu belgedeki çizim yoluyla DEĞİL, `hikaye/HIKAYE.md` ile yapılır; o belgeyi de baştan sona oku. Dizilerin bütün yeni bölümleri bu moda gelir. Öteki kartlar klasiktir. Kartta `arastirma` varsa meslek videosudur, `MESLEK.md` de okunur. Klasik videoda `topkafaai-senaryo` skill'i YÜKLENMEZ, `hikaye/` klasörü kullanılmaz (kullanıcı kuralı).
 
 ## 0. Analiz kapısı (her yeni videodan önce, atlanamaz)
@@ -116,8 +116,8 @@ Yuvarlak beyaz kafa, lacivert ceket, beyaz gömlek, iki sarı düğme, koyu gri 
 Kullanıcı bu biçimi 23 Aralık 2026'da kalıcı kural yaptı. Çizen parça `altyazi.h` (iskelette hazır bağlı); `baslik` videoda kullanılmaz. Başkasının karakteri, sahnesi ya da cümlesi alınmaz, yalnız anlatım biçimi uygulanır.
 **Yazı**
 - `altyazi(c, metin, bas, son, t)`: kalın tırnaklı harf, siyah kenar, göğüs hizası (y 1400), 1-3 satır, düz durur. Zıplayan, eğik, kelime kelime gelen yazı yok. Karakterin yüzünü kapatıyorsa karakteri ya da kamerayı kaydır, yazıyı taşıma.
-- **Kilit söz sarı** (yalnız iş fikri ve meslek videoları; ötekilerde söylenen kelime yanar, `SEN.md`). Her altyazıda cümlenin duygusunu taşıyan 1-3 kelime `*` içine alınır ve sarı olur: `Kimse *inanmadı.*` Gerisi beyaz kalır. Hep son kelime olmasın, en önemli olan olsun. Lafı gediğine koyan kısa bir karakter sözü bütünüyle sarı olabilir, videoda en çok 2 kez. Merak cümlesinin ilk parçası vurgusuz kalır. `bolum.senaryo` içinde `vurgu` varsa sarı olacak parça odur.
-- Anlatıcı iş fikri ve meslek videolarında üçüncü ağızdan, ötekilerde "sen" diyerek konuşur (`SEN.md`). Karakterin ağzından çıkan söz “ ” içinde yazılır; videoda 2-6 karakter sözü olsun.
+- **Kilit söz sarı** (yalnız iş fikri videoları; ötekilerde söylenen kelime yanar, `SEN.md`). Her altyazıda cümlenin duygusunu taşıyan 1-3 kelime `*` içine alınır ve sarı olur: `Kimse *inanmadı.*` Gerisi beyaz kalır. Hep son kelime olmasın, en önemli olan olsun. Lafı gediğine koyan kısa bir karakter sözü bütünüyle sarı olabilir, videoda en çok 2 kez. Merak cümlesinin ilk parçası vurgusuz kalır. `bolum.senaryo` içinde `vurgu` varsa sarı olacak parça odur.
+- Anlatıcı iş fikri videolarında üçüncü ağızdan, ötekilerde "sen" diyerek konuşur (`SEN.md`). Karakterin ağzından çıkan söz “ ” içinde yazılır; videoda 2-6 karakter sözü olsun.
 - Kısa ve tam cümle, sonunda nokta ya da işaret: 2-5 kelime, en çok 7. Ekranda 1.3-3 saniye. Her cümlede sahnede yeni bir şey olur.
 - Merak cümlesi bölünür: önce virgülle biten kısa parça ("Ama arkasında,"), ardından asıl olay. En çok 2 kez, biri sona yakın.
 - Dizi videosunda üstte `rozet(c,"2. BÖLÜM")` durur.
