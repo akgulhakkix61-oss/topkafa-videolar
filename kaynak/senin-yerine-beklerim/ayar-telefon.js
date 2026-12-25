@@ -1,0 +1,1 @@
+window.AYAR = {"mod":"telefon","sure":4.6,"saat":"09:14","tarih":"Cumartesi","aralik":0.62,"bildirimler":[["Yeni iş","Bizim yerimize bekler misin?","#e8622a"],["Fırın sırası","Sabah altıda gelir misin?","#c98a1d"],["Ayakkabıcı sırası","İki kişilik yer lazım","#2f6fb5"],["Lokanta sırası","Akşam yedi, dört kişiyiz","#2f8f5b"],["Yeni iş","Yarın da boş musun?","#e8622a"]]};
