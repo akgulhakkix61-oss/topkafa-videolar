@@ -1,0 +1,102 @@
+[
+ {
+  "isaret": "urgent, fast",
+  "soz": "Otobüse koşuyorsun, bağcığın çözüldü!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "fast, energetic",
+  "soz": "Herkes aynı şeyi söylüyor: Sıkı bağlamamışsın!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "curious, fast",
+  "soz": "Peki bağcık gerçekten bu yüzden mi çözülüyor?",
+  "bos": 0.16
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "Amerika'da bir üniversite, bunu koşu bandında inceledi.",
+  "bos": 0.08
+ },
+ {
+  "isaret": "quick, matter-of-fact",
+  "soz": "Bir araştırmacı, ayakkabısını bağladı ve koştu. Kamera, ayakkabıyı ağır çekimde kaydetti.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "fast, building tension",
+  "soz": "Düğüm önce yavaşça gevşedi. Sonra iki adımda açıldı!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "curious, quick",
+  "soz": "Ama neden?",
+  "bos": 0.14
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "Araştırmacı bir sandalyeye oturdu. Bacaklarını ileri geri salladı. Düğüm açılmadı.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "rapid listing, energetic",
+  "soz": "Sonra ayağını yere vurdu, vurdu, vurdu! Düğüm yine açılmadı.",
+  "bos": 0.18
+ },
+ {
+  "isaret": "amazed, energetic",
+  "soz": "Ama ikisi birleşince, bağcık teslim oldu!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "quick, matter-of-fact",
+  "soz": "Ayağın yere vurunca, düğüm gevşiyor. Bacağın sallanınca, uçlar bağcığı çekiyor.",
+  "bos": 0.16
+ },
+ {
+  "isaret": "mysterious, close",
+  "soz": "Ama asıl şaşırtan bu değil.",
+  "bos": 0.12
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "İki ayrı fiyonk denediler. Tek fark, ipin halkaya hangi yönden dolandığı. İkisiyle de uzun uzun koştular.",
+  "bos": 0.32
+ },
+ {
+  "isaret": "shocked, loud",
+  "soz": "Zayıf fiyonk, öbüründen çok daha sık çözüldü!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "deadpan, amused",
+  "soz": "Yani bağcığın değil, fiyongun yönü yanlış olabilir.",
+  "bos": 0.16
+ },
+ {
+  "isaret": "direct, close, fast",
+  "soz": "Peki ne yapacaksın? Ayakkabına yukarıdan bak.",
+  "bos": 0.08
+ },
+ {
+  "isaret": "clear, fast",
+  "soz": "Fiyonk sağa sola uzanıyorsa, sağlam. Ayakkabının burnuna doğru dönüyorsa, zayıf.",
+  "bos": 0.14
+ },
+ {
+  "isaret": "rapid listing",
+  "soz": "O zaman bağcığı çöz. İlk düğümü ters yönden at. Fiyongu her zamanki gibi yap. Bir de iki halkayı sıkıca çek.",
+  "bos": 0.16
+ },
+ {
+  "isaret": "cheerful, energetic",
+  "soz": "Şimdi otobüse koş! Bağcığın sapasağlam.",
+  "bos": 0.25
+ },
+ {
+  "isaret": "deadpan, laughing",
+  "soz": "Ama otobüs çoktan gitti, şoför sana camdan el sallıyor!",
+  "bos": 0
+ }
+]
