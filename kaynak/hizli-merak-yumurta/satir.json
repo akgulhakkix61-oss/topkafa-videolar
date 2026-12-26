@@ -1,0 +1,107 @@
+[
+ {
+  "isaret": "urgent, fast",
+  "soz": "Yumurtayı tencereye bıraktın, çat diye çatladı!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "fast, energetic",
+  "soz": "Herkes aynı şeyi söylüyor: Yumurta dik durunca daha sağlamdır!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "amused, quick",
+  "soz": "Bunu okulda, sınıfta bile anlatıyorlar.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "curious, fast",
+  "soz": "Peki dik yumurta gerçekten daha mı sağlam?",
+  "bos": 0.16
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "Amerika'da bir üniversite, bunu yumurta kıra kıra inceledi.",
+  "bos": 0.08
+ },
+ {
+  "isaret": "quick, matter-of-fact",
+  "soz": "Önce yumurtayı bir alete koydular. Dik tuttular, üstüne bastırdılar. Kabuk çatladı!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "rapid listing, energetic",
+  "soz": "Sonra yan yatırdılar, yine bastırdılar. Kabuk yine çatladı!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "curious, building tension",
+  "soz": "Peki hangisi daha çok dayandı?",
+  "bos": 0.28
+ },
+ {
+  "isaret": "shocked, loud",
+  "soz": "Hiçbiri! İki yumurta da hemen hemen aynı güçte çatladı.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "deadpan, amused",
+  "soz": "Yani dik yumurta, yarışı kazanamadı.",
+  "bos": 0.16
+ },
+ {
+  "isaret": "mysterious, close",
+  "soz": "Ama asıl şaşırtan bu değil.",
+  "bos": 0.12
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "Bu kez yumurtaları aşağı bıraktılar. Tam 180 yumurta! Hepsi, bir parmak kalınlığı kadar yüksekten düştü.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "rapid listing",
+  "soz": "Kimi sivri ucuna, kimi küt ucuna düştü. Kimi de yan düştü.",
+  "bos": 0.14
+ },
+ {
+  "isaret": "fast, building tension",
+  "soz": "Dik düşen yumurtalar, çat çat çatladı!",
+  "bos": 0.3
+ },
+ {
+  "isaret": "amazed, energetic",
+  "soz": "Yan düşenler çok daha az çatladı!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "quick, matter-of-fact",
+  "soz": "Çünkü yumurtanın karnı, biraz esniyor. Sen de zıplayınca dizini büküyorsun ya. Yan düşen yumurta da darbeyi öyle yumuşatıyor.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "laughing, fast",
+  "soz": "Dik yumurta ise dizini bükmeden atlayan adam gibi!",
+  "bos": 0.16
+ },
+ {
+  "isaret": "direct, close, fast",
+  "soz": "Peki mutfakta ne yapacaksın? Yumurtayı kaşığa yan yatır. Kaşığı suya iyice yaklaştır. Yumurtayı yavaşça bırak.",
+  "bos": 0.12
+ },
+ {
+  "isaret": "clear, fast",
+  "soz": "Omlet yapacaksan, yumurtayı ortasından kır.",
+  "bos": 0.14
+ },
+ {
+  "isaret": "cheerful, energetic",
+  "soz": "İşte tencerede sapasağlam bir yumurta!",
+  "bos": 0.25
+ },
+ {
+  "isaret": "deadpan, laughing",
+  "soz": "Ama yarım saattir kaynamıyor, çünkü ocağı yakmayı unuttun!",
+  "bos": 0
+ }
+]
