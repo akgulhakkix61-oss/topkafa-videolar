@@ -1,0 +1,22 @@
+[
+{"isaret":"low, hushed storyteller","soz":"Evinde bir yabancı var. Ve sen o eve giriyorsun.","bos":0.5},
+{"isaret":"gravelly old man, calm and cold","soz":"“Girmeden önce komşuna sor.”","bos":0.6},
+{"isaret":"tense, quick","soz":"Merdivenleri çıkıyorsun. Komşunun zilini çalıyorsun.","bos":0.5},
+{"isaret":"sleepy old woman, confused","soz":"“Sen az önce eve girmedin mi?”","bos":0.75},
+{"isaret":"startled, sudden","soz":"Sen daha yeni geldin!","bos":0.5},
+{"isaret":"old woman, whispering","soz":"“Merdivende bana selam verdin.”","bos":0.7},
+{"isaret":"nervous, shaky","soz":"Hemen polisi arıyorsun.","bos":0.45},
+{"isaret":"flat, calm operator","soz":"“Bu numaradan az önce de aradınız. Evimde biri var, dediniz.”","bos":0.8,"ses":"telefon","bol":true},
+{"isaret":"grave, slow","soz":"Kapın aralık. İçeride ışık yanıyor.","bos":0.55},
+{"isaret":"chilled whisper","soz":"Askıda bir ceket var. Seninkinin aynısı. Ve hâlâ ıslak.","bos":0.6},
+{"isaret":"very quiet, suspenseful","soz":"Yavaşça perdeye yaklaşıyorsun.","bos":0.75},
+{"isaret":"sudden, breathless","soz":"Perdeyi çekiyorsun! Arkasında kimse yok.","bos":0.55},
+{"isaret":"hushed, uneasy","soz":"Aşağıda sarı bir taksi duruyor.","bos":0.7},
+{"isaret":"gasps in shock","soz":"Arka koltukta sen oturuyorsun!","bos":0.7},
+{"isaret":"slow, eerie","soz":"Aşağıdaki sen, başını kaldırıp pencereye bakıyor.","bos":0.55},
+{"isaret":"grave, very slow","soz":"Perdenin arkasındaki yabancı sensin.","bos":0.85},
+{"isaret":"direct, close, serious","soz":"Sen olsan ne yapardın?","bos":0.35},
+{"isaret":"inviting, clear","soz":"A, ışığı kapat. B, camdan bağır. Yorumlara yaz.","bos":1.3},
+{"isaret":"very quiet, slow, eerie","soz":"Tam o anda şoför sana el sallıyor.","bos":0.5},
+{"isaret":"gravelly old man, whispering slowly","soz":"“Yarın gece yine görüşürüz.”","bos":2.7}
+]
