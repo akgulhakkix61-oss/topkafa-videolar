@@ -1,0 +1,117 @@
+[
+{
+"isaret": "gasps, thrilled",
+"soz": "Olimpiyat maratonunda birinci geldin!",
+"bos": 0.45
+},
+{
+"isaret": "low, hushed storyteller",
+"soz": "Ama büyük bir sırrın var.",
+"bos": 0.6
+},
+{
+"isaret": "calm, setting the scene",
+"soz": "Yıl 1904. Otuz iki koşucu yola çıkıyor.",
+"bos": 0.4
+},
+{
+"isaret": "dry, exhausted",
+"soz": "Sıcak kavuruyor. Su neredeyse yok.",
+"bos": 0.4
+},
+{
+"isaret": "cries out in pain, breathless",
+"soz": "“Ah! Bacağıma kramp girdi!”",
+"bos": 0.45
+},
+{
+"isaret": "heavy, defeated",
+"soz": "On dört kilometre sonra yarışı bırakıyorsun.",
+"bos": 0.5
+},
+{
+"isaret": "sly, lighter",
+"soz": "Menajerin seni arabaya alıyor.",
+"bos": 0.4
+},
+{
+"isaret": "amused, breezy",
+"soz": "Arabadan seyirciye el sallıyorsun. Koşanları bir bir geçiyorsun.",
+"bos": 0.5
+},
+{
+"isaret": "sudden, startled",
+"soz": "Pat! Araba bozuluyor.",
+"bos": 0.5
+},
+{
+"isaret": "mischievous whisper",
+"soz": "Bacakların dinlenmiş. Yeniden koşmaya başlıyorsun.",
+"bos": 0.45
+},
+{
+"isaret": "building excitement",
+"soz": "Stadyuma ilk sen giriyorsun. Tribünler coşuyor!",
+"bos": 0.4
+},
+{
+"isaret": "crowd announcer, jubilant",
+"soz": "“Şampiyon geldi!”",
+"bos": 0.6
+},
+{
+"isaret": "tense, close",
+"soz": "Başında defne tacı var. Başkanın kızı sana altın madalyayı uzatıyor.",
+"bos": 0.7
+},
+{
+"isaret": "grave, low",
+"soz": "Alırsan, gerçek birincinin hakkını yersin. Söylersen, stadyum seni yuhalar.",
+"bos": 0.7
+},
+{
+"isaret": "direct, close, serious",
+"soz": "Sen olsan ne yapardın?",
+"bos": 0.35
+},
+{
+"isaret": "inviting, clear",
+"soz": "A, madalyayı al. B, gerçeği söyle. Yorumlara yaz.",
+"bos": 1.3
+},
+{
+"isaret": "angry man shouting",
+"soz": "“Onu arabada gördük!”",
+"bos": 0.5
+},
+{
+"isaret": "stunned, quiet",
+"soz": "Alkışlar bir anda yuhalamaya dönüyor.",
+"bos": 0.45
+},
+{
+"isaret": "nervous laugh, sheepish",
+"soz": "“Şaka yapmıştım!”",
+"bos": 0.6
+},
+{
+"isaret": "cold, deadpan",
+"soz": "Kimse gülmüyor. Ömür boyu men cezası alıyorsun.",
+"bos": 0.6
+},
+{
+"isaret": "soft, sincere",
+"soz": "Özür diliyorsun. Cezan altı aya iniyor.",
+"bos": 0.6
+},
+{
+"isaret": "quiet, building hope",
+"soz": "Ertesi yıl, Boston Maratonu. İpi yine ilk sen göğüslüyorsun!",
+"bos": 0.7
+},
+{
+"isaret": "warm, proud, slow",
+"soz": "Bu kez araba yok.",
+"bos": 1.7
+}
+]
