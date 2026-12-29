@@ -1,0 +1,133 @@
+[
+{
+"isaret": "gasps in shock",
+"soz": "Hesabına bir milyon lira yattı!",
+"bos": 0.45
+},
+{
+"isaret": "low, hushed storyteller",
+"soz": "Gece yarısı. Gönderen kişiyi tanımıyorsun.",
+"bos": 0.4
+},
+{
+"isaret": "childlike excitement",
+"soz": "“Zengin oldum!”",
+"bos": 0.4
+},
+{
+"isaret": "sudden, urgent",
+"soz": "Telefonun çalıyor.",
+"bos": 0.5
+},
+{
+"isaret": "woman crying, trembling",
+"soz": "“O para kızımın ameliyat parası!”",
+"bos": 0.35,
+"ses": "telefon"
+},
+{
+"isaret": "begging, breathless",
+"soz": "“Yanlış hesaba yolladım. Ne olur, bana gönder!”",
+"bos": 0.4,
+"ses": "telefon"
+},
+{
+"isaret": "squawking parrot, high pitched",
+"soz": "“Selam canım!”",
+"bos": 0.35,
+"ses": "telefon"
+},
+{
+"isaret": "amused, quiet",
+"soz": "Arkada bir papağan bağırıyor.",
+"bos": 0.6
+},
+{
+"isaret": "slow, heavy",
+"soz": "Ameliyat sabah sekizde. Banka dokuzda açılıyor.",
+"bos": 0.5
+},
+{
+"isaret": "tense, close",
+"soz": "Parmağın gönder tuşunda.",
+"bos": 0.5
+},
+{
+"isaret": "startled, quick",
+"soz": "Telefon bir daha çalıyor!",
+"bos": 0.45
+},
+{
+"isaret": "angry gruff old man",
+"soz": "“O para benim! Sakın kimseye verme!”",
+"bos": 0.6,
+"ses": "telefon"
+},
+{
+"isaret": "breathless, confused",
+"soz": "Para bir tane. Sahibi iki kişi.",
+"bos": 0.5
+},
+{
+"isaret": "suspicious whisper",
+"soz": "“Kızının adı ne?”",
+"bos": 0.8
+},
+{
+"isaret": "slow, ominous",
+"soz": "Kadın susuyor. Üç saniye. Beş saniye.",
+"bos": 0.6
+},
+{
+"isaret": "woman, small broken voice",
+"soz": "“Elif.”",
+"bos": 0.6,
+"ses": "telefon"
+},
+{
+"isaret": "soft, aching",
+"soz": "Sonra bir fotoğraf geliyor. Hastane yatağında küçük bir kız.",
+"bos": 0.7
+},
+{
+"isaret": "grave, low",
+"soz": "Gönderirsen, para hırsıza gidebilir. Göndermezsen, Elif ameliyat olamayabilir.",
+"bos": 0.7
+},
+{
+"isaret": "direct, close, serious",
+"soz": "Sen olsan ne yapardın?",
+"bos": 0.35
+},
+{
+"isaret": "inviting, clear",
+"soz": "A, hemen gönder. B, bankayı bekle. Yorumlara yaz.",
+"bos": 1.3
+},
+{
+"isaret": "whispers a secret",
+"soz": "Yaşlı adam hâlâ hatta. Arkasından bir ses geliyor.",
+"bos": 0.5
+},
+{
+"isaret": "squawking parrot, high pitched",
+"soz": "“Selam canım!”",
+"bos": 0.5,
+"ses": "telefon"
+},
+{
+"isaret": "gasps, astonished",
+"soz": "Aynı papağan! İkisi aynı evde!",
+"bos": 0.7
+},
+{
+"isaret": "very quiet, slow, eerie",
+"soz": "Tam o anda kapın çalıyor.",
+"bos": 0.6
+},
+{
+"isaret": "squawking parrot, creepy and slow",
+"soz": "“Selam canım!”",
+"bos": 1.6
+}
+]

@@ -304,3 +304,19 @@ static void e_tencere(C*c,double x,double y,double s,int kat,int kes,double kay,
  else{if(kes){cairo_save(c);rr(c,-306,-380,612,348,44);cairo_clip(c);cairo_rectangle(c,-320,-290,640,300);dol(c,0x4fb7ee,.28);cairo_restore(c);cairo_rectangle(c,-352,-410,704,34);dol(c,0xf0616d,1);}else{cairo_move_to(c,-340,-392);cairo_curve_to(c,-300,-332,300,-332,340,-392);cairo_line_to(c,340,-64);cairo_curve_to(c,340,-20,310,0,270,0);cairo_line_to(c,-270,0);cairo_curve_to(c,-310,0,-340,-20,-340,-64);cairo_close_path(c);dol(c,0xe5392f,1);cairo_move_to(c,-340,-392);cairo_curve_to(c,-300,-332,300,-332,340,-392);ciz_(c,0xf98a86,1,22);rr(c,-292,-290,44,210,22);dol(c,0xffffff,.35);}}cairo_restore(c);}
 /* aşçı şapkası: topkafa'dan hemen sonra aynı değerlerle */
 static void e_ascisapkasi(C*c,double x,double y,double s,Tk k){cairo_save(c);cairo_translate(c,x,y-k.zipla*s);cairo_scale(c,s,s);cairo_translate(c,0,-250);cairo_rotate(c,k.egil);cairo_translate(c,0,-117);circ(c,-66,-186,62);circ(c,66,-186,62);circ(c,0,-214,76);dol(c,0xffffff,1);rr(c,-88,-176,176,92,16);dol(c,0xffffff,1);cairo_move_to(c,-86,-104);cairo_curve_to(c,-40,-92,40,-92,86,-104);ciz_(c,0xc4cee0,1,10);cairo_restore(c);}
+/* PAPAĞAN: (x,y) ayak, boyu ~320*s, s eksi ise sola bakar. ag gaga 0..1, kan kanat 0..1 */
+static void e_papagan(C*c,double x,double y,double s,double t,double ag,double kan,double bx){cairo_save(c);cairo_translate(c,x,y);cairo_scale(c,s,fabs(s));cairo_rotate(c,.05*sin(t*5));
+ double q[]={-46,-60,-6,-40,-44,130,-78,120};poly(c,4,q);dol(c,0x1d8a43,1);double q2[]={-50,-40,-28,-30,-60,150,-84,120};poly(c,4,q2);dol(c,0x2f7be0,1);
+ ell(c,0,-118,84,124);dol(c,0x37c463,1);ell(c,26,-100,50,88);dol(c,0xa9e66c,1);
+ for(int i=0;i<3;i++)for(int j=0;j<3;j++){cairo_new_sub_path(c);cairo_arc(c,4+i*22,-130+j*32,10,.1*PI,.9*PI);ciz_(c,0x74c24a,1,4);}
+ cairo_save(c);cairo_translate(c,-40,-180);cairo_rotate(c,1.9*kan);ell(c,-12,74,40,96);dol(c,0x1f9a4b,1);ell(c,-18,120,28,46);dol(c,0x2f7be0,1);ell(c,-10,40,30,18);dol(c,0xe8412f,1);cairo_restore(c);
+ for(int i=0;i<3;i++){cairo_move_to(c,-16+i*8,-300);cairo_curve_to(c,-40+i*16,-350,-60+i*30,-366+i*4,-50+i*34,-372+8*fabs(i-1));ciz_(c,i==1?0xffd23f:0x37c463,1,15);}
+ circ(c,4,-246,80);dol(c,0x2fb457,1);circ(c,34,-240,50);dol(c,0xf4fff0,1);
+ cairo_move_to(c,72,-204+34*ag);cairo_curve_to(c,100,-184+44*ag,112,-196+40*ag,110,-212+24*ag);cairo_line_to(c,66,-226);cairo_close_path(c);dol(c,0xd77a12,1);if(ag>.2){ell(c,86,-214+15*ag,17,9*ag);dol(c,0x8c1f2a,1);}
+ cairo_move_to(c,62,-276);cairo_curve_to(c,150,-286,168,-216,122,-180);cairo_curve_to(c,122,-210,100,-216,62,-218);cairo_close_path(c);dol(c,0xffa726,1);cairo_move_to(c,72,-264);cairo_curve_to(c,112,-268,134,-244,134,-222);ciz_(c,0xffd98a,1,8);
+ circ(c,34,-254,25);dol(c,0xffffff,1);circ(c,34,-254,25);ciz_(c,0x17500c,.5,4);circ(c,34+bx*8,-254,13);dol(c,0x17100c,1);circ(c,30+bx*8,-260,5);dol(c,0xffffff,1);
+ for(int i=0;i<2;i++){cairo_move_to(c,-14+i*34,0);cairo_line_to(c,-14+i*34,16);ciz_(c,0xd77a12,1,14);}cairo_restore(c);}
+/* asılı altın kafes, içinde papağan. (x,y) orta, ag gaga 0..1, yon 1 sağa -1 sola */
+static void e_kafes(C*c,double x,double y,double s,double t,double ag,double yon){double sal=.03*sin(t*2)+.05*ag*sin(t*20);cairo_save(c);cairo_translate(c,x,y-900*s);cairo_rotate(c,sal);cairo_translate(c,0,900*s);cairo_scale(c,s,s);cairo_move_to(c,0,-1500);cairo_line_to(c,0,-250);ciz_(c,0x2a1a22,1,8);cairo_rectangle(c,-140,-120,280,290);dol(c,0x17100c,.35);cairo_move_to(c,-120,120);cairo_line_to(c,120,120);ciz_(c,0x7a4a28,1,16);
+ e_papagan(c,-8*yon,110,.72*yon,t,ag,.35*ag,.6);
+ for(int i=0;i<7;i++){double X=-150+i*50;cairo_move_to(c,X,180);cairo_line_to(c,X,-90);cairo_curve_to(c,X,-190,X*.3,-240,0,-250);ciz_(c,0xe0b04a,1,7);}rr(c,-172,170,344,40,16);dol(c,0xb9862a,1);rr(c,-172,170,344,12,6);dol(c,0xffd98a,.8);rr(c,-160,-20,320,10,5);dol(c,0xe0b04a,1);circ(c,0,-262,18);ciz_(c,0xe0b04a,1,8);cairo_restore(c);}
