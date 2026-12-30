@@ -1,0 +1,122 @@
+[
+ {
+  "isaret": "urgent, shocked, fast",
+  "soz": "Ekmeğin masadan kaydı, tereyağlı yüzü yere yapıştı!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "fast, energetic",
+  "soz": "Herkes aynı şeyi söylüyor: Ekmek hep yağlı yüzüne düşer!",
+  "bos": 0.1
+ },
+ {
+  "isaret": "curious, fast",
+  "soz": "Peki bu gerçekten doğru mu?",
+  "bos": 0.16
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "Önce bir televizyon programı, ekmekleri havaya attı.",
+  "bos": 0.08
+ },
+ {
+  "isaret": "quick, matter-of-fact",
+  "soz": "Yaklaşık yarısı yağlı yüzüne düştü, yarısı kuru yüzüne.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "amused, quick",
+  "soz": "Yani yazı tura gibi!",
+  "bos": 0.14
+ },
+ {
+  "isaret": "close, building tension",
+  "soz": "Ama senin ekmeğin havadan gelmiyor, masadan kayıyor.",
+  "bos": 0.14
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "İngiltere'de okullar, bunu 2001'de denedi. Binden fazla çocuk, eline tabak aldı.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "rapid listing, energetic",
+  "soz": "Ekmekler tabaktan kaydı, kaydı, kaydı! Yaklaşık 21 bin kez yere düştüler.",
+  "bos": 0.1
+ },
+ {
+  "isaret": "curious, building tension",
+  "soz": "Çocuklar her ekmeğin altına baktı.",
+  "bos": 0.2
+ },
+ {
+  "isaret": "amazed, loud",
+  "soz": "Yağlı yüz, çok daha sık yere yapıştı!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "suspicious, quick",
+  "soz": "Peki suçlu, ağır gelen tereyağı mı?",
+  "bos": 0.18
+ },
+ {
+  "isaret": "mysterious, close",
+  "soz": "Ama asıl şaşırtan bu değil.",
+  "bos": 0.12
+ },
+ {
+  "isaret": "fast storyteller",
+  "soz": "Bir de tereyağsız ekmek aldılar. Bir yüzüne, kalemle harf yazdılar.",
+  "bos": 0.14
+ },
+ {
+  "isaret": "shocked, energetic",
+  "soz": "Harfli yüz de daha çok yere kapandı!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "deadpan, amused",
+  "soz": "Yani tereyağının neredeyse hiç suçu yok.",
+  "bos": 0.32
+ },
+ {
+  "isaret": "shocked, loud",
+  "soz": "Asıl suçlu, masanın boyu!",
+  "bos": 0.12
+ },
+ {
+  "isaret": "quick, explaining",
+  "soz": "Ekmek kenardan kayınca, dönmeye başlıyor. Ama yer çok yakın, ancak yarım tur atıyor.",
+  "bos": 0.12
+ },
+ {
+  "isaret": "fast, building tension",
+  "soz": "Sonra ekmeği çok daha yüksekten bıraktılar.",
+  "bos": 0.14
+ },
+ {
+  "isaret": "cheerful, energetic",
+  "soz": "Yağlı yüzün şanssızlığı bitti!",
+  "bos": 0.16
+ },
+ {
+  "isaret": "direct, close, fast",
+  "soz": "Peki kahvaltıda ne yapacaksın? Tabağını masanın kenarından çek. Ekmeği tabağın ortasına koy. Tereyağını rahatça sür.",
+  "bos": 0.12
+ },
+ {
+  "isaret": "laughing, fast",
+  "soz": "Masanın boyunu da üç metre yapma!",
+  "bos": 0.18
+ },
+ {
+  "isaret": "surprised, happy",
+  "soz": "Bak, ekmek yine düştü, yağlı yüzü yukarıda!",
+  "bos": 0.22
+ },
+ {
+  "isaret": "deadpan, laughing",
+  "soz": "Ama sevinme, kedi ekmeğe senden önce yetişti!",
+  "bos": 0
+ }
+]
