@@ -1,0 +1,114 @@
+[
+{
+"isaret": "gasps in shock",
+"soz": "Fenerin ışığı söndü!",
+"bos": 0.45
+},
+{
+"isaret": "low, hushed storyteller",
+"soz": "Dışarıda fırtına var. Ve bir gemi, kayalara geliyor.",
+"bos": 0.5
+},
+{
+"isaret": "panicked captain on the radio",
+"soz": "“Fener! Seni göremiyoruz!”",
+"bos": 0.45,
+"ses": "telsiz"
+},
+{
+"isaret": "tense, quick",
+"soz": "Düğmeye basıyorsun. Olmuyor. Yine olmuyor.",
+"bos": 0.45
+},
+{
+"isaret": "sudden idea, brighter",
+"soz": "Köşede dedenin gaz lambası duruyor. Hemen yakıyorsun.",
+"bos": 0.5
+},
+{
+"isaret": "sighs with relief",
+"soz": "“Oh! Bizi gördüler!”",
+"bos": 0.9
+},
+{
+"isaret": "low, suspicious, slower",
+"soz": "Ama öbür tarafta, küçücük bir ışık daha var.",
+"bos": 0.5
+},
+{
+"isaret": "whispers, focused",
+"soz": "Dürbünü alıyorsun. Minik bir sandal. İçinde bir çocuk.",
+"bos": 0.6
+},
+{
+"isaret": "stunned, barely breathing",
+"soz": "Sarı yağmurluğu tanıyorsun. Bu senin kızın.",
+"bos": 1.0
+},
+{
+"isaret": "frightened little girl, calling from far away",
+"soz": "“Baba! Neredesin?”",
+"bos": 0.6
+},
+{
+"isaret": "grave, urgent",
+"soz": "O da kayalara sürükleniyor. Ama lamban tek yöne bakıyor.",
+"bos": 0.6
+},
+{
+"isaret": "heavy, slow",
+"soz": "Işığı kızına çevirirsen, gemi karanlıkta kalır. Gemide kırk kişi var.",
+"bos": 1.1
+},
+{
+"isaret": "direct, close, serious",
+"soz": "Sen olsan ne yapardın?",
+"bos": 0.35
+},
+{
+"isaret": "inviting, clear",
+"soz": "A, gemiyi aydınlat. B, kızını aydınlat. Yorumlara yaz.",
+"bos": 1.3
+},
+{
+"isaret": "trembling, very quiet",
+"soz": "Elin lambada titriyor. Tam o anda telsiz açılıyor.",
+"bos": 0.8
+},
+{
+"isaret": "calm, confident captain on the radio",
+"soz": "“Fener, sandalı gördük!”",
+"bos": 0.5,
+"ses": "telsiz"
+},
+{
+"isaret": "awed, rising hope",
+"soz": "Gemi duruyor. Kendi ışığını kızına çeviriyor.",
+"bos": 0.6
+},
+{
+"isaret": "warm, relieved",
+"soz": "Kapı açılıyor. Kızın sırılsıklam. Elinde bir pasta var.",
+"bos": 0.65
+},
+{
+"isaret": "cheerful little girl, proud",
+"soz": "“İyi ki doğdun baba!”",
+"bos": 0.6
+},
+{
+"isaret": "choked up, tender",
+"soz": "Ona sımsıkı sarılıyorsun. Sonra mumu üflüyorsun.",
+"bos": 0.6
+},
+{
+"isaret": "playful, a bit too proud",
+"soz": "Hem de çok güçlü.",
+"bos": 1.15
+},
+{
+"isaret": "deadpan, quiet and slow",
+"soz": "Fenerin ışığı yine söndü.",
+"bos": 2.2
+}
+]
